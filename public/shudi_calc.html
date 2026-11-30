@@ -112,6 +112,16 @@
   .verdict .kv b{display:block;font-size:14.5px;color:#5c3213;font-variant-numeric:tabular-nums;
     letter-spacing:-.3px;line-height:1.35}
 
+  /* 赠送种子提示条 */
+  .gift{display:flex;align-items:flex-start;gap:7px;margin-top:9px;border-radius:10px;padding:7px 10px;
+    font-size:11.5px;line-height:1.5;border:1px solid}
+  .gift .ic{flex:0 0 auto;font-size:12px;line-height:1.4}
+  .gift span:last-child{flex:1 1 auto;min-width:0}
+  .gift b{font-weight:700}
+  .gift.on{background:rgba(255,255,255,.7);border-color:#ecd3b2;color:#7a4a24}
+  .gift.warn{background:#fff8e8;border-color:#f0dcae;color:#8a6414}
+  .gift.off{background:#fdf0ed;border-color:#f5d5cc;color:#a13826}
+
   /* 档位标尺 */
   .scale{margin:14px 0 0;position:relative;height:50px}
   .scale .trk{position:absolute;left:0;right:0;top:12px;height:20px;display:flex}
@@ -231,6 +241,7 @@
       <div class="kv"><i>还差的福气币</i><b id="vNeed">—</b></div>
       <div class="kv"><i>剩余可产蜜薯</i><b id="vSupply">—</b></div>
     </div>
+    <div class="gift on" id="vGift"><span class="ic">赠</span><span id="vGiftTxt">—</span></div>
   </div>
 
   <section>
@@ -259,6 +270,11 @@
     <div class="fld">
       <label>每天产出蜜薯 <span class="hint" id="dailyHint">32 茬 × 30 枚 − 变异 73 枚（种子限 32 茬）</span></label>
       <div class="ibox"><input type="number" id="daily" value="887" inputmode="numeric" min="0" step="10"><span class="u">枚 / 天</span></div>
+    </div>
+
+    <div class="fld">
+      <label>额外赠送种子 <span class="hint" id="giftHint">—</span></label>
+      <div class="ibox"><input type="number" id="gift" value="72" inputmode="numeric" min="0" step="1"><span class="u">颗</span></div>
     </div>
 
     <div class="row2">
@@ -312,7 +328,7 @@
     <div class="tw">
       <table>
         <colgroup><col style="width:26%"><col style="width:24%"><col style="width:24%"><col style="width:26%"></colgroup>
-        <thead><tr><th>单价</th><th class="num">每日收益</th><th class="num">需要天数</th><th class="num">余量</th></tr></thead>
+        <thead><tr><th>单价</th><th class="num">基础日收益</th><th class="num">需要天数</th><th class="num">余量</th></tr></thead>
         <tbody id="tbPrice"></tbody>
       </table>
     </div>
@@ -324,6 +340,8 @@
       <ul class="ck">
       <li><b>1 颗种子 = 30 枚蜜薯</b>，跟土地等级、产量加成都无关，是固定值。</li>
       <li><b>每天 32 颗种子</b>（免费 28 + 分享 4），全种完一天 32 茬 = 960 枚。地块超过 16 块后，卡你的是种子不是地。</li>
+      <li><b>11/30 邮件「薯香满园，感恩同行」额外送 72 颗种子</b>，一次性到账、已领取，和每天的 32 颗叠加。72 颗 = 72 茬，理论多产 2,160 枚，扣掉 7.6% 黄金变异后约 <b>1,996 枚</b>。</li>
+      <li><b>送的种子排不排得进去，看地块</b>：16 块地每天正好 32 个茬位，被日常种子占满，72 颗一颗也排不进；<b>24 块地每天空 16 个茬位，4.5 天全部种完</b>。计算器按「剩余天数内实际能种下的量」计入，不会虚报。</li>
       <li><b>黄金变异 7.6%</b>：红薯属稀有作物，变异的那一茬只出 10 个黄金果实，<b>不出蜜薯</b>。概率是游戏里公示的固定值，不用每天猜。</li>
       <li><b>价格档位是具体金额，不是百分比</b>：普通 <b>80–235 币/个</b>、高价 <b>236–395</b>、超高价 <b>396–550</b>。三段无缝衔接，<b>550 对所有人都一样，是硬上限</b>。</li>
       <li><b>只看到手价</b>：游戏里显示多少币/个，就按多少算，不用自己去推基础价。</li>
@@ -336,7 +354,7 @@
   </section>
 
   <div class="foot">
-    数据来自游戏内配置与实测 · 更新于 2026-11-25（游戏 1.17.1.11）<br>
+    数据来自游戏内配置与实测 · 更新于 2026-11-30（游戏 1.17.1.11）<br>
     商品价格与限购以游戏内显示为准
   </div>
 </div>
@@ -405,6 +423,52 @@
     return fmt(n);
   };
   var round1 = function(n){ return Math.round(n * 10) / 10; };
+
+  // ── 种子/茬位模型 ──
+  // 红薯 12h 一茬 → 每块地每天最多 2 茬；日常种子只有 32 颗/天（免费 28 + 分享 4）。
+  // 额外赠送的种子（11/30 邮件 72 颗）只能填「日常种子用不完的空闲茬位」，
+  // 所以实际能种下多少 = min(赠送数, 每天空闲茬位 × 剩余天数)。
+  var SEED_DAILY = 32;   // 每天日常种子
+  var SEED_UNIT  = 30;   // 1 颗种子 = 30 枚蜜薯（固定，不吃土地加成）
+
+  function plotsNow(){ return Math.max(0, Number($('#plots').value) || 0); }
+  function mutNow(){ return Math.min(Math.max(0, Number($('#mut').value) || 0), 100); }
+  function giftNow(){ return Math.max(0, Math.floor(Number($('#gift').value) || 0)); }
+  // 每茬折算成蜜薯（扣黄金变异：变异那一茬只出黄金果实，不出蜜薯）
+  function unitMishu(){ return SEED_UNIT * (1 - mutNow() / 100); }
+  // 每天空闲茬位：地块 ×2 减去日常种子占用的 32 茬
+  function idlePerDay(){ return Math.max(0, plotsNow() * 2 - SEED_DAILY); }
+  // 额外种子在 D 天内能种下多少（种子是整数，向下取整）
+  function giftModel(D){
+    var given = giftNow();
+    var idle = idlePerDay();
+    var room = idle * Math.max(0, D);
+    var used = Math.floor(Math.min(given, room) + 1e-9);
+    return {
+      given: given, idle: idle, room: room, used: used,
+      left: Math.max(0, given - used),          // 剩余天数内排不下的
+      mishu: used * unitMishu(),
+      daysNeed: idle > 0 ? given / idle : Infinity   // 全部种完要几天
+    };
+  }
+
+  // 指定单价下，攒够 need 需要几天（赠送种子先被消化完，再回到基础日产）
+  function daysNeeded(need, price){
+    if (need <= 0) return 0;
+    if (price <= 0) return Infinity;
+    var daily = Number($('#daily').value) || 0;
+    if (daily <= 0) return Infinity;
+    var u = unitMishu();
+    var idle = idlePerDay();
+    var K = giftNow();
+    if (idle > 0 && K > 0) {
+      var rate = daily + idle * u;        // 赠送还没用完时的等效日产
+      var d1 = need / (price * rate);
+      if (idle * d1 <= K) return d1;      // 赠送在这之前没用完 → 此解成立
+    }
+    var bonus = idle > 0 ? K * u : 0;     // 赠送已全额消化
+    return Math.max(0, (need / price - bonus) / daily);
+  }
 
   // ── 商品卡 ──
   var goodsBox = $('#goods');
@@ -571,10 +635,48 @@
     });
 
     var need = Math.max(0, N - have - extra);
-    var supply = daily * D;
+    var gm = giftModel(D);
+    var bonus = gm.mishu;
+    var supply = daily * D + bonus;
     var pStar = supply > 0 ? need / supply : (need > 0 ? Infinity : 0);
     var t = tierOf(pStar);
     var ceiling = supply * TIER_CAP;
+
+    // 赠送种子的两处提示（输入框 hint + 结论区条）
+    if (gm.given <= 0) {
+      $('#giftHint').textContent = '没有就填 0';
+    } else if (gm.idle <= 0) {
+      $('#giftHint').textContent = '地块 ' + plotsNow() + ' 块，茬位被日常种子占满，送的种不下';
+    } else if (gm.left > 0) {
+      $('#giftHint').textContent = '每天空 ' + gm.idle + ' 个茬位，' + D.toFixed(1) + ' 天只种得下 ' + gm.used + ' 颗';
+    } else {
+      $('#giftHint').textContent = '每天空 ' + gm.idle + ' 个茬位 · ' + round1(gm.daysNeed) + ' 天种完';
+    }
+
+    var gEl = $('#vGift');
+    if (gm.given <= 0) {
+      gEl.style.display = 'none';
+      gEl.className = 'gift';
+      $('#vGiftTxt').innerHTML = '';
+    } else {
+      gEl.style.display = 'flex';
+      if (gm.used <= 0) {
+        gEl.className = 'gift off';
+        $('#vGiftTxt').innerHTML = '邮件赠送 <b>' + gm.given + ' 颗</b>种子一颗也种不下——' +
+          plotsNow() + ' 块地每天 ' + (plotsNow() * 2) + ' 个茬位，刚好被日常 32 颗占满。';
+      } else if (gm.left > 0) {
+        gEl.className = 'gift warn';
+        $('#vGiftTxt').innerHTML = '邮件赠送 <b>' + gm.given + ' 颗</b>，剩余 ' + D.toFixed(1) +
+          ' 天只种得下 <b>' + gm.used + ' 颗</b>（' + gm.left + ' 颗来不及）· 多产 <b>+' +
+          fmt(gm.mishu) + ' 枚</b>。';
+      } else {
+        var nowP = Number($('#today').value) || 0;
+        gEl.className = 'gift on';
+        $('#vGiftTxt').innerHTML = '邮件赠送 <b>' + gm.given + ' 颗</b>全部种完 · 多产 <b>+' +
+          fmt(gm.mishu) + ' 枚</b>蜜薯' +
+          (nowP > 0 ? ' ≈ <b style="white-space:nowrap">' + wan(gm.mishu * nowP) + '币</b>' : '') + '，已计入。';
+      }
+    }
 
     // 合计文案
     $('#sumTxt').textContent = fmt(N);
@@ -636,18 +738,20 @@
     $('.verdict .cap').textContent = '剩下 ' + D.toFixed(1) + ' 天，这期间蜜薯的平均卖价不能低于';
 
     // 表 1：天数 → 均价 → 落档
-    var ptSet = [1, 2, 3, 5, 7, 10, Math.round(D), Math.max(1, Math.round(D / 2))];
+    // 表 1：天数 → 均价 → 落档（末行永远用精确剩余天数，避免和结论区的数对不上）
+    var ptSet = [1, 2, 3, 5, 7, 10, Math.max(1, Math.round(D / 2))];
     var points = [];
     ptSet.forEach(function(v){
-      if (v >= 1 && v <= D && points.indexOf(v) < 0) points.push(v);
+      if (v >= 1 && v <= D && Math.abs(v - D) >= 0.5 && points.indexOf(v) < 0) points.push(v);
     });
-    if (D > 0.2 && points.indexOf(Math.round(D)) < 0) points.push(D);
+    if (D > 0.2) points.push(round1(D));
     points.sort(function(a, b){ return b - a; });
 
     var h1 = '';
     var shownRows = 0;
     points.forEach(function(d){
-      var p = need > 0 ? need / (daily * d) : 0;
+      var dSupply = daily * d + giftModel(d).mishu;
+      var p = need > 0 && dSupply > 0 ? need / dSupply : 0;
       if (need > 0 && p > 550) return;          // 超上限的行不显示
       var tt = tierOf(p);
       shownRows++;
@@ -660,7 +764,7 @@
     });
     if (!shownRows) {
       h1 = '<tr><td colspan="3" class="dim" style="text-align:center;padding:16px 10px;line-height:1.6">' +
-        '用满 ' + D.toFixed(1) + ' 天也要 <b style="color:#c0432f">' + round1(need / (daily * D)) + '</b> 币/个，已超过 550 上限<br>' +
+        '用满 ' + D.toFixed(1) + ' 天也要 <b style="color:#c0432f">' + round1(pStar) + '</b> 币/个，已超过 550 上限<br>' +
         '这个目标换不到，要么砍目标，要么加产量</td></tr>';
     }
     $('#tbDays').innerHTML = h1;
@@ -694,7 +798,7 @@
     for (var j = 0; j < rows.length; j++) {
       var price = rows[j].p;
       var per = daily * price;
-      var dd = per > 0 ? need / per : Infinity;
+      var dd = daysNeeded(need, price);
       var st, cls;
       if (need <= 0) { st = '—'; cls = 'ok'; }
       else if (!isFinite(dd)) { st = '—'; cls = 'no'; }
@@ -717,11 +821,12 @@
       $('#todayOut').innerHTML = '先填每天产出，才能按价格反推。';
     } else {
       var tPer = daily * tp;
-      var tDays = need / tPer;
+      var tTotal = supply * tp;          // 把赠送种子折算进总收益
+      var tDays = daysNeeded(need, tp);
       if (tDays <= D) {
-        $('#todayOut').innerHTML = '今天 <b>' + fmt(tp) + '币/个</b>（' + tierOf(tp).name + '），<b>' + round1(tDays) + ' 天</b>就能凑够 ' + wan(N) + '币；卖满 ' + D.toFixed(1) + ' 天能拿 <b>' + wan(tPer * D) + '</b>，多出 ' + wan(tPer * D - need) + '。';
+        $('#todayOut').innerHTML = '今天 <b>' + fmt(tp) + '币/个</b>（' + tierOf(tp).name + '），<b>' + round1(tDays) + ' 天</b>就能凑够 ' + wan(N) + '币；卖满 ' + D.toFixed(1) + ' 天能拿 <b>' + wan(tTotal) + '</b>，多出 ' + wan(tTotal - need) + '。';
       } else {
-        $('#todayOut').innerHTML = '按 <b>' + fmt(tp) + '币/个</b>（' + tierOf(tp).name + '）卖到结束，总共只有 <b>' + wan(tPer * D) + '币</b>，还差 <b>' + wan(need - tPer * D) + '</b>。得往上找更贵的铺子，或者砍目标。';
+        $('#todayOut').innerHTML = '按 <b>' + fmt(tp) + '币/个</b>（' + tierOf(tp).name + '）卖到结束，总共只有 <b>' + wan(tTotal) + '币</b>，还差 <b>' + wan(need - tTotal) + '</b>。得往上找更贵的铺子，或者砍目标。';
       }
     }
 
@@ -759,7 +864,7 @@
   });
   $('#mut').addEventListener('input', syncDaily);
 
-  ['#daily','#have','#extra','#today'].forEach(function(s){
+  ['#daily','#have','#extra','#today','#gift'].forEach(function(s){
     $(s).addEventListener('input', calc);
   });
   $('#days').addEventListener('input', function(){ daysTouched = true; calc(); });
@@ -778,6 +883,7 @@
         plots: $('#plots').value,
         mut: $('#mut').value,
         daily: $('#daily').value,
+        gift: $('#gift').value,
         have: $('#have').value,
         extra: $('#extra').value,
         today: $('#today').value
@@ -791,6 +897,7 @@
       if (s.qty && typeof s.qty === 'object') qty = s.qty;
       if (s.plots) { $('#plots').value = s.plots; $('#plotsTxt').textContent = s.plots + ' 块'; }
       if (s.mut !== undefined) $('#mut').value = s.mut;
+      if (s.gift !== undefined) $('#gift').value = s.gift;
       if (s.have !== undefined) $('#have').value = s.have;
       if (s.extra !== undefined) $('#extra').value = s.extra;
       if (s.today) $('#today').value = s.today;
@@ -798,7 +905,7 @@
       return false;
     } catch (e) { return false; }
   }
-  ['#daily','#have','#extra','#today'].forEach(function(s){
+  ['#daily','#have','#extra','#today','#gift'].forEach(function(s){
     $(s).addEventListener('change', save);
   });
 
