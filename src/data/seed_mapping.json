@@ -1396,5 +1396,11 @@
     "seedId": 26084,
     "name": "山茶花",
     "fileName": "26084_山茶花_Crop_6084_Seed.png"
+  },
+  {
+    "cropNumber": 533,
+    "seedId": 20533,
+    "name": "金魔方",
+    "fileName": "20533_金魔方_Crop_533_Seed.png"
   }
 ]

@@ -1,6 +1,6 @@
 {
-  "exportedAt": "2026-11-25T00:40:28.771Z",
-  "count": 233,
+  "exportedAt": "2026-12-01T02:20:51.758Z",
+  "count": 234,
   "rows": [
     {
       "seedId": 29004,
@@ -1041,6 +1041,32 @@
       "seasons": 1,
       "fruitId": 46084,
       "fruitCount": 48
+    },
+    {
+      "seedId": 20533,
+      "goodsId": 0,
+      "plantId": 1020533,
+      "name": "金魔方",
+      "requiredLevel": 41,
+      "price": 2000,
+      "rarity": 3,
+      "rarityColor": "B09DED",
+      "isSpecial": true,
+      "specialReason": "无购买入口",
+      "activityId": null,
+      "jumpEntry": "",
+      "unlocked": false,
+      "limitCount": 0,
+      "boughtNum": 0,
+      "exp": 1680,
+      "expPerCycle": 1681,
+      "growTimeSec": 43200,
+      "growTimeStr": "12小时",
+      "expPerHour": 140,
+      "expPerGold": 0.84,
+      "seasons": 1,
+      "fruitId": 40533,
+      "fruitCount": 10
     },
     {
       "seedId": 20304,

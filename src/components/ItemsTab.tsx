@@ -323,7 +323,19 @@ export default function ItemsTab({ initialCategoryId }: { initialCategoryId?: st
       }
       items = withHeaders;
     } else {
+      // 头像框与装饰（10）：头像框排前，铭牌统一靠后。
+      // 铭牌的 releaseOrder 基准是 20002xxx，比头像框的 20001xxx 高一档，
+      // 只按 releaseOrder 排会把 8 件铭牌整体压在 25 件头像框前面（金魔方头像框排到第 9 位）。
+      // 两组内部仍按 releaseOrder 由新到旧。
+      const isNameplate = (it: any) =>
+        /nameplate/i.test(String(it.iconFile || '')) || /铭牌$/.test(String(it.name || ''));
+      const sepNameplate = cat?.id === '10';
       items = [...items].sort((a: any, b: any) => {
+        if (sepNameplate) {
+          const pa = isNameplate(a) ? 1 : 0;
+          const pb = isNameplate(b) ? 1 : 0;
+          if (pa !== pb) return pa - pb;
+        }
         const oa = a.releaseOrder || 0;
         const ob = b.releaseOrder || 0;
         if (ob !== oa) return ob - oa;
