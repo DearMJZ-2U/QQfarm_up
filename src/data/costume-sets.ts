@@ -39,8 +39,17 @@ function parseEventName(desc: string): string | null {
   return m[1];
 }
 
+// 活动归属：默认从 desc 的【活动名】取；
+// 但当前装扮的 desc 恒等于 name（历史数据如此，全量改成活动名会把「套装分类」整体重构成按活动分组），
+// 所以当期活动新上线的单件装扮用 groupAs='event' + event 显式标记，只影响这些条目。
+function eventOf(item: CostumeItem): string | null {
+  if (item.groupAs === 'event' && item.event) return item.event;
+  return parseEventName(item.desc);
+}
+
 // 顶级 section 排序键：YYYY-MM(-DD)。仅在「发布序号」相同时作为次级依据。
 const EVENT_DATES: Record<string, string> = {
+  '以薯换福': '2026-12',
   '荷风十里蝉初鸣': '2026-06',
   '夏野农家': '2026-05-30',
   '南瓜乐翻天': '2026-05',
@@ -82,9 +91,14 @@ export function buildOrderedSections(
       section: { kind: 'theme', set: s } as TopSection,
     })),
   ];
-  // 主序：发布序号降序（最新在前）；次序：日期降序；再次：名称
+  // 主序：有明确活动日期的置顶（当期活动新品必须第一眼看到）；
+  // 其次按日期降序；其余按发布序号降序（新装扮自动靠前）。
   return items
     .sort((a, b) => {
+      const aDated = a.date !== '0000-00';
+      const bDated = b.date !== '0000-00';
+      if (aDated !== bDated) return aDated ? -1 : 1;
+      if (aDated && bDated && b.date !== a.date) return b.date.localeCompare(a.date);
       if (b.release !== a.release) return b.release - a.release;
       if (b.date !== a.date) return b.date.localeCompare(a.date);
       return 0;
@@ -98,6 +112,16 @@ export interface CostumeItem {
   desc: string;
   img: string;
   category: string;
+  /** 道具 id（ItemInfo 里 type=18 的装扮道具） */
+  itemId?: number;
+  /** 所属活动（从道具描述【活动名】提取） */
+  event?: string;
+  /** 品质 1 普通 / 2 稀有 / 3 珍品 / 4 天工 */
+  rarity?: number;
+  /** 售价；limit 为活动商店的永久限购件数 */
+  price?: { id: number; cur: string; n: number; limit?: number };
+  /** 'event' = 该件在「套装分类」里按活动归组（当期活动单件新品） */
+  groupAs?: 'event';
 }
 
 export interface CostumeSet {
@@ -131,7 +155,7 @@ export function groupCostumesBySet(
   // 这让 pass 2 中 desc 缺活动名、但 alias 后能合并到已有活动套的 item 自动归位。
   for (const item of allItems) {
     if (item.tag === '默认') continue;
-    const event = parseEventName(item.desc);
+    const event = eventOf(item);
     if (!event) continue;
     const prefix = canonicalSetName(parseBasePrefix(item.name));
     if (!eventMap.has(event)) eventMap.set(event, new Map());
@@ -154,7 +178,7 @@ export function groupCostumesBySet(
       defaultItems.push(item);
       continue;
     }
-    if (parseEventName(item.desc)) continue;  // pass 1 已处理
+    if (eventOf(item)) continue;  // pass 1 已处理
     const prefix = canonicalSetName(parseBasePrefix(item.name));
     const ev = findEventForSet(prefix);
     if (ev) {

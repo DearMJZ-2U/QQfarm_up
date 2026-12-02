@@ -500,6 +500,11 @@ body::after {
 .chip-plum { background: var(--plum-bg); color: var(--plum-deep); }
 .chip-ink { background: var(--bg-2); color: var(--ink); }
 
+/* 彩色表头（--x-bg）上的计数标签：浅色主题用半透明白，深色主题用半透明黑，
+   否则深色主题下「白底 + 浅色字」会糊成一片（装扮图鉴的「N 套 · N 件」曾如此） */
+.chip-on-tint { background: rgba(255, 255, 255, 0.7); }
+.dark .chip-on-tint { background: rgba(0, 0, 0, 0.32); }
+
 .dark .chip-leaf { background: var(--leaf-bg); color: var(--leaf-deep); }
 .dark .chip-orange { background: var(--orange-bg); color: var(--orange-deep); }
 .dark .chip-sun { background: var(--sun-bg); color: var(--sun-deep); }

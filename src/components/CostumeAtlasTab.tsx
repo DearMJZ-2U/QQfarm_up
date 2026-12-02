@@ -11,6 +11,22 @@ const tagChip: Record<string, string> = {
   '黄金': 'chip-sun',
 };
 
+// 品质（ItemInfo.rarity）：与作物图鉴同一套口径
+const RARITY_NAME: Record<number, string> = { 1: '普通', 2: '稀有', 3: '珍品', 4: '天工' };
+
+/** 1000000 → 100万；1200 → 1200 */
+function fmtNum(n: number): string {
+  if (n >= 10000) {
+    const w = n / 10000;
+    return `${Number.isInteger(w) ? w : w.toFixed(1)}万`;
+  }
+  return String(n);
+}
+
+function fmtPrice(p: NonNullable<CostumeItem['price']>): string {
+  return `${fmtNum(p.n)}${p.cur}`;
+}
+
 const catAccents = ['leaf', 'orange', 'sun', 'berry', 'sky', 'plum'] as const;
 type Accent = typeof catAccents[number];
 
@@ -36,6 +52,17 @@ function ItemCard({ item }: { item: CostumeItem; key?: React.Key }) {
           style={{ fontSize: '0.6rem', padding: '0.1rem 0.45rem' }}>
           {item.tag}
         </span>
+        {/* 售价角标：只有活动商店有明码标价的装扮才有（13/93） */}
+        {item.price && (
+          <span className="absolute bottom-2 left-2 rounded-full font-bold"
+            style={{
+              fontSize: '0.6rem', padding: '0.1rem 0.45rem',
+              background: 'var(--sun-deep)', color: '#3A2A00',
+              boxShadow: '0 1px 4px rgba(0,0,0,.16)',
+            }}>
+            {fmtPrice(item.price)}
+          </span>
+        )}
         <span className="absolute bottom-2 right-2 w-6 h-6 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
           style={{ background: 'rgba(255,255,255,0.94)', boxShadow: '0 1px 4px rgba(0,0,0,.14)' }}>
           <ZoomIn size={13} className="text-[var(--ink-soft)]" />
@@ -85,7 +112,7 @@ function FunctionalView() {
                   </h3>
                   <p className="text-[10px] text-[var(--ink-soft)]">{cat.desc}</p>
                 </div>
-                <span className="chip" style={{ background: 'rgba(255,255,255,0.7)', color: `var(--${accent}-deep)` }}>
+                <span className="chip chip-on-tint" style={{ color: `var(--${accent}-deep)` }}>
                   {cat.items.length} 件
                 </span>
               </div>
@@ -140,7 +167,7 @@ function Section({ title, desc, icon, count, accent, children }: {
             </h3>
             {desc && <p className="text-[10px] text-[var(--ink-soft)]">{desc}</p>}
           </div>
-          <span className="chip" style={{ background: 'rgba(255,255,255,0.7)', color: `var(--${accent}-deep)` }}>
+          <span className="chip chip-on-tint" style={{ color: `var(--${accent}-deep)` }}>
             {count}
           </span>
         </div>
@@ -228,7 +255,32 @@ function CostumeZoom({ item, onClose }: { item: CostumeItem; onClose: () => void
             <span className="font-display italic text-lg sm:text-xl font-bold text-[var(--ink)]">{item.name}</span>
             <span className={`chip ${tagChip[item.tag] || tagChip['默认']}`}>{item.tag}</span>
           </div>
-          {/* desc 与 name 相同，不再重复渲染 */}
+          {/* 装扮的「信息」：活动归属 / 获取方式 / 品质。数据来自道具表，desc 仍是名字，故不渲染 desc */}
+          {(item.event || item.price || item.rarity) && (
+            <div className="w-full rounded-2xl px-3.5 py-2.5 space-y-1.5" style={{ background: 'var(--bg-2)' }}>
+              {item.event && (
+                <div className="flex gap-2 text-[11px] leading-relaxed">
+                  <span className="w-9 flex-shrink-0 text-[var(--ink-soft)]">活动</span>
+                  <span className="font-semibold text-[var(--ink)]">{item.event}</span>
+                </div>
+              )}
+              {item.price && (
+                <div className="flex gap-2 text-[11px] leading-relaxed">
+                  <span className="w-9 flex-shrink-0 text-[var(--ink-soft)]">获取</span>
+                  <span className="font-semibold text-[var(--ink)]">
+                    商店售价 {fmtPrice(item.price)}
+                    {item.price.limit ? ` · 限购 ${item.price.limit} 件` : ''}
+                  </span>
+                </div>
+              )}
+              {item.rarity && (
+                <div className="flex gap-2 text-[11px] leading-relaxed">
+                  <span className="w-9 flex-shrink-0 text-[var(--ink-soft)]">品质</span>
+                  <span className="font-semibold text-[var(--ink)]">{RARITY_NAME[item.rarity] || item.rarity}</span>
+                </div>
+              )}
+            </div>
+          )}
         </motion.div>
       </motion.div>
     </Portal>
