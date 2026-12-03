@@ -12,3 +12,6 @@ docs/
 vite.config.verify.ts
 public/__preview_*.html
 .workbuddy-ai/
+# 本地回退辅助脚本（不属于应用代码，不随仓库分发）
+回退到旧版.bat
+切到重构版.bat
