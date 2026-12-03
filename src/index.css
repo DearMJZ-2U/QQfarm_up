@@ -83,6 +83,8 @@
   --data-soil: #2E2620;   --data-soil-bg: #D6C7B4;
   --data-red: #E94B6A;
   --data-blue: #4FB8E5;
+  /* 压在大地色/金色上的文字色（浅色主题用白） */
+  --on-earth: #FFFFFF;
   --wechat: #07C160;
 
   /* ── 圆角 ── */
@@ -258,6 +260,8 @@
   --data-soil: #A89B8A;   --data-soil-bg: #120F0B;
   --data-red: #FF6B83;
   --data-blue: #6DC4E9;
+  /* 深色主题下大地色是亮的，文字改用深色 */
+  --on-earth: #1A120A;
   --wechat: #3EE07F;
 
   --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.50);

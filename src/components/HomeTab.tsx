@@ -1,7 +1,7 @@
 import React, { useMemo } from 'react';
 import {
   Zap, ArrowRight, Trophy, Clock, TrendingUp, Star, ShoppingBag,
-  Wheat, PawPrint, Carrot, Sparkles,
+  Wheat, PawPrint, Sparkles,
 } from 'lucide-react';
 
 import seedsData from '../data/seeds.json';
@@ -230,8 +230,8 @@ export default function HomeTab({ onNavigate }: Props) {
           {shudiLeft > 0 && (
             <RowCard onClick={() => onNavigate('more_shudi')} chevron tone="warning">
               <div className="flex items-center gap-3">
-                <span className="w-10 h-10 shrink-0 rounded-[8px] grid place-items-center bg-[var(--warning-bg)] text-[var(--warning-fg)]">
-                  <Icon as={Carrot} size="md" />
+                <span className="w-12 h-12 shrink-0 rounded-[10px] grid place-items-center bg-[var(--surface)] border border-[var(--border)] overflow-hidden">
+                  <RemoteImage urls={[publicUrl('item_images/19_1032_蜜薯.png')]} name="蜜薯" size={44} className="scale-[1.5]" />
                 </span>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
@@ -246,10 +246,10 @@ export default function HomeTab({ onNavigate }: Props) {
             </RowCard>
           )}
 
-          <RowCard onClick={() => onNavigate('more_ranch')} chevron>
+          <RowCard onClick={() => onNavigate('more_ranch')} chevron tone="success">
             <div className="flex items-center gap-3">
-              <span className="w-10 h-10 shrink-0 rounded-[8px] grid place-items-center bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
-                <Icon as={PawPrint} size="md" />
+              <span className="w-12 h-12 shrink-0 rounded-[10px] grid place-items-center bg-[var(--surface)] border border-[var(--border)]">
+                <RemoteImage urls={[publicUrl('ranch_images/60012_4.png')]} name="牧场全览" size={40} />
               </span>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
@@ -277,20 +277,13 @@ export default function HomeTab({ onNavigate }: Props) {
                 <Icon as={Zap} size="sm" />
               </span>
               <h2 className="text-[15px] font-bold">收益计算</h2>
-              <button
-                type="button"
-                onClick={() => onNavigate(calcMode === 'farm' ? 'calc_farm' : 'calc_ranch')}
-                className="ml-auto inline-flex items-center gap-1 text-[12px] font-semibold text-[var(--primary)] hover:underline"
-              >
-                完整计算
-                <Icon as={ArrowRight} size="xs" />
-              </button>
+              <span className="ml-auto text-[11px] text-[var(--text-tertiary)]">点结果卡进入完整计算</span>
             </div>
 
             <SegmentedTabs
               items={[
-                { id: 'farm', label: '农场', icon: Wheat },
-                { id: 'ranch', label: '牧场', icon: PawPrint },
+                { id: 'farm', label: '农场', icon: Wheat, accent: 'brand' as const },
+                { id: 'ranch', label: '牧场', icon: PawPrint, accent: 'earth' as const },
               ]}
               value={calcMode}
               onChange={(v) => setCalcMode(v as 'farm' | 'ranch')}
@@ -347,60 +340,82 @@ export default function HomeTab({ onNavigate }: Props) {
             {/* 结果 */}
             {calcMode === 'farm' ? (
               result ? (
-                <div className="mt-3 flex items-center gap-3 p-3 rounded-[10px]"
-                style={{ background: 'linear-gradient(135deg, var(--success-bg) 0%, var(--data-gold-bg) 100%)' }}>
-                  <div className="w-16 h-16 shrink-0 rounded-[8px] grid place-items-center bg-[var(--surface)]">
-                    <CropImage seedId={result.seedId} name={result.name} size={56} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-[11px] font-medium text-[var(--text-tertiary)]">最佳推荐</div>
-                    <div className="text-[16px] font-bold truncate leading-tight">{result.name}</div>
-                    <div className="flex items-baseline gap-1 mt-0.5">
-                      <span className="font-mono tabular-nums text-[20px] font-bold text-[var(--primary)]">
-                        {result.expPerHour.toFixed(0)}
+                <button
+                  type="button"
+                  onClick={() => onNavigate('calc_farm')}
+                  aria-label={`查看 ${result.name} 的完整计算`}
+                  className="mt-3 w-full p-3 rounded-[10px] text-left transition-[filter] hover:brightness-[0.98] active:brightness-95 group"
+                  style={{ background: 'linear-gradient(135deg, var(--success-bg) 0%, var(--data-gold-bg) 100%)' }}
+                >
+                  <div className="flex items-center gap-3">
+                    <div className="w-16 h-16 shrink-0 rounded-[8px] grid place-items-center bg-[var(--surface)]">
+                      <CropImage seedId={result.seedId} name={result.name} size={56} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-[11px] font-medium text-[var(--text-tertiary)]">最佳推荐</div>
+                      <div className="text-[16px] font-bold truncate leading-tight">{result.name}</div>
+                      <div className="flex items-baseline gap-1 mt-0.5">
+                        <span className="font-mono tabular-nums text-[20px] font-bold text-[var(--primary)]">
+                          {result.expPerHour.toFixed(0)}
+                        </span>
+                        <span className="text-[11px] text-[var(--text-tertiary)]">经验/小时</span>
+                      </div>
+                    </div>
+                    <div className="hidden sm:flex flex-col items-end gap-1 text-[11px] text-[var(--text-tertiary)]">
+                      <span className="inline-flex items-center gap-1">
+                        <Icon as={Trophy} size="xs" /> Lv{result.level}
+                        {result.seasons > 1 ? ` · ${result.seasons}季` : ''}
                       </span>
-                      <span className="text-[11px] text-[var(--text-tertiary)]">经验/小时</span>
+                      <span className="inline-flex items-center gap-1">
+                        <Icon as={Clock} size="xs" /> {result.growTimeStr}
+                      </span>
+                      {result.gainPercent > 0 && (
+                        <span className="inline-flex items-center gap-1 text-[var(--success-fg)]">
+                          <Icon as={TrendingUp} size="xs" /> +{result.gainPercent.toFixed(0)}%
+                        </span>
+                      )}
                     </div>
                   </div>
-                  <div className="hidden sm:flex flex-col items-end gap-1 text-[11px] text-[var(--text-tertiary)]">
-                    <span className="inline-flex items-center gap-1">
-                      <Icon as={Trophy} size="xs" /> Lv{result.level}
-                      {result.seasons > 1 ? ` · ${result.seasons}季` : ''}
-                    </span>
-                    <span className="inline-flex items-center gap-1">
-                      <Icon as={Clock} size="xs" /> {result.growTimeStr}
-                    </span>
-                    {result.gainPercent > 0 && (
-                      <span className="inline-flex items-center gap-1 text-[var(--success-fg)]">
-                        <Icon as={TrendingUp} size="xs" /> +{result.gainPercent.toFixed(0)}%
-                      </span>
-                    )}
+                  <div className="mt-2 pt-2 border-t border-[var(--success-border)] flex items-center justify-end gap-1 text-[12px] font-semibold text-[var(--success-fg)]">
+                    查看完整计算
+                    <Icon as={ArrowRight} size="xs" className="transition-transform group-hover:translate-x-0.5" />
                   </div>
-                </div>
+                </button>
               ) : (
                 <div className="mt-3 p-4 text-center text-[12px] text-[var(--text-tertiary)] rounded-[10px] bg-[var(--bg-subtle)]">
                   请输入有效的等级和土地数
                 </div>
               )
             ) : (
-              <div className="mt-3 flex items-center gap-3 p-3 rounded-[10px]"
-                style={{ background: 'linear-gradient(135deg, var(--success-bg) 0%, var(--data-gold-bg) 100%)' }}>
-                <div className="w-16 h-16 shrink-0 rounded-[8px] grid place-items-center bg-[var(--surface)]">
-                  <RemoteImage urls={[publicUrl('ranch_images/60012_4.png')]} name="牧场" size={56} />
-                </div>
-                <div className="flex-1 min-w-0">
-                  <div className="text-[11px] font-medium text-[var(--text-tertiary)]">Lv{ranchQuick.lv} 可养动物</div>
-                  <div className="flex items-baseline gap-1">
-                    <span className="font-mono tabular-nums text-[20px] font-bold text-[var(--primary)]">
-                      {ranchQuick.count}
-                    </span>
-                    <span className="text-[11px] text-[var(--text-tertiary)]">种</span>
+              <button
+                type="button"
+                onClick={() => onNavigate('calc_ranch')}
+                aria-label="查看牧场完整计算"
+                className="mt-3 w-full p-3 rounded-[10px] text-left transition-[filter] hover:brightness-[0.98] active:brightness-95 group"
+                style={{ background: 'linear-gradient(135deg, var(--success-bg) 0%, var(--data-gold-bg) 100%)' }}
+              >
+                <div className="flex items-center gap-3">
+                  <div className="w-16 h-16 shrink-0 rounded-[8px] grid place-items-center bg-[var(--surface)]">
+                    <RemoteImage urls={[publicUrl('ranch_images/60012_4.png')]} name="牧场" size={56} />
                   </div>
-                  <div className="text-[11px] text-[var(--text-tertiary)] mt-0.5 truncate">
-                    {ranchQuick.buildings} 类建筑 · 幼崽最低 {ranchQuick.minCub} 券
+                  <div className="flex-1 min-w-0">
+                    <div className="text-[11px] font-medium text-[var(--text-tertiary)]">Lv{ranchQuick.lv} 可养动物</div>
+                    <div className="flex items-baseline gap-1">
+                      <span className="font-mono tabular-nums text-[20px] font-bold text-[var(--data-earth)]">
+                        {ranchQuick.count}
+                      </span>
+                      <span className="text-[11px] text-[var(--text-tertiary)]">种</span>
+                    </div>
+                    <div className="text-[11px] text-[var(--text-tertiary)] mt-0.5 truncate">
+                      {ranchQuick.buildings} 类建筑 · 幼崽最低 {ranchQuick.minCub} 券
+                    </div>
                   </div>
                 </div>
-              </div>
+                <div className="mt-2 pt-2 border-t border-[var(--success-border)] flex items-center justify-end gap-1 text-[12px] font-semibold text-[var(--success-fg)]">
+                  查看完整计算
+                  <Icon as={ArrowRight} size="xs" className="transition-transform group-hover:translate-x-0.5" />
+                </div>
+              </button>
             )}
           </Card>
 

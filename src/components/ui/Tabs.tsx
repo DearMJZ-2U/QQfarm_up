@@ -7,7 +7,17 @@ export interface SegmentedItem {
   icon?: LucideIcon;
   count?: number;
   disabled?: boolean;
+  /** 激活态强调色。默认 brand（品牌绿）；牧场等需要区分的场景可换 earth 等。 */
+  accent?: 'brand' | 'earth' | 'info' | 'gold';
 }
+
+/** 激活态配色：底色 + 其上文字色 */
+const ACCENT: Record<string, { bg: string; fg: string }> = {
+  brand: { bg: 'var(--primary)', fg: 'var(--on-primary)' },
+  earth: { bg: 'var(--data-earth)', fg: 'var(--on-earth)' },
+  info: { bg: 'var(--info-fg)', fg: '#FFFFFF' },
+  gold: { bg: 'var(--data-gold)', fg: 'var(--on-earth)' },
+};
 
 export interface SegmentedTabsProps {
   items: SegmentedItem[];
@@ -68,7 +78,10 @@ export function SegmentedTabs({
                 <span className="font-mono tabular-nums opacity-60 text-[11px]">{it.count}</span>
               )}
               {active && (
-                <span className="absolute left-0 right-0 -bottom-px h-[2px] rounded-full bg-[var(--primary)]" />
+                <span
+                  className="absolute left-0 right-0 -bottom-px h-[2px] rounded-full"
+                  style={{ background: ACCENT[it.accent ?? 'brand'].bg }}
+                />
               )}
             </button>
           );
@@ -89,6 +102,7 @@ export function SegmentedTabs({
     >
       {items.map((it) => {
         const active = it.id === value;
+        const accent = ACCENT[it.accent ?? 'brand'];
         return (
           <button
             key={it.id}
@@ -103,9 +117,10 @@ export function SegmentedTabs({
               full ? 'flex-1' : 'shrink-0',
               h,
               active
-                ? 'bg-[var(--primary)] text-[var(--on-primary)] border border-transparent'
+                ? 'border border-transparent'
                 : 'text-[var(--text-tertiary)] hover:text-[var(--text)] border border-transparent',
             ].join(' ')}
+            style={active ? { background: accent.bg, color: accent.fg } : undefined}
           >
             {it.icon && <Icon as={it.icon} size="sm" />}
             {it.label}

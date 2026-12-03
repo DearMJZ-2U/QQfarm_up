@@ -20,8 +20,8 @@ export default function CalculatorHub({ mode, onModeChange }: Props) {
       <div className="sticky top-14 z-10 -mx-4 px-4 py-2 bg-[var(--bg)]">
         <SegmentedTabs
           items={[
-            { id: 'farm', label: '农场', icon: Wheat },
-            { id: 'ranch', label: '牧场', icon: PawPrint },
+            { id: 'farm', label: '农场', icon: Wheat, accent: 'brand' as const },
+            { id: 'ranch', label: '牧场', icon: PawPrint, accent: 'earth' as const },
           ]}
           value={mode}
           onChange={(id) => onModeChange(id as CalcMode)}
