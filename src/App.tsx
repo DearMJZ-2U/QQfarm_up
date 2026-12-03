@@ -21,6 +21,7 @@ import DonateModal from './components/DonateModal';
 
 import { Icon, IconButton, SegmentedTabs, Sheet, TabBar, SideNav, CategoryRail } from './components/ui';
 import { SKINS, DEFAULT_SKIN, SKIN_STORAGE_KEY, type SkinId } from './skins';
+import { DATA_VERSION } from './dataVersion';
 import type { SideSection } from './components/ui';
 import {
   useAppRoute, PRIMARY_TABS, ATLAS_TABS, TOOLS_TABS, DEFAULT_SUB, TAB_TITLE, subLabel,
@@ -38,7 +39,6 @@ import collectionData from './data/collection_atlas.json';
 
 // 加微信群弹窗：开屏自动弹过就算「已提示」，避免每次刷新/跳转都糊在脸上
 const WECHAT_GROUP_SHOWN_KEY = 'qqfarm_wechatgroup_shown';
-const DATA_VERSION = '2026-11-16';
 
 // 蜜薯结论条配色：与计算器内部语义一致
 const QUOTE_TONE: Record<string, { bg: string; fg: string }> = {

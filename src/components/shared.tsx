@@ -339,7 +339,18 @@ export const goldSeedIds: Record<string, number> = (() => {
   return map;
 })();
 
+/**
+ * 个别变异类型的图标在游戏数据里是错的，这里按名字兜底。
+ * 「藏品」变异：mutation_atlas.json 里 icon 指向 naicha.png，与「奶茶」完全重复，
+ * 官方资源包里也没有单独的藏品变异图标，改用藏品系列徽章（同为 132×132 圆形章，风格一致）。
+ */
+const MUTATION_ICON_OVERRIDE: Record<string, string> = {
+  藏品: 'collect_series_1001.png',
+};
+
 export function mutationIconUrls(iconPath: string, name: string): string[] {
+  const override = MUTATION_ICON_OVERRIDE[name];
+  if (override) return [`${CLEAN_BASE}item_images/${override}`];
   const urls: string[] = [];
   const iconBasename = iconPath.split('/').pop()?.replace(/\.[^/.]+$/, '') || sanitize(name);
   urls.push(`${CLEAN_BASE}item_images/mutant_${iconBasename}.png`);

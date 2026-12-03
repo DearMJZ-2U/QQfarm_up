@@ -22,6 +22,7 @@ import {
   Card, Chip, Icon, RowCard, SectionHeader, SegmentedTabs, StatTile, Tile,
 } from './ui';
 import { ATLAS_TABS } from '../nav';
+import { DATA_VERSION } from '../dataVersion';
 
 // 牧场「可养动物」= 牧场配置里的窝/棚主体（60001-60016、70001-70012）；
 // 65001+/75001+ 是「巨大化幼崽」道具条目，只进图鉴不算可养种类。
@@ -219,7 +220,7 @@ export default function HomeTab({ onNavigate }: Props) {
         <div className="relative">
           <div className="flex items-baseline justify-between gap-3">
             <h1 className="text-[18px] font-bold tracking-[-0.02em]">收益速算</h1>
-            <span className="text-[11px] opacity-90">数据截至 2026-11-16</span>
+            {DATA_VERSION && <span className="text-[11px] opacity-90">数据截至 {DATA_VERSION}</span>}
           </div>
           <div className="grid grid-cols-4 gap-1 mt-3 max-w-[520px]">
             {[
