@@ -103,7 +103,7 @@ export function SegmentedTabs({
               full ? 'flex-1' : 'shrink-0',
               h,
               active
-                ? 'bg-[var(--surface)] text-[var(--text)] shadow-[var(--shadow-xs)] border border-[var(--border)]'
+                ? 'bg-[var(--primary)] text-[var(--on-primary)] border border-transparent'
                 : 'text-[var(--text-tertiary)] hover:text-[var(--text)] border border-transparent',
             ].join(' ')}
           >

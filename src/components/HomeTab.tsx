@@ -197,7 +197,10 @@ export default function HomeTab({ onNavigate }: Props) {
     <div className="space-y-6">
 
       {/* 品牌色概览条：标题 + 数据版本 + 四个关键数字（替代原来的四张统计卡） */}
-      <section className="relative overflow-hidden rounded-[14px] bg-[var(--primary)] text-[var(--on-primary)] px-4 py-3.5">
+      <section
+        className="relative overflow-hidden rounded-[14px] text-[var(--on-primary)] px-4 py-3.5"
+        style={{ background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%)' }}
+      >
         <Icon as={Wheat} size="lg" className="absolute -right-3 -top-4 opacity-[0.14]" style={{ width: 112, height: 112 }} />
         <div className="relative">
           <div className="flex items-baseline justify-between gap-3">
@@ -225,7 +228,7 @@ export default function HomeTab({ onNavigate }: Props) {
         <SectionHeader title="本期内容" icon={Sparkles} />
         <div className="grid sm:grid-cols-2 gap-2">
           {shudiLeft > 0 && (
-            <RowCard onClick={() => onNavigate('more_shudi')} chevron>
+            <RowCard onClick={() => onNavigate('more_shudi')} chevron tone="warning">
               <div className="flex items-center gap-3">
                 <span className="w-10 h-10 shrink-0 rounded-[8px] grid place-items-center bg-[var(--warning-bg)] text-[var(--warning-fg)]">
                   <Icon as={Carrot} size="md" />
