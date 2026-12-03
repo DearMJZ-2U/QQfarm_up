@@ -68,11 +68,8 @@ export default function PedestalAtlasTab() {
   const all = [...PEDESTALS, ...ORPHANS];
 
   return (
-    <div className="space-y-5 fade-in pt-3">
+    <div className="space-y-5 pt-3">
       <header className="page-header">
-        <span className="page-header-chip" style={{ background: 'var(--sun-bg)', color: 'var(--sun-deep)' }}>
-          <Box size={11} strokeWidth={2.5} /> 展台图鉴
-        </span>
         <h2 className="page-header-title">藏品展台 · {all.length} 个</h2>
         <p className="page-header-subtitle">已配置 {PEDESTALS.length} 个 · 待放出 {ORPHANS.length} 个</p>
       </header>

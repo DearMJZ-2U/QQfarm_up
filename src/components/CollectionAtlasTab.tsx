@@ -2,7 +2,8 @@ import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, X, ZoomIn, Lock } from 'lucide-react';
 import collectionData from '../data/collection_atlas.json';
-import { RemoteImage, EmptyState, PillTabGroup, Portal, StatTile, publicUrl } from './shared';
+import { RemoteImage, EmptyState, Portal, StatTile, publicUrl } from './shared';
+import { SegmentedTabs } from './ui';
 
 // 藏品图鉴 —— 5 系列 × 6 件 = 30 件（2026-10-31 蓝晶土地版本）
 // 数据来自 collection_atlas.json（随数据快照一并生成）
@@ -192,11 +193,8 @@ export default function CollectionAtlasTab() {
   const totalGroups = SERIES.reduce((n, s) => n + s.groups.length, 0);
 
   return (
-    <div className="space-y-5 fade-in pt-3">
+    <div className="space-y-5 pt-3">
       <header className="page-header">
-        <span className="page-header-chip" style={{ background: 'var(--plum-bg)', color: 'var(--plum-deep)' }}>
-          <Sparkles size={11} strokeWidth={2.5} /> 藏品图鉴
-        </span>
         <h2 className="page-header-title">珍藏室 · {SUMMARY.itemCount} 件藏品</h2>
         <p className="page-header-subtitle">{SUMMARY.seriesCount} 个系列 · 蓝晶土地藏品变异产出</p>
       </header>
@@ -209,15 +207,13 @@ export default function CollectionAtlasTab() {
       </div>
 
       {/* 系列筛选 */}
-      <PillTabGroup
+      <SegmentedTabs
         items={[
-          { id: 'all', label: '全部', emoji: '🏺' },
-          ...SERIES.map(s => ({ id: String(s.seriesId), label: s.name, emoji: '✨' })),
+          { id: 'all', label: '全部' },
+          ...SERIES.map(s => ({ id: String(s.seriesId), label: s.name })),
         ]}
         value={filter}
         onChange={setFilter}
-        accent="plum"
-        size="md"
       />
 
       <div className="space-y-3">

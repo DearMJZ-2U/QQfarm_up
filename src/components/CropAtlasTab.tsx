@@ -5,7 +5,8 @@ import seedsData from '../data/seeds.json';
 import plantData from '../data/Plant.json';
 import itemsData from '../data/items.json';
 import releaseBatches from '../data/release_batches.json';
-import { CropImage, GrowthPhases, Portal, EmptyState, StatTile as StatTileBase, PillTabGroup } from './shared';
+import { CropImage, GrowthPhases, Portal, EmptyState, StatTile as StatTileBase } from './shared';
+import { SegmentedTabs } from './ui';
 
 const seedsList = Array.isArray(seedsData) ? seedsData : (seedsData.rows || []);
 
@@ -81,10 +82,9 @@ export default function CropAtlasTab() {
     .filter(g => g.items.length > 0);
 
   return (
-    <div className="space-y-4 fade-in">
+    <div className="space-y-4">
       {/* Hero */}
       <header className="page-header">
-        <span className="page-header-chip"><Sprout size={11} strokeWidth={2.5} /> 作物图鉴</span>
         <h2 className="page-header-title">
           全部 <span style={{ color: 'var(--leaf-deep)' }}>{seedsList.length}</span> 种作物
         </h2>
@@ -107,16 +107,15 @@ export default function CropAtlasTab() {
           )}
         </div>
         <div className="flex items-center gap-2">
-          <PillTabGroup
+          <SegmentedTabs
+            size="sm"
             items={[
-              { id: 'all', label: '全部', emoji: '🌿' },
-              { id: '1',   label: '单季', emoji: '🌾' },
-              { id: '2',   label: '双季', emoji: '🔁' },
+              { id: 'all', label: '全部' },
+              { id: '1', label: '单季' },
+              { id: '2', label: '双季' },
             ]}
             value={seasonFilter}
             onChange={(id) => setSeasonFilter(id as 'all' | '1' | '2')}
-            accent="leaf"
-            size="sm"
           />
           <span className="ml-auto text-[10px] font-mono text-[var(--ink-mute)] tnum">显示 {filtered.length}</span>
         </div>

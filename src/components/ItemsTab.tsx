@@ -383,12 +383,9 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
   const visibleCount = visibleItems.filter((it: any) => (it as any).kind !== 'groupHeader').length;
 
   return (
-    <div className="space-y-4 fade-in" data-category-id={catId}>
+    <div className="space-y-4" data-category-id={catId}>
       {/* Hero */}
       <header className="page-header">
-        <span className="page-header-chip" style={{ background: 'var(--berry-bg)', color: 'var(--berry-deep)' }}>
-          <ShoppingBag size={11} strokeWidth={2.5} /> 道具目录
-        </span>
         <h2 className="page-header-title">全部商店道具</h2>
         <p className="page-header-subtitle">
           {categories.length} 个分类 · {categories.reduce((s, c) => s + categoryCount(c), 0)} 件道具

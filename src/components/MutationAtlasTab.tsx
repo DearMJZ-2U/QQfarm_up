@@ -4,8 +4,9 @@ import { Dna, Sparkles, X, BookOpen, TrendingUp } from 'lucide-react';
 import mutationData from '../data/mutation_atlas.json';
 import bonusData from '../data/super_atlas_bonus.json';
 import bichonForms from '../data/bichon_forms.json';
-import { CropImage, GrowthPhases, RemoteImage, mutationIconUrls, goldenAtlasImageUrls, goldSeedIds, Portal, StatTile, PillTabGroup, EmptyState, publicUrl } from './shared';
+import { CropImage, GrowthPhases, RemoteImage, mutationIconUrls, goldenAtlasImageUrls, goldSeedIds, Portal, StatTile, EmptyState, publicUrl } from './shared';
 import { MUTATION_RULES, MUTATION_PROBABILITIES, COLLECTION_PROBABILITIES, getProbabilitiesFor } from '../data/mutation-rules';
+import { SegmentedTabs } from './ui';
 
 type BonusType = 'exp' | 'steal' | 'fert' | 'gold';
 
@@ -281,37 +282,32 @@ export default function MutationAtlasTab() {
   ];
 
   return (
-    <div className="space-y-5 fade-in">
+    <div className="space-y-5">
       {/* Hero */}
       <header className="page-header">
-        <span className="page-header-chip" style={{ background: 'var(--berry-bg)', color: 'var(--berry-deep)' }}>
-          <Dna size={11} strokeWidth={2.5} /> 变异图鉴
-        </span>
         <h2 className="page-header-title">稀有变种与超变</h2>
         <p className="page-header-subtitle">{mutationTypes.length} 种变异 · {goldenAtlas.goldenFruit.length + goldenAtlas.costumeFruit.length + goldenAtlas.eventFruit.length} 件黄金/装扮/活动果实</p>
       </header>
 
       {/* Main tab toggle */}
-      <PillTabGroup
+      <SegmentedTabs
         items={[
-          { id: 'types',  label: '变异宝典',     emoji: '🧬' },
-          { id: 'golden', label: '超变图鉴',     emoji: '✨' },
-          { id: 'bonus',  label: '属性加成',     emoji: '📈', count: bonusData.levels.length },
+          { id: 'types', label: '变异宝典' },
+          { id: 'golden', label: '超变图鉴' },
+          { id: 'bonus', label: '属性加成', count: bonusData.levels.length },
         ]}
         value={tab}
         onChange={(id) => setTab(id as 'types' | 'golden' | 'bonus')}
-        accent="berry"
-        size="md"
       />
 
       {tab === 'types' && (
         <>
-          <div className="sticker p-4" style={{ borderLeft: '4px solid var(--berry)' }}>
+          <div className="sticker p-4" style={{ borderLeft: '3px solid var(--primary)' }}>
             <div className="flex items-center gap-1.5 mb-2">
-              <BookOpen size={12} strokeWidth={2.5} className="text-[var(--berry-deep)]" />
-              <span className="text-[11px] font-bold text-[var(--berry-deep)] uppercase tracking-wide">变异规则</span>
+              <BookOpen size={14} strokeWidth={1.5} className="text-[var(--text-tertiary)]" />
+              <span className="text-[12px] font-semibold text-[var(--text-secondary)]">变异规则</span>
             </div>
-            <ol className="space-y-1.5 text-[11px] text-[var(--ink-soft)] leading-relaxed list-decimal list-inside">
+            <ol className="space-y-1.5 text-[12px] text-[var(--text-secondary)] leading-relaxed list-decimal list-inside">
               {MUTATION_RULES.map((r, i) => <li key={i}>{r}</li>)}
             </ol>
           </div>
@@ -492,12 +488,11 @@ export default function MutationAtlasTab() {
 
       {tab === 'golden' && (
         <>
-          <PillTabGroup
+          <SegmentedTabs
+            size="sm"
             items={goldenTabs.map(t => ({ id: t.id, label: t.label, count: t.count }))}
             value={goldenTab}
             onChange={(id) => setGoldenTab(id as 'goldenFruit' | 'costumeFruit' | 'eventFruit')}
-            accent="sun"
-            size="md"
           />
 
           <div className="space-y-2 sm:space-y-2.5">

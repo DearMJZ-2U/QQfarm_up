@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Sprout, X, ZoomIn } from 'lucide-react';
 import ranchData from '../data/ranch_atlas.json';
 import ranchSheets from '../data/ranch_sheets.json';
-import { RemoteImage, EmptyState, PillTabGroup, Portal, StatTile, publicUrl } from './shared';
+import { RemoteImage, EmptyState, Portal, StatTile, publicUrl } from './shared';
+import { SegmentedTabs } from './ui';
 
 // 牧场图鉴 —— 56 只牧场动物（ItemInfo type=105，官方 Illustrated「牧场图鉴」排序）
 // 2026-11-16：24 只基础动物 + 4 只新增小型（豪猪/龙猫/孔雀/貂）+ 28 只「巨大化幼崽」（65001-65016 窝 / 75001-75012 棚）
@@ -231,27 +232,22 @@ export default function RanchAtlasTab() {
   const keepCount = ANIMALS.length - giantCount;
 
   return (
-    <div className="space-y-5 fade-in">
+    <div className="space-y-5">
       <header className="page-header">
-        <span className="page-header-chip" style={{ background: 'var(--leaf-bg)', color: 'var(--leaf-deep)' }}>
-          <Sprout size={11} strokeWidth={2.5} /> 牧场图鉴
-        </span>
         <h2 className="page-header-title">养大它们，收获产物</h2>
         <p className="page-header-subtitle">
           图鉴 {ANIMALS.length} 条 · 可养 {keepCount} 种（窝 {ANIMALS.filter((a) => a.category === '窝' && !isGiant(a)).length} / 棚 {ANIMALS.filter((a) => a.category === '棚' && !isGiant(a)).length}）· 巨大化幼崽 {giantCount} 只
         </p>
       </header>
 
-      <PillTabGroup
+      <SegmentedTabs
         items={[
-          { id: 'all', label: '全部', emoji: '🐾', count: countOf('all') },
-          { id: '窝', label: '窝', emoji: '🪹', count: countOf('窝') },
-          { id: '棚', label: '棚', emoji: '🏠', count: countOf('棚') },
+          { id: 'all', label: '全部', count: countOf('all') },
+          { id: '窝', label: '窝', count: countOf('窝') },
+          { id: '棚', label: '棚', count: countOf('棚') },
         ]}
         value={filter}
         onChange={(id) => setFilter(id as CatFilter)}
-        accent="leaf"
-        size="md"
       />
 
       {list.length === 0 ? (

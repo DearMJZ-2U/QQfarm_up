@@ -113,10 +113,9 @@ export default function LandUpgradeCalcTab() {
   ];
 
   return (
-    <div className="space-y-5 fade-in pt-3">
+    <div className="space-y-5">
       {/* Hero */}
       <header className="page-header">
-        <span className="page-header-chip"><TrendingUp size={11} strokeWidth={2.5} /> 土地升级所需</span>
         <h2 className="page-header-title">升到目标等级 · 所需一览</h2>
         <p className="page-header-subtitle">输入当前 / 目标等级，自动算出经验、金币、金豆</p>
       </header>

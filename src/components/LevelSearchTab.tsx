@@ -43,10 +43,9 @@ export default function LevelSearchTab() {
   const visibleRows = filtered.filter(l => l.level >= rangeStart && l.level <= rangeEnd);
 
   return (
-    <div className="space-y-5 fade-in pt-3">
+    <div className="space-y-5">
       {/* Hero */}
       <header className="page-header">
-        <span className="page-header-chip"><BarChart3 size={11} strokeWidth={2.5} /> 等级查询</span>
         <h2 className="page-header-title">Lv 1 → Lv {maxLevel}</h2>
         <p className="page-header-subtitle">完整 {maxLevel} 级经验表 · 累计与升级所需</p>
       </header>

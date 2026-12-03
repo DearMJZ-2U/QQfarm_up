@@ -3,7 +3,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Home, Package, FolderTree, X, ZoomIn } from 'lucide-react';
 import costumeData from '../data/costume_atlas.json';
 import { groupCostumesBySet, buildOrderedSections, type CostumeItem, type CostumeSet } from '../data/costume-sets';
-import { RemoteImage, costumeImageUrls, EmptyState, PillTabGroup, Portal } from './shared';
+import { RemoteImage, costumeImageUrls, EmptyState, Portal } from './shared';
+import { SegmentedTabs } from './ui';
 
 const tagChip: Record<string, string> = {
   '默认': 'chip-ink',
@@ -303,25 +304,20 @@ export default function CostumeAtlasTab() {
 
   return (
     <ZoomCtx.Provider value={setZoom}>
-      <div className="space-y-5 fade-in">
+      <div className="space-y-5">
         {/* Hero */}
         <header className="page-header">
-          <span className="page-header-chip" style={{ background: 'var(--sky-bg)', color: 'var(--sky-deep)' }}>
-            <Home size={11} strokeWidth={2.5} /> 装扮图鉴
-          </span>
           <h2 className="page-header-title">打扮你的农场</h2>
           <p className="page-header-subtitle">{categories.length} 大类装扮共 {totalItems} 件 · 点击卡片可查看大图</p>
         </header>
 
-        <PillTabGroup
+        <SegmentedTabs
           items={[
-            { id: 'set',        label: '套装分类', emoji: '🎁' },
-            { id: 'functional', label: '功能分类', emoji: '🗂️' },
+            { id: 'set', label: '套装分类' },
+            { id: 'functional', label: '功能分类' },
           ]}
           value={view}
           onChange={(id) => setView(id as ViewTab)}
-          accent="orange"
-          size="md"
         />
 
         {view === 'set' && <SetView />}

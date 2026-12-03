@@ -2,7 +2,8 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Map as MapIcon, Layers3, TrendingUp, BarChart3 } from 'lucide-react';
 import landsData from '../data/lands_atlas.json';
-import { PillTabGroup, StatTile } from './shared';
+import { StatTile } from './shared';
+import { SegmentedTabs } from './ui';
 
 const BASE = (import.meta as any).env?.BASE_URL || '/';
 const CLEAN_BASE = BASE.endsWith('/') ? BASE : BASE + '/';
@@ -135,12 +136,9 @@ export default function LandAtlasTab() {
   const [tab, setTab] = React.useState<'plots' | 'upgrades' | 'steal' | 'multiGrid'>('plots');
 
   return (
-    <div className="space-y-6 fade-in">
+    <div className="space-y-6">
       {/* Hero */}
       <header className="page-header">
-        <span className="page-header-chip" style={{ background: 'var(--orange-bg)', color: 'var(--orange-deep)' }}>
-          <MapIcon size={11} strokeWidth={2.5} /> 土地图鉴
-        </span>
         <h2 className="page-header-title">24 块地 · 6 种土壤</h2>
         <p className="page-header-subtitle">从开垦到升级的全套数据</p>
       </header>
@@ -205,18 +203,16 @@ export default function LandAtlasTab() {
         </div>
       </section>
 
-      {/* Tab toggle — 统一 PillTabGroup */}
-      <PillTabGroup
+      {/* 子页切换 */}
+      <SegmentedTabs
         items={[
-          { id: 'plots',     label: '地块布局', emoji: '🗺️' },
-          { id: 'upgrades',  label: '升级需求', emoji: '📈' },
-          { id: 'steal',     label: '偷菜权重', emoji: '🥷' },
-          { id: 'multiGrid', label: '多格土地', emoji: '🧱' },
+          { id: 'plots', label: '地块布局' },
+          { id: 'upgrades', label: '升级需求' },
+          { id: 'steal', label: '偷菜权重' },
+          { id: 'multiGrid', label: '多格土地' },
         ]}
         value={tab}
         onChange={(id) => setTab(id as 'plots' | 'upgrades' | 'steal' | 'multiGrid')}
-        accent="orange"
-        size="md"
       />
 
       {tab === 'plots' && (
