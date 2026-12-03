@@ -12,6 +12,8 @@ export interface StatTileProps {
   trend?: { dir: 'up' | 'down'; text: string };
   /** 语义色：只表达数据状态，不再按 6 种装饰色区分 */
   tone?: 'neutral' | 'success' | 'warning' | 'danger';
+  /** 用品牌色浅底填充：用于首页概览这种「整块强调」的位置 */
+  tint?: boolean;
   muted?: boolean;
   className?: string;
 }
@@ -31,15 +33,18 @@ export function StatTile({
   icon,
   trend,
   tone = 'neutral',
+  tint,
   muted,
   className = '',
 }: StatTileProps) {
   return (
     <div
       className={[
-        'flex flex-col gap-1 min-w-0 p-3 rounded-[12px]',
-        'bg-[var(--surface)] border',
-        TONE_BORDER[tone],
+        'flex flex-col gap-1 min-w-0 p-3 rounded-[12px] border',
+        tint
+          ? 'bg-[var(--primary-subtle)] border-[var(--success-border)]'
+          : 'bg-[var(--surface)]',
+        tint ? '' : TONE_BORDER[tone],
         muted ? 'opacity-50' : '',
         className,
       ].filter(Boolean).join(' ')}

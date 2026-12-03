@@ -196,11 +196,29 @@ export default function HomeTab({ onNavigate }: Props) {
   return (
     <div className="space-y-6">
 
-      {/* 页头：标题 + 数据版本 */}
-      <div className="flex items-baseline justify-between gap-3">
-        <h1 className="text-[20px] font-bold tracking-[-0.02em] text-[var(--text)]">收益速算</h1>
-        <span className="text-[11px] text-[var(--text-tertiary)]">数据截至 2026-11-16</span>
-      </div>
+      {/* 品牌色概览条：标题 + 数据版本 + 四个关键数字（替代原来的四张统计卡） */}
+      <section className="relative overflow-hidden rounded-[14px] bg-[var(--primary)] text-[var(--on-primary)] px-4 py-3.5">
+        <Icon as={Wheat} size="lg" className="absolute -right-3 -top-4 opacity-[0.14]" style={{ width: 112, height: 112 }} />
+        <div className="relative">
+          <div className="flex items-baseline justify-between gap-3">
+            <h1 className="text-[18px] font-bold tracking-[-0.02em]">收益速算</h1>
+            <span className="text-[11px] opacity-75">数据截至 2026-11-16</span>
+          </div>
+          <div className="grid grid-cols-4 gap-1 mt-3">
+            {[
+              ['作物', stats.seeds],
+              ['超变', stats.goldFruits],
+              ['变异', stats.mutations],
+              ['地块', stats.lands],
+            ].map(([label, value]) => (
+              <div key={label as string}>
+                <div className="font-mono tabular-nums text-[19px] font-bold leading-none">{value}</div>
+                <div className="text-[11px] opacity-75 mt-1">{label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* 本期内容 */}
       <section>
@@ -243,14 +261,6 @@ export default function HomeTab({ onNavigate }: Props) {
           </RowCard>
         </div>
       </section>
-
-      {/* 概览 */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        <StatTile label="作物" value={stats.seeds} unit="种" icon={Wheat} />
-        <StatTile label="超变果实" value={stats.goldFruits} unit="个" icon={Sparkles} />
-        <StatTile label="变异类型" value={stats.mutations} unit="种" icon={Zap} />
-        <StatTile label="地块" value={stats.lands} unit="块" icon={PawPrint} />
-      </div>
 
       {/* 主内容：桌面左右分栏 */}
       <div className="space-y-6 lg:grid lg:grid-cols-12 lg:gap-6 lg:space-y-0">

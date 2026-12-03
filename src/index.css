@@ -802,7 +802,7 @@ html, body {
 .stat-tile-berry  { border-color: var(--danger-border); }
 .stat-tile-sky    { border-color: var(--info-border); }
 .stat-tile-plum   { border-color: var(--data-purple-bg); }
-.stat-tile-ink    { background: var(--bg-subtle); border-color: var(--border); }
+.stat-tile-ink    { border-color: var(--border-strong); }
 
 .stat-tile-label {
   font-size: var(--text-xs);

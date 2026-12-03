@@ -264,7 +264,7 @@ export default function App() {
         onSelect={handleSideSelect}
         brand={
           <div className="flex items-center gap-2 min-w-0">
-            <span className="w-7 h-7 rounded-[6px] grid place-items-center bg-[var(--primary-subtle)] text-[var(--primary)] shrink-0">
+            <span className="w-7 h-7 rounded-[6px] grid place-items-center bg-[var(--primary)] text-[var(--on-primary)] shrink-0">
               <Icon as={Wheat} size="sm" />
             </span>
             <span className="text-[13px] font-bold truncate">QQ农场收益计算器</span>
@@ -289,7 +289,7 @@ export default function App() {
           style={{ backgroundColor: 'color-mix(in srgb, var(--surface) 86%, transparent)' }}
         >
           <div className="flex-1 min-w-0 flex items-center gap-2">
-            <span className="lg:hidden w-7 h-7 rounded-[6px] grid place-items-center bg-[var(--primary-subtle)] text-[var(--primary)] shrink-0">
+            <span className="lg:hidden w-7 h-7 rounded-[6px] grid place-items-center bg-[var(--primary)] text-[var(--on-primary)] shrink-0">
               <Icon as={Wheat} size="sm" />
             </span>
             <div className="min-w-0 leading-tight">
