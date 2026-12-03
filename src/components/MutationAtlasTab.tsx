@@ -218,7 +218,7 @@ function BichonDetail({ onClose }: { onClose: () => void }) {
                     <img src={publicUrl(f.file)} alt={`比熊变异形态·${f.name}`}
                       className="w-full aspect-square rounded-full object-cover"
                       style={{ background: 'var(--surface)' }} loading="lazy" />
-                    <span className="text-[10px] sm:text-[11px] font-bold text-[var(--ink)]">{f.name}</span>
+                    <span className="text-[11px] sm:text-[11px] font-bold text-[var(--ink)]">{f.name}</span>
                   </div>
                 ))}
               </div>
@@ -231,7 +231,7 @@ function BichonDetail({ onClose }: { onClose: () => void }) {
                   <figure key={s.id} className="sticker-soft p-2">
                     <img src={publicUrl(s.file)} alt={`比熊变异官方配图（${s.face}）`}
                       className="w-full rounded-xl" loading="lazy" />
-                    <figcaption className="mt-1.5 text-[10px] sm:text-[11px] text-[var(--ink-mute)] text-center">
+                    <figcaption className="mt-1.5 text-[11px] sm:text-[11px] text-[var(--ink-mute)] text-center">
                       中央形态：{s.face}
                     </figcaption>
                   </figure>
@@ -239,7 +239,7 @@ function BichonDetail({ onClose }: { onClose: () => void }) {
               </div>
             </div>
 
-            <div className="px-4 sm:px-5 py-2.5 text-[10px] sm:text-[11px] text-[var(--ink-mute)] leading-relaxed rounded-2xl"
+            <div className="px-4 sm:px-5 py-2.5 text-[11px] sm:text-[11px] text-[var(--ink-mute)] leading-relaxed rounded-2xl"
               style={{ background: 'var(--bg-2)', border: '1.5px solid var(--line)' }}>
               {(bichonForms as any).formNote}
             </div>
@@ -325,6 +325,9 @@ export default function MutationAtlasTab() {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25, delay: i * 0.03 }}
                   onClick={hasForms ? () => setBichonOpen(true) : undefined}
+                  role={hasForms ? 'button' : undefined}
+                  tabIndex={hasForms ? 0 : undefined}
+                  onKeyDown={hasForms ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setBichonOpen(true); } } : undefined}
                   className={`sticker p-3 sm:p-4 flex items-start gap-3 sm:gap-4 ${hasForms ? 'sticker-press cursor-pointer' : ''}`}>
                   <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl flex items-center justify-center flex-shrink-0"
                     style={{ background: 'var(--berry-bg)' }}>
@@ -351,9 +354,9 @@ export default function MutationAtlasTab() {
                       })}
                     </div>
                     <div className="text-[11px] sm:text-sm font-mono font-bold text-[var(--berry-deep)] tnum">{mt.effectValue}</div>
-                    <div className="text-[10px] sm:text-[11px] text-[var(--ink-mute)] mt-0.5 sm:mt-1 leading-snug">{mt.desc}</div>
+                    <div className="text-[11px] sm:text-[11px] text-[var(--ink-mute)] mt-0.5 sm:mt-1 leading-snug">{mt.desc}</div>
                     {hasForms && (
-                      <div className="text-[10px] sm:text-[11px] font-bold mt-1 text-[var(--berry-deep)]">
+                      <div className="text-[11px] sm:text-[11px] font-bold mt-1 text-[var(--berry-deep)]">
                         点击查看 {formCount} 款变异形态 →
                       </div>
                     )}
@@ -389,10 +392,10 @@ export default function MutationAtlasTab() {
                     <div className="px-3 py-2 flex items-center gap-2"
                       style={{ background: 'var(--bg-2)' }}>
                       <span className={`chip ${meta.chip}`} style={{ fontSize: '0.7rem' }}>{meta.label}</span>
-                      <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wide text-[var(--ink-mute)]">
+                      <span className="text-[11px] sm:text-[11px] font-bold tracking-wide text-[var(--ink-mute)]">
                         {group.quality === '无' ? '不区分品质' : '品质'}
                       </span>
-                      <span className="ml-auto text-[10px] sm:text-[11px] font-mono tnum text-[var(--ink-mute)]">
+                      <span className="ml-auto text-[11px] sm:text-[11px] font-mono tnum text-[var(--ink-mute)]">
                         {group.rows.length} 项 · 发布新→旧
                       </span>
                     </div>
@@ -405,7 +408,7 @@ export default function MutationAtlasTab() {
                           <div key={`${p.name}-${p.quality}-${ri}`}
                             className="px-3 py-2.5 sm:py-3 flex items-center gap-2.5 sm:gap-3 transition-colors hover:bg-[var(--surface-soft)]">
                             {/* 发布序次：第 1 项=最新 */}
-                            <div className="w-4 flex-shrink-0 text-center text-[9px] sm:text-[10px] font-mono tnum"
+                            <div className="w-4 flex-shrink-0 text-center text-[11px] sm:text-[11px] font-mono tnum"
                               style={{ color: ri === 0 ? meta.bar : 'var(--ink-mute)', opacity: ri === 0 ? 1 : 0.5 }}
                               title={ri === 0 ? '本档最新发布' : `本档第 ${ri + 1} 新`}>
                               {ri + 1}
@@ -434,7 +437,7 @@ export default function MutationAtlasTab() {
               })}
             </div>
 
-            <div className="px-4 sm:px-5 py-2.5 text-[10px] sm:text-[11px] text-[var(--ink-mute)] leading-relaxed"
+            <div className="px-4 sm:px-5 py-2.5 text-[11px] sm:text-[11px] text-[var(--ink-mute)] leading-relaxed"
               style={{ background: 'var(--bg-2)', borderTop: '1.5px solid var(--line)' }}>
               排序：品质由高到低（天工 &gt; 珍品 &gt; 稀有 &gt; 普通 &gt; 不分品质），同一品质内按变异发布新→旧（左侧序次，1 = 本档最新）。横条长度按该档最高概率归一化，只反映相对高低；数值来源为游戏内变异说明（万分比换算）。
             </div>
@@ -462,7 +465,7 @@ export default function MutationAtlasTab() {
                       className="px-3 py-2.5 sm:py-3 flex items-center gap-2.5 sm:gap-3 transition-colors hover:bg-[var(--surface-soft)]">
                       <div className="w-16 sm:w-20 flex-shrink-0">
                         <div className="font-bold text-xs sm:text-sm text-[var(--ink)] truncate">{c.seriesName}</div>
-                        <div className="text-[9px] sm:text-[10px] text-[var(--ink-mute)] truncate">{c.groupName}</div>
+                        <div className="text-[11px] sm:text-[11px] text-[var(--ink-mute)] truncate">{c.groupName}</div>
                       </div>
                       <div className="flex-1 min-w-0 h-2.5 sm:h-3 rounded-full overflow-hidden" style={{ background: 'var(--line)' }}>
                         <div className="h-full rounded-full transition-all duration-500"
@@ -470,13 +473,13 @@ export default function MutationAtlasTab() {
                       </div>
                       <div className="w-14 sm:w-16 flex-shrink-0 text-right">
                         <div className="font-mono tnum font-bold text-sm sm:text-base" style={{ color: 'var(--plum-deep)' }}>{c.rate}</div>
-                        <div className="text-[9px] text-[var(--ink-mute)]">保底 {c.guarantee} 次</div>
+                        <div className="text-[11px] text-[var(--ink-mute)]">保底 {c.guarantee} 次</div>
                       </div>
                     </div>
                   );
                 })}
               </div>
-              <div className="px-4 sm:px-5 py-2.5 text-[10px] sm:text-[11px] text-[var(--ink-mute)] leading-relaxed"
+              <div className="px-4 sm:px-5 py-2.5 text-[11px] sm:text-[11px] text-[var(--ink-mute)] leading-relaxed"
                 style={{ background: 'var(--bg-2)', borderTop: '1.5px solid var(--line)' }}>
                 藏品变异只在<b>蓝晶土地</b>上触发，概率随作物时长升高（4h 1.17% → 24h 6.52%）；稀有/珍品/天工作物统一 3.33%。
                 各档保底独立累计（4h 120 次 / 8h 60 次 / 12h 40 次 / 24h 20 次 / 稀有以上 40 次），满次数必定触发。数值来源为游戏 CollectionGroup 表（万分比换算）。
@@ -514,6 +517,9 @@ export default function MutationAtlasTab() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.22, delay: Math.min(i * 0.02, 0.3) }}
                     onClick={() => setDetail({ ...g, seedId: g.seedId, cropId: g.cropId, points: g.points, exp: g.exp, fruit: g.fruit, desc: g.desc, note: (g as any).note })}
+                    role="button"
+                    tabIndex={0}
+                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setDetail({ ...g, seedId: g.seedId, cropId: g.cropId, points: g.points, exp: g.exp, fruit: g.fruit, desc: g.desc, note: (g as any).note }); } }}
                     className="sticker sticker-press p-3 sm:p-4 flex items-center gap-3 sm:gap-4 cursor-pointer">
                     <div className="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl flex items-center justify-center flex-shrink-0"
                       style={{ background: isGold ? 'var(--sun-bg)' : 'var(--plum-bg)' }}>
@@ -528,7 +534,7 @@ export default function MutationAtlasTab() {
                         <span className="font-bold text-sm sm:text-base text-[var(--ink)] truncate">{g.name}</span>
                         <span className="chip chip-sun flex-shrink-0">+{g.points}</span>
                       </div>
-                      <div className="text-[10px] sm:text-[11px] text-[var(--ink-mute)] font-mono tnum">
+                      <div className="text-[11px] sm:text-[11px] text-[var(--ink-mute)] font-mono tnum">
                         经验 <span className="font-bold text-[var(--plum-deep)]">{g.exp > 0 ? g.exp : '—'}</span>
                         <span className="mx-1.5 opacity-40">·</span>
                         果实 <span className="font-bold text-[var(--leaf-deep)]">{g.fruit}</span>
@@ -539,7 +545,7 @@ export default function MutationAtlasTab() {
                           </>
                         )}
                       </div>
-                      <div className="text-[10px] sm:text-[11px] text-[var(--ink-soft)] mt-0.5 sm:mt-1 line-clamp-1">{g.desc}</div>
+                      <div className="text-[11px] sm:text-[11px] text-[var(--ink-soft)] mt-0.5 sm:mt-1 line-clamp-1">{g.desc}</div>
                     </div>
                     <Sparkles size={14} className="text-[var(--ink-mute)] flex-shrink-0" />
                   </motion.div>
@@ -555,7 +561,7 @@ export default function MutationAtlasTab() {
           <div className="sticker p-3 sm:p-4" style={{ borderLeft: '4px solid var(--sun)' }}>
             <div className="flex items-center gap-1.5 mb-1.5">
               <TrendingUp size={12} strokeWidth={2.5} className="text-[var(--sun-deep)]" />
-              <span className="text-[11px] font-bold text-[var(--sun-deep)] uppercase tracking-wide">{bonusData.title}</span>
+              <span className="text-[11px] font-bold text-[var(--sun-deep)] tracking-wide">{bonusData.title}</span>
             </div>
             <p className="text-[11px] sm:text-xs text-[var(--ink-soft)] leading-relaxed">
               {bonusData.desc}
@@ -576,7 +582,7 @@ export default function MutationAtlasTab() {
               <h3 className="font-display text-base sm:text-lg font-bold text-[var(--sun-deep)]">等级加成一览</h3>
               <span className="chip chip-sun ml-auto" style={{ fontSize: '0.65rem' }}>{bonusData.levels.length} 级</span>
             </div>
-            <div className="px-4 sm:px-5 pt-3 pb-1.5 hidden sm:grid grid-cols-12 gap-2 text-xs sm:text-sm font-bold uppercase tracking-wide text-[var(--ink-mute)]">
+            <div className="px-4 sm:px-5 pt-3 pb-1.5 hidden sm:grid grid-cols-12 gap-2 text-xs sm:text-sm font-bold tracking-wide text-[var(--ink-mute)]">
               <div className="col-span-2">等级</div>
               <div className="col-span-3">所需图鉴进度</div>
               <div className="col-span-2">类型</div>

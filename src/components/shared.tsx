@@ -200,9 +200,9 @@ export function GrowthPhases({ seedId, cropNum, gold = false, timings }: {
               <MultiImage urls={resolvePhaseUrls({ seedId, cropNum, phase: p.phase, gold })} alt={p.label} size={80} className="hidden sm:block lg:hidden" rounded />
               <MultiImage urls={resolvePhaseUrls({ seedId, cropNum, phase: p.phase, gold })} alt={p.label} size={96} className="hidden lg:block" rounded />
             </div>
-            <div className="text-[10px] sm:text-xs font-bold text-[var(--ink-mute)] tracking-tight">{p.label}</div>
+            <div className="text-[11px] sm:text-xs font-bold text-[var(--ink-mute)] tracking-tight">{p.label}</div>
             {p.sec > 0 && (
-              <div className="text-[9px] sm:text-[10px] text-[var(--ink-mute)]/75 -mt-1 tnum">{formatSec(p.sec)}</div>
+              <div className="text-[11px] sm:text-[11px] text-[var(--ink-mute)]/75 -mt-1 tnum">{formatSec(p.sec)}</div>
             )}
           </div>
           {i < phaseNames.length - 1 && (
@@ -685,7 +685,7 @@ export function ToggleCard({
           )}
           <span className="text-xs font-bold text-[var(--ink)]">{label}</span>
         </div>
-        <div className="text-[10px] text-[var(--ink-mute)] leading-snug">{hint}</div>
+        <div className="text-[11px] text-[var(--ink-mute)] leading-snug">{hint}</div>
       </div>
     </label>
   );
@@ -719,7 +719,7 @@ export function LevelRangeInput({
     <div className="space-y-3">
       <div className="flex items-center gap-2">
         <div className="flex-1 min-w-0">
-          <div className="text-[10px] uppercase tracking-widest font-bold text-[var(--ink-mute)] mb-1">{fromPlaceholder}</div>
+          <div className="text-[11px] font-bold text-[var(--ink-mute)] mb-1">{fromPlaceholder}</div>
           <input
             type="number"
             value={from}
@@ -735,7 +735,7 @@ export function LevelRangeInput({
           <ArrowRight size={14} strokeWidth={2.5} />
         </div>
         <div className="flex-1 min-w-0">
-          <div className="text-[10px] uppercase tracking-widest font-bold text-[var(--ink-mute)] mb-1">{toPlaceholder}</div>
+          <div className="text-[11px] font-bold text-[var(--ink-mute)] mb-1">{toPlaceholder}</div>
           <input
             type="number"
             value={to}

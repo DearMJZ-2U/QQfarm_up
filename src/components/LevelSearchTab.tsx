@@ -90,7 +90,7 @@ export default function LevelSearchTab() {
           </button>
         </div>
         {rangeInvalid && (
-          <div className="text-[10px] text-[var(--berry-deep)] font-bold px-1">起止等级顺序应为「小 → 大」</div>
+          <div className="text-[11px] text-[var(--berry-deep)] font-bold px-1">起止等级顺序应为「小 → 大」</div>
         )}
       </div>
 

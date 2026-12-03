@@ -41,7 +41,7 @@ export function Tile({ label, icon, image, count, onClick, className = '' }: Til
         {label}
       </span>
       {/* 数量行固定占位，保证同一行里有没有数字的磁贴基线对齐 */}
-      <span className="h-3 text-[10px] font-mono tabular-nums leading-none text-[var(--text-tertiary)]">
+      <span className="h-3 text-[11px] font-mono tabular-nums leading-none text-[var(--text-tertiary)]">
         {count ?? ''}
       </span>
     </button>

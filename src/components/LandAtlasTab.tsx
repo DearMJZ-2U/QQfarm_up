@@ -158,11 +158,11 @@ export default function LandAtlasTab() {
               <div className={`${lt.tile} p-4 flex justify-center gap-4 items-center`}>
                 <div className="flex flex-col items-center gap-1.5">
                   <LandImage file={lt.valid} alt={`${lt.name}正常`} className="w-20 h-20" />
-                  <span className="text-[9px] font-bold text-[var(--ink-soft)] uppercase tracking-wide">正常</span>
+                  <span className="text-[11px] font-bold text-[var(--ink-soft)] tracking-wide">正常</span>
                 </div>
                 <div className="flex flex-col items-center gap-1.5">
                   <LandImage file={lt.dry} alt={`${lt.name}干裂`} className="w-20 h-20" dim />
-                  <span className="text-[9px] font-bold text-[var(--ink-soft)] uppercase tracking-wide">干裂</span>
+                  <span className="text-[11px] font-bold text-[var(--ink-soft)] tracking-wide">干裂</span>
                 </div>
               </div>
 
@@ -182,7 +182,7 @@ export default function LandAtlasTab() {
                   <BuffPill emoji="⭐" label="经验" value={lt.e} accent="plum" />
                   <BuffPill emoji="🧬" label="变异" value={lt.m} accent="berry" />
                 </div>
-                {lt.note && <div className="text-[10px] text-[var(--ink-mute)] ">📅 {lt.note}</div>}
+                {lt.note && <div className="text-[11px] text-[var(--ink-mute)]">📅 {lt.note}</div>}
               </div>
             </motion.div>
           ))}
@@ -197,7 +197,7 @@ export default function LandAtlasTab() {
             <div key={ss.name} className="sticker p-3 text-center">
               <LandImage file={ss.file} alt={ss.name} className="w-20 h-20 mx-auto mb-2" />
               <div className="text-xs font-bold text-[var(--ink)]">{ss.icon} {ss.name}</div>
-              <div className="text-[10px] text-[var(--ink-mute)] mt-1 leading-snug">{ss.desc}</div>
+              <div className="text-[11px] text-[var(--ink-mute)] mt-1 leading-snug">{ss.desc}</div>
             </div>
           ))}
         </div>
@@ -220,7 +220,7 @@ export default function LandAtlasTab() {
           <div className="flex items-center justify-between mb-3 px-1">
             <div className="section-eyebrow">地块开垦顺序</div>
             <div className="flex items-center gap-2">
-              <span className="text-[10px] font-bold uppercase tracking-wide text-[var(--ink-mute)]">参考等级</span>
+              <span className="text-[11px] font-bold tracking-wide text-[var(--ink-mute)]">参考等级</span>
               <input type="number" value={level} onChange={e => setLevel(Math.max(1, Math.min(240, Number(e.target.value) || 1)))}
                 className="w-16 input-pop text-center"
                 style={{ padding: '0.4rem 0.5rem', fontSize: '0.9rem' }}
@@ -251,13 +251,13 @@ export default function LandAtlasTab() {
                     <div className="font-mono font-black text-sm" style={{ color: style.deep }}>
                       #{plot.id}
                     </div>
-                    <div className="text-[9px] font-bold mt-0.5 truncate" style={{ color: style.deep }}>
+                    <div className="text-[11px] font-bold mt-0.5 truncate" style={{ color: style.deep }}>
                       {isLocked ? `Lv.${plot.unlockLevel} 开垦` :
                         isUpgraded ? TIER_LABEL[tier] :
                           plot.initialUnlock ? '初始解锁' : `Lv.${plot.unlockLevel} 解锁`}
                     </div>
                     {(isLocked || (!plot.initialUnlock && !isUpgraded)) && (
-                      <div className="text-[9px] font-mono tnum text-[var(--ink-mute)] mt-0.5">
+                      <div className="text-[11px] font-mono tnum text-[var(--ink-mute)] mt-0.5">
                         {plot.gold >= 10000 ? `${(plot.gold / 10000).toFixed(0)}w` : plot.gold.toLocaleString()}
                       </div>
                     )}
@@ -290,12 +290,12 @@ export default function LandAtlasTab() {
             <table className="w-full" style={{ tableLayout: 'auto', borderCollapse: 'separate', borderSpacing: 0 }}>
               <thead>
                 <tr>
-                  <th className="w-12 text-left font-bold text-[10px] uppercase tracking-widest text-[var(--ink-mute)] px-3 py-2.5"
+                  <th className="w-12 text-left font-bold text-[11px] text-[var(--ink-mute)] px-3 py-2.5"
                     style={{ background: 'var(--bg-2)', borderBottom: '1.5px solid var(--line)' }}>地块</th>
                   {upgradeTypes.map(ut => {
                     const color = upgradeColor[ut];
                     return (
-                      <th key={ut} className="text-right font-bold text-[10px] uppercase tracking-widest px-3 py-2.5 whitespace-nowrap"
+                      <th key={ut} className="text-right font-bold text-[11px] px-3 py-2.5 whitespace-nowrap"
                         style={{ background: 'var(--bg-2)', color: `var(--${color}-deep)`, borderBottom: '1.5px solid var(--line)' }}>
                         <span className="inline-flex items-center gap-1">
                           {ut}
@@ -319,21 +319,21 @@ export default function LandAtlasTab() {
                             style={{ borderBottom: '1px solid var(--line)' }}>
                             {u ? (
                               <div className="flex flex-col items-end gap-0.5">
-                                <span className="font-mono tnum text-[10px] font-bold" style={{ color: 'var(--ink-soft)' }}>
+                                <span className="font-mono tnum text-[11px] font-bold" style={{ color: 'var(--ink-soft)' }}>
                                   Lv{u.level}
                                 </span>
                                 <span className="font-mono tnum text-[11px] font-bold" style={{ color: 'var(--ink)' }}>
                                   {formatGold(u.gold)}
                                 </span>
                                 {'beans' in u && u.beans > 0 && (
-                                  <span className="font-mono tnum text-[10px] font-bold flex items-center gap-0.5" style={{ color: 'var(--ink-soft)' }}>
+                                  <span className="font-mono tnum text-[11px] font-bold flex items-center gap-0.5" style={{ color: 'var(--ink-soft)' }}>
                                     <span aria-hidden="true">🫘</span>
                                     {u.beans.toLocaleString()}
                                   </span>
                                 )}
                               </div>
                             ) : (
-                              <span className="font-mono text-[10px] text-[var(--ink-mute)]/40">—</span>
+                              <span className="font-mono text-[11px] text-[var(--ink-mute)]/40">—</span>
                             )}
                           </td>
                         );
@@ -381,15 +381,15 @@ export default function LandAtlasTab() {
             <table className="w-full" style={{ tableLayout: 'auto', borderCollapse: 'separate', borderSpacing: 0 }}>
               <thead>
                 <tr>
-                  <th className="w-12 text-center font-bold text-[10px] uppercase tracking-widest px-3 py-2.5"
+                  <th className="w-12 text-center font-bold text-[11px] px-3 py-2.5"
                     style={{ background: 'var(--bg-2)', color: 'var(--ink-mute)', borderBottom: '1.5px solid var(--line)' }}>#</th>
-                  <th className="text-left font-bold text-[10px] uppercase tracking-widest px-3 py-2.5"
+                  <th className="text-left font-bold text-[11px] px-3 py-2.5"
                     style={{ background: 'var(--bg-2)', color: 'var(--ink-mute)', borderBottom: '1.5px solid var(--line)' }}>偷取数量</th>
-                  <th className="text-right font-bold text-[10px] uppercase tracking-widest px-3 py-2.5"
+                  <th className="text-right font-bold text-[11px] px-3 py-2.5"
                     style={{ background: 'var(--bg-2)', color: 'var(--ink-mute)', borderBottom: '1.5px solid var(--line)' }}>权重</th>
-                  <th className="text-right font-bold text-[10px] uppercase tracking-widest px-3 py-2.5"
+                  <th className="text-right font-bold text-[11px] px-3 py-2.5"
                     style={{ background: 'var(--bg-2)', color: 'var(--ink-mute)', borderBottom: '1.5px solid var(--line)' }}>单次概率</th>
-                  <th className="text-right font-bold text-[10px] uppercase tracking-widest px-3 py-2.5"
+                  <th className="text-right font-bold text-[11px] px-3 py-2.5"
                     style={{ background: 'var(--bg-2)', color: 'var(--ink-mute)', borderBottom: '1.5px solid var(--line)' }}>累计概率</th>
                 </tr>
               </thead>
@@ -402,7 +402,7 @@ export default function LandAtlasTab() {
                   return (
                     <tr key={w.count}
                       style={{ background: isHigh ? 'var(--sun-bg)' : 'transparent' }}>
-                      <td className="font-mono tnum text-[10px] font-bold text-center px-3 py-2 text-[var(--ink-mute)]"
+                      <td className="font-mono tnum text-[11px] font-bold text-center px-3 py-2 text-[var(--ink-mute)]"
                         style={{ borderBottom: showHighEdge ? '1.5px solid var(--sun-soft)' : '1px solid var(--line)' }}>{i + 1}</td>
                       <td className="text-xs px-3 py-2"
                         style={{
@@ -421,7 +421,7 @@ export default function LandAtlasTab() {
                         }}>
                         {w.percent}%
                       </td>
-                      <td className="font-mono tnum text-[10px] font-bold text-right px-3 py-2 text-[var(--ink-mute)]"
+                      <td className="font-mono tnum text-[11px] font-bold text-right px-3 py-2 text-[var(--ink-mute)]"
                         style={{ borderBottom: showHighEdge ? '1.5px solid var(--sun-soft)' : '1px solid var(--line)' }}>
                         {cumPercent.toFixed(2)}%
                       </td>
@@ -432,7 +432,7 @@ export default function LandAtlasTab() {
             </table>
           </div>
 
-          <div className="text-[10px] text-[var(--ink-mute)] text-center mt-1 px-2">
+          <div className="text-[11px] text-[var(--ink-mute)] text-center mt-1 px-2">
             💡 高亮 1-7 个为高概率段（{totalStealWeight > 0 ? (segWeightOf(1, 7) / totalStealWeight * 100).toFixed(2) : 0}%）。单次概率 = 权重 ÷ 总权重（{totalStealWeight.toLocaleString()}）。
           </div>
         </section>
@@ -496,7 +496,7 @@ export default function LandAtlasTab() {
                               Lv{lv.level}
                             </div>
                             {isTop && (
-                              <div className="text-[9px] text-[var(--plum-deep)] mt-0.5 font-bold tracking-wide">· 顶级 ·</div>
+                              <div className="text-[11px] text-[var(--plum-deep)] mt-0.5 font-bold tracking-wide">· 顶级 ·</div>
                             )}
                           </div>
                           <div className="flex flex-col mt-1.5">
@@ -521,7 +521,7 @@ export default function LandAtlasTab() {
 
 function BuffPill({ emoji, label, value, accent }: { emoji: string; label: string; value: string; accent: 'leaf' | 'orange' | 'sun' | 'berry' | 'sky' | 'plum' | 'ink' }) {
   return (
-    <div className="flex items-center justify-between rounded-lg px-2 py-1.5 text-[10px]"
+    <div className="flex items-center justify-between rounded-lg px-2 py-1.5 text-[11px]"
       style={{ background: `var(--${accent}-bg)` }}>
       <span className="text-[var(--ink-soft)]">{emoji} {label}</span>
       <span className="font-mono font-bold tnum" style={{ color: `var(--${accent}-deep)` }}>{value}</span>

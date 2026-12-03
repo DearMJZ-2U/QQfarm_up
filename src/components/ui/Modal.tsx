@@ -95,10 +95,8 @@ export function Modal({
       }
     };
     window.addEventListener('keydown', onKey);
-    const t = window.setTimeout(() => {
-      const root = panelRef.current;
-      root?.querySelector<HTMLElement>('button, a[href], input, [tabindex]:not([tabindex="-1"])')?.focus();
-    }, 40);
+    // 焦点落在面板本身（tabIndex=-1），避免一打开就高亮某个按钮
+    const t = window.setTimeout(() => { panelRef.current?.focus(); }, 40);
     return () => {
       window.removeEventListener('keydown', onKey);
       window.clearTimeout(t);
@@ -157,6 +155,8 @@ export function Modal({
             role="dialog"
             aria-modal="true"
             aria-label={title}
+            tabIndex={-1}
+            style={{ outline: 'none' }}
             transition={{ type: 'spring', damping: 30, stiffness: 340 }}
             {...motionProps}
             className={panelCls}

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
-import { Sparkles, Trophy, Zap, Clock, Home } from 'lucide-react';
+import { Sparkles, Trophy, Zap, Clock, Home, PawPrint } from 'lucide-react';
 import rawCalc from '../data/ranch_calc.json';
 import { RemoteImage, StatTile, EmptyState, publicUrl } from './shared';
 import { SegmentedTabs } from './ui';
@@ -90,7 +90,7 @@ function MiniNum({
   w?: number;
 }) {
   return (
-    <label className="flex items-center gap-1 text-[10px] font-mono text-[var(--ink-mute)] whitespace-nowrap">
+    <label className="flex items-center gap-1 text-[11px] font-mono text-[var(--ink-mute)] whitespace-nowrap">
       <span className="font-bold">{label}</span>
       <input
         type="number"
@@ -392,7 +392,7 @@ export default function RanchCalcTab() {
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1 flex items-baseline gap-x-2 flex-wrap">
             <span className="section-eyebrow">牧场等级</span>
-            <span className="text-[9px] text-[var(--ink-mute)] leading-tight">1 – 65 · 默认 25 级</span>
+            <span className="text-[11px] text-[var(--ink-mute)] leading-tight">1 – 65 · 默认 25 级</span>
           </div>
           <div className="flex items-center gap-1.5 flex-shrink-0">
             <RoundStep label="−" ariaLabel="降低牧场等级" onClick={() => setRanchLevel(Math.max(1, lv - 1))} disabled={lv <= 1} />
@@ -411,7 +411,7 @@ export default function RanchCalcTab() {
           <div className="flex items-center gap-2 flex-wrap">
             <div className="section-eyebrow">罐头加速</div>
             <button type="button" onClick={() => setCanOn(v => !v)} aria-pressed={canOn}
-              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold transition"
+              className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold transition"
               style={{
                 background: canOn ? 'var(--berry)' : 'var(--bg-2)',
                 color: canOn ? '#fff' : 'var(--ink-soft)',
@@ -421,7 +421,7 @@ export default function RanchCalcTab() {
               <span className="text-[11px] leading-none">🥫</span>
               <span>启用罐头</span>
             </button>
-            <div className="ml-auto flex items-center gap-1 text-[10px] font-mono text-[var(--ink-mute)] whitespace-nowrap">
+            <div className="ml-auto flex items-center gap-1 text-[11px] font-mono text-[var(--ink-mute)] whitespace-nowrap">
               {canOn && winnerCoupon && (
                 <>
                   <span>周期</span>
@@ -429,7 +429,7 @@ export default function RanchCalcTab() {
                   <span>→</span>
                   <span className="tnum font-bold text-[var(--ink)]">{fmtSec(winnerCoupon.cycleSec)}</span>
                   {winnerCoupon.baseCycleSec > winnerCoupon.cycleSec && (
-                    <span className="chip chip-berry !text-[9px] !px-1.5 !py-0">
+                    <span className="chip chip-berry !text-[11px] !px-1.5 !py-0">
                       -{fmt(100 - (winnerCoupon.cycleSec / winnerCoupon.baseCycleSec) * 100, 0)}%
                     </span>
                   )}
@@ -448,13 +448,13 @@ export default function RanchCalcTab() {
           </div>
 
           {canOn && (
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[10px] text-[var(--ink-mute)]">
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-[11px] text-[var(--ink-mute)]">
               <span className="font-mono">罐头成本</span>
               <MiniNum label="普通" unit="券/个" value={normalPrice} min={0} step={1}
                 onChange={setNormalPrice} />
               <MiniNum label="有机" unit="券/个" value={organicPrice} min={0} step={1}
                 onChange={setOrganicPrice} />
-              <span className="text-[9px]">0 券 = 免费/库存充足（理论上限）</span>
+              <span className="text-[11px]">0 券 = 免费/库存充足（理论上限）</span>
             </div>
           )}
         </div>
@@ -466,7 +466,7 @@ export default function RanchCalcTab() {
           <div className="section-eyebrow">建筑 · 随牧场等级自动匹配</div>
           {!autoSynced && (
             <button type="button" onClick={restoreAuto}
-              className="chip flex-shrink-0 !text-[9px] !px-2 !py-0.5"
+              className="chip flex-shrink-0 !text-[11px] !px-2 !py-0.5"
               style={{ background: 'var(--leaf-bg)', color: 'var(--leaf-deep)', border: '1px solid var(--leaf)' }}>
               恢复自动
             </button>
@@ -498,27 +498,27 @@ export default function RanchCalcTab() {
                     <span className="text-[13px] leading-none" style={{ filter: locked ? 'grayscale(1)' : undefined }}>{t.emoji}</span>
                     <span className="text-[11px] font-bold truncate" style={{ color: locked ? 'var(--ink-mute)' : 'var(--ink)' }}>{t.name}</span>
                   </div>
-                  <span className="chip flex-shrink-0 !text-[9px] !px-1.5 !py-0"
+                  <span className="chip flex-shrink-0 !text-[11px] !px-1.5 !py-0"
                     style={{ background: 'rgba(255,255,255,.7)', color: locked ? 'var(--ink-mute)' : 'var(--ink)' }}>
                     {locked ? '未解锁' : `Lv${t.level}`}
                   </span>
                 </div>
                 <div className="font-mono tnum text-lg font-bold leading-none mt-1.5"
                   style={{ color: locked ? 'var(--ink-mute)' : 'var(--ink)' }}>
-                  {locked ? '—' : <>{t.node.capacity ?? t.count}<span className="text-[9px] font-bold text-[var(--ink-soft)] ml-1">栏</span></>}
+                  {locked ? '—' : <>{t.node.capacity ?? t.count}<span className="text-[11px] font-bold text-[var(--ink-soft)] ml-1">栏</span></>}
                 </div>
-                <div className="text-[9px] text-[var(--ink-soft)] mt-1 leading-tight truncate">
+                <div className="text-[11px] text-[var(--ink-soft)] mt-1 leading-tight truncate">
                   {locked ? '牧场等级不足' : `1 座 × ${t.node.capacity} 栏`}
                 </div>
-                <div className="text-[9px] font-bold mt-0.5 leading-tight truncate"
+                <div className="text-[11px] font-bold mt-0.5 leading-tight truncate"
                   style={{ color: locked ? 'var(--ink-mute)' : 'var(--leaf-deep)' }}>{t.bonusText}</div>
                 <div className="flex items-center gap-1 mt-1.5">
-                  <button className="btn btn-sm btn-ghost flex-1 !py-0.5 !text-[10px] !min-h-0"
+                  <button className="btn btn-sm btn-ghost flex-1 !py-0.5 !text-[11px] !min-h-0"
                     onClick={() => t.set(Math.max(1, t.level - 1))} disabled={locked || t.level <= 1}>降</button>
-                  <button className="btn btn-sm btn-ghost flex-1 !py-0.5 !text-[10px] !min-h-0"
+                  <button className="btn btn-sm btn-ghost flex-1 !py-0.5 !text-[11px] !min-h-0"
                     onClick={() => t.set(Math.min(t.max, t.level + 1))} disabled={locked || t.level >= t.max}>升</button>
                 </div>
-                <div className="text-[8.5px] text-[var(--ink-mute)] mt-1 leading-tight truncate">{hint}</div>
+                <div className="text-[11px] text-[var(--ink-mute)] mt-1 leading-tight truncate">{hint}</div>
               </div>
             );
           })}
@@ -531,27 +531,27 @@ export default function RanchCalcTab() {
               <div>
                 <div className="flex items-center gap-1">
                   <span className="text-[11px] font-bold text-[var(--ink)]">牧草机</span>
-                  <span className="chip !text-[9px] !px-1.5 !py-0"
+                  <span className="chip !text-[11px] !px-1.5 !py-0"
                     style={{ background: 'rgba(255,255,255,.7)', color: 'var(--ink)' }}>Lv{grassLv}</span>
                 </div>
                 <div className="font-mono tnum text-base font-bold text-[var(--ink)] leading-none mt-1">
                   {fmt(grassNode.capacity || 0)}
-                  <span className="text-[9px] font-bold text-[var(--ink-soft)] ml-1">份仓量</span>
+                  <span className="text-[11px] font-bold text-[var(--ink-soft)] ml-1">份仓量</span>
                 </div>
               </div>
             </div>
-            <div className="flex-1 min-w-0 text-[9px] leading-[1.6] text-[var(--ink-soft)]">
+            <div className="flex-1 min-w-0 text-[11px] leading-[1.6] text-[var(--ink-soft)]">
               <div>满栏日耗 <b className="text-[var(--ink)]">{fmt(grassPerDayTotal)}</b> 份</div>
               <div className="font-bold text-[var(--leaf-deep)]">{grassDays ? `草仓可撑 ${fmt(grassDays, 1)} 天` : '不占草仓'}</div>
             </div>
             <div className="flex flex-col items-end gap-1 flex-shrink-0">
               <div className="flex items-center gap-1">
-                <button className="btn btn-sm btn-ghost !py-0.5 !px-2 !text-[10px] !min-h-0"
+                <button className="btn btn-sm btn-ghost !py-0.5 !px-2 !text-[11px] !min-h-0"
                   onClick={() => setGrassLevel(Math.max(1, grassLv - 1))} disabled={grassLv <= 1}>降</button>
-                <button className="btn btn-sm btn-ghost !py-0.5 !px-2 !text-[10px] !min-h-0"
+                <button className="btn btn-sm btn-ghost !py-0.5 !px-2 !text-[11px] !min-h-0"
                   onClick={() => setGrassLevel(Math.min(maxGrass, grassLv + 1))} disabled={grassLv >= maxGrass}>升</button>
               </div>
-              <div className="text-[8.5px] text-[var(--ink-mute)] leading-tight whitespace-nowrap">
+              <div className="text-[11px] text-[var(--ink-mute)] leading-tight whitespace-nowrap">
                 {grassLv >= maxGrass ? `已达上限 · 牧场 Lv${lv}` : `可升 Lv${grassLv + 1}`}
               </div>
             </div>
@@ -604,68 +604,59 @@ export default function RanchCalcTab() {
           return (
             <motion.section key={kind} initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.35, delay: 0.15 }}
-              className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-3.5 sm:p-5"
-              style={{
-                background: kind === 'exp'
-                  ? 'linear-gradient(135deg, var(--leaf) 0%, var(--leaf-deep) 100%)'
-                  : 'linear-gradient(135deg, var(--sun-deep) 0%, var(--orange-deep) 100%)',
-                boxShadow: kind === 'exp' ? '0 8px 32px -8px rgba(45,157,61,.45)' : '0 8px 32px -8px rgba(255,138,61,.45)',
-              }}>
-              <div className="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-white/10" />
-              <div className="absolute -bottom-16 -left-12 w-48 h-48 rounded-full bg-white/5" />
-              <div className="relative">
+              className="sticker-lg p-4 sm:p-5">
+              <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="w-6 h-6 rounded-full bg-white/25 flex items-center justify-center flex-shrink-0">
-                    <Trophy size={12} strokeWidth={2.5} className="text-white" />
-                  </div>
-                  <span className="text-[10px] font-bold uppercase tracking-widest text-white/85 truncate">
+                  <span className="w-6 h-6 rounded-[6px] grid place-items-center bg-[var(--data-gold-bg)] text-[var(--data-gold)] shrink-0">
+                    <Trophy size={13} strokeWidth={1.5} />
+                  </span>
+                  <span className="text-[12px] font-semibold text-[var(--text-tertiary)] truncate">
                     {kind === 'exp' ? '经验王' : '金券王'} · {m.a.type} · 牧场 Lv{m.a.unlockLevel}
                   </span>
                   {active && (
-                    <span className="ml-auto flex-shrink-0 rounded-full px-1.5 py-0.5 text-[9px] font-bold leading-none"
-                      style={{ background: 'rgba(255,255,255,.92)', color: kind === 'exp' ? 'var(--leaf-deep)' : 'var(--orange-deep)' }}>
+                    <span className="ml-auto shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold leading-none bg-[var(--primary-subtle)] text-[var(--primary)]">
                       {m.a.type}内最优
                     </span>
                   )}
                 </div>
                 <div className="flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-6">
                   <div className="flex items-center gap-3 flex-1 min-w-0">
-                    <div className="rounded-2xl bg-white/95 flex items-center justify-center shadow-lg flex-shrink-0"
-                      style={{ width: 76, height: 76 }}>
+                    <div className="rounded-[10px] bg-[var(--bg-subtle)] grid place-items-center shrink-0"
+                      style={{ width: 72, height: 72 }}>
                       {m.a.image
-                        ? <RemoteImage urls={[publicUrl(m.a.image)]} name={m.a.name} size={64} eager />
-                        : <span className="text-2xl">🐾</span>}
+                        ? <RemoteImage urls={[publicUrl(m.a.image)]} name={m.a.name} size={60} eager />
+                        : <PawPrint size={28} strokeWidth={1.5} className="text-[var(--text-tertiary)]" />}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h2 className="font-display text-xl sm:text-2xl font-bold text-white truncate leading-tight">{m.a.name}</h2>
-                      <div className="font-mono tnum text-2xl sm:text-3xl font-black text-white mt-0.5">
+                      <h2 className="text-[17px] sm:text-[20px] font-bold text-[var(--text)] truncate leading-tight">{m.a.name}</h2>
+                      <div className="font-mono tnum text-[22px] sm:text-[26px] font-bold text-[var(--primary)] mt-0.5">
                         {kind === 'exp' ? fmt(m.expPerHour, 1) : fmt(m.netPerHour)}
-                        <span className="text-xs font-bold text-white/70 ml-1">{kind === 'exp' ? '经验/小时' : '净金券/小时'}</span>
+                        <span className="text-[12px] font-medium text-[var(--text-tertiary)] ml-1">{kind === 'exp' ? '经验/小时' : '净金券/小时'}</span>
                       </div>
-                      <div className="text-[10px] font-mono font-semibold text-white/85 mt-0.5 truncate">
+                      <div className="text-[11px] font-mono text-[var(--text-tertiary)] mt-0.5 truncate">
                         另 {kind === 'exp' ? `${fmt(m.netPerHour)} 券/时` : `${fmt(m.expPerHour, 1)} 经验/时`}
                       </div>
                     </div>
                   </div>
-                  <div className="grid grid-cols-3 gap-2 lg:gap-4 pt-3 lg:pt-0 border-t lg:border-t-0 lg:border-l border-white/20 lg:pl-6 lg:min-w-[380px] lg:flex-shrink-0">
+                  <div className="grid grid-cols-3 gap-2 lg:gap-4 pt-3 lg:pt-0 border-t lg:border-t-0 lg:border-l border-[var(--border)] lg:pl-6 lg:min-w-[380px] lg:flex-shrink-0">
                     <div>
-                      <div className="text-[9px] uppercase tracking-wider text-white/70 mb-0.5">周期</div>
-                      <div className="font-mono text-[11px] sm:text-sm font-bold text-white flex items-center gap-1">
-                        <Clock size={10} strokeWidth={2.5} className="opacity-70" />{fmtSec(m.cycleSec)}
+                      <div className="text-[11px] text-[var(--text-tertiary)] mb-0.5">周期</div>
+                      <div className="font-mono text-[12px] sm:text-[13px] font-semibold text-[var(--text)] flex items-center gap-1">
+                        <Clock size={10} strokeWidth={1.5} className="text-[var(--text-tertiary)]" />{fmtSec(m.cycleSec)}
                       </div>
                     </div>
                     <div>
-                      <div className="text-[9px] uppercase tracking-wider text-white/70 mb-0.5">每轮产出</div>
-                      <div className="font-mono tnum text-[11px] sm:text-sm font-bold text-white">{fmt(m.revenue)} 券</div>
+                      <div className="text-[11px] text-[var(--text-tertiary)] mb-0.5">每轮产出</div>
+                      <div className="font-mono tnum text-[12px] sm:text-[13px] font-semibold text-[var(--text)]">{fmt(m.revenue)} 券</div>
                     </div>
                     <div>
-                      <div className="text-[9px] uppercase tracking-wider text-white/70 mb-0.5">牧草</div>
-                      <div className="font-mono tnum text-[11px] sm:text-sm font-bold text-white">{fmt(m.grassPerCycle)} 份/轮</div>
+                      <div className="text-[11px] text-[var(--text-tertiary)] mb-0.5">牧草</div>
+                      <div className="font-mono tnum text-[12px] sm:text-[13px] font-semibold text-[var(--text)]">{fmt(m.grassPerCycle)} 份/轮</div>
                     </div>
                   </div>
                 </div>
                 {otherBest && otherSlots > 0 && (
-                  <div className="mt-2 text-[9px] font-mono text-white/60 truncate">
+                  <div className="mt-2 text-[11px] font-mono text-[var(--text-tertiary)] truncate">
                     搭配 {otherBest.a.type}内最优 · {otherBest.a.name} · {fmt(kind === 'exp' ? otherBest.expPerHour : otherBest.netPerHour, kind === 'exp' ? 1 : 0)} {kind === 'exp' ? '经验' : '券'}/时
                   </div>
                 )}
@@ -691,7 +682,7 @@ export default function RanchCalcTab() {
               <span className="chip" style={{ background: 'var(--bg-2)', color: 'var(--ink-soft)' }}>只显示前 10</span>
               {canParts.length > 0 && <span className="chip" style={{ background: 'var(--berry-bg)', color: 'var(--berry-deep)' }}>{canLabel}</span>}
             </div>
-            <span className="text-[10px] font-mono text-[var(--ink-mute)]">
+            <span className="text-[11px] font-mono text-[var(--ink-mute)]">
               按{target === 'exp' ? '经验/时' : '净金券/时'}降序 · 净收益 = 产物 − 幼崽 − 罐头（牧草不计成本）
             </span>
           </div>
@@ -737,13 +728,13 @@ export default function RanchCalcTab() {
                             <div className="font-bold text-sm text-[var(--ink)] leading-tight truncate">
                               {row.a.name}
                               {row.a.type === '棚' && row.expBp > 0 && (
-                                <span className="ml-1.5 text-[9px] font-bold px-1.5 py-px rounded-full" style={{ background: 'var(--orange-bg)', color: 'var(--orange-deep)' }}>棚经验+{row.expBp / 100}%</span>
+                                <span className="ml-1.5 text-[11px] font-bold px-1.5 py-px rounded-full" style={{ background: 'var(--orange-bg)', color: 'var(--orange-deep)' }}>棚经验+{row.expBp / 100}%</span>
                               )}
                               {row.a.type === '窝' && row.priceBp > 0 && (
-                                <span className="ml-1.5 text-[9px] font-bold px-1.5 py-px rounded-full" style={{ background: 'var(--leaf-bg)', color: 'var(--leaf-deep)' }}>窝售价+{row.priceBp / 100}%</span>
+                                <span className="ml-1.5 text-[11px] font-bold px-1.5 py-px rounded-full" style={{ background: 'var(--leaf-bg)', color: 'var(--leaf-deep)' }}>窝售价+{row.priceBp / 100}%</span>
                               )}
                             </div>
-                            <div className="text-[10px] text-[var(--ink-mute)] leading-tight hidden sm:block">
+                            <div className="text-[11px] text-[var(--ink-mute)] leading-tight hidden sm:block">
                               {row.a.type} · {row.a.maxCount} 轮 · {row.a.main.name} {fmt(row.a.main.price)} + {row.a.by.name} {fmt(row.a.by.price)}
                             </div>
                           </div>
@@ -752,7 +743,7 @@ export default function RanchCalcTab() {
                       <td className="text-center hidden sm:table-cell">
                         <span className="font-mono tnum text-xs font-bold text-[var(--ink-soft)]">Lv{row.a.unlockLevel}</span>
                       </td>
-                      <td className="text-center text-[10px] font-mono text-[var(--ink-mute)] whitespace-nowrap">{fmtSec(row.cycleSec)}</td>
+                      <td className="text-center text-[11px] font-mono text-[var(--ink-mute)] whitespace-nowrap">{fmtSec(row.cycleSec)}</td>
                       <td className="text-right">
                         <span className="font-mono tnum text-sm font-bold" style={{ color: 'var(--leaf-deep)' }}>{fmt(row.expPerHour, 1)}</span>
                       </td>
@@ -785,7 +776,7 @@ export default function RanchCalcTab() {
             <Zap size={14} strokeWidth={2.5} className="text-[var(--sun-deep)]" />
             <span className="font-display text-sm font-bold text-[var(--ink)]">口径与假设（点开看全）</span>
           </div>
-          <span className="text-[10px] font-mono text-[var(--ink-mute)]">{showFormula ? '收起 ▲' : '展开 ▼'}</span>
+          <span className="text-[11px] font-mono text-[var(--ink-mute)]">{showFormula ? '收起 ▲' : '展开 ▼'}</span>
         </button>
         {showFormula && (
           <div className="mt-3 text-[11px] text-[var(--ink-soft)] leading-relaxed space-y-2">
@@ -796,7 +787,7 @@ export default function RanchCalcTab() {
             <p><b>罐头</b>：普通罐头每只每轮 1 个，直接削掉最长阶段对应小时数；有机罐头按「每轮用量」逐个削最长阶段（单阶段保底 30 秒操作时间，整轮周期最多压到原始的一半，避免出现「罐头无限刷」的失真值）。两者都会缩短周期、减少牧草消耗，从而抬高每小时收益；单价填 0 表示按免费/库存充足算，显示的是理论上限。</p>
             <p><b>建筑</b>：牧场地图上只有窝 / 棚 / 牧草机三种建筑，窝、棚<b>各 1 座</b>，栏位 = 单座容量。建筑等级默认<b>按牧场等级自动匹配到该级可升的最高级</b>（栏数随之跳变，Lv25 = 窝 Lv4 / 6 栏、棚 Lv2 / 4 栏、牧草机 Lv3 / 560 份），仍可手动降 / 升，改牧场等级后会重新对齐（也可点「恢复自动」）。<b>棚需牧场 Lv21（首个棚动物「羊」）才解锁</b>，未达标时整卡置灰且不计栏位；升级门槛只看牧场等级（RANCH_LEVEL），与主城等级无关。</p>
             <p><b>未纳入</b>：巨大化动物（产物结算为松果，不是金券）、偷菜/放蚊子/帮忙清理的社交收益、牧场订单与图鉴收集奖励。</p>
-            <p className="text-[10px] text-[var(--ink-mute)]">
+            <p className="text-[11px] text-[var(--ink-mute)]">
               数据快照：{new Date((rawCalc as any).generatedAt).toLocaleString('zh-CN')} · 动物 {DATA.animals.length} 种 · 牧场等级曲线 1–{DATA.levels.length}
             </p>
           </div>

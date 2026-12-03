@@ -696,13 +696,16 @@ html, body {
   min-width: 0;
 }
 
-.stat-tile-leaf   { background: var(--success-bg);    border-color: var(--success-border); }
-.stat-tile-orange { background: var(--warning-bg);    border-color: var(--warning-border); }
-.stat-tile-sun    { background: var(--data-gold-bg);  border-color: var(--data-gold-bg); }
-.stat-tile-berry  { background: var(--danger-bg);     border-color: var(--danger-border); }
-.stat-tile-sky    { background: var(--info-bg);       border-color: var(--info-border); }
-.stat-tile-plum   { background: var(--data-purple-bg); border-color: var(--data-purple-bg); }
-.stat-tile-ink    { background: var(--bg-subtle);     border-color: var(--border); }
+/* 语义变体只染描边、不填底色：
+   一屏四五个统计卡如果各填一种浅色，就又回到「为区分而区分」。
+   需要强调时用 StatTile 的 tone（成功/警告/危险）表达状态。 */
+.stat-tile-leaf   { border-color: var(--success-border); }
+.stat-tile-orange { border-color: var(--warning-border); }
+.stat-tile-sun    { border-color: var(--data-gold-bg); }
+.stat-tile-berry  { border-color: var(--danger-border); }
+.stat-tile-sky    { border-color: var(--info-border); }
+.stat-tile-plum   { border-color: var(--data-purple-bg); }
+.stat-tile-ink    { background: var(--bg-subtle); border-color: var(--border); }
 
 .stat-tile-label {
   font-size: var(--text-xs);
@@ -947,6 +950,12 @@ html, body {
   color: var(--text-secondary);
 }
 .table-clean tbody tr:hover td { background: var(--surface-hover); }
+
+/* 手机上收紧单元格内边距，让 5 列的数据表不必横向滚动 */
+@media (max-width: 639px) {
+  .table-clean thead th,
+  .table-clean tbody td { padding: 0.5rem 0.4rem; }
+}
 
 /* 自定义复选框 */
 .farm-check {

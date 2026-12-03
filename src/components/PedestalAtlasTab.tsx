@@ -55,8 +55,8 @@ function Card({ p, onOpen }: { p: Pedestal; onOpen: (p: Pedestal) => void; key?:
       <div className="px-0.5">
         <div className="font-bold text-[11px] sm:text-xs text-[var(--ink)] leading-snug line-clamp-1">{p.name}</div>
         <div className="flex items-center gap-1 mt-0.5">
-          <span className="text-[9px]" style={{ color: accent.deep }}>{p.rarityName}</span>
-          {p.score > 0 && <span className="text-[9px] text-[var(--ink-mute)]">· 评分 {p.score}</span>}
+          <span className="text-[11px]" style={{ color: accent.deep }}>{p.rarityName}</span>
+          {p.score > 0 && <span className="text-[11px] text-[var(--ink-mute)]">· 评分 {p.score}</span>}
         </div>
       </div>
     </button>
@@ -93,7 +93,7 @@ export default function PedestalAtlasTab() {
           <div className="grid grid-cols-3 gap-2">
             {ORPHANS.map(p => <Card key={p.pedestalId} p={p} onOpen={setDetail} />)}
           </div>
-          <p className="text-[10px] text-[var(--ink-mute)] mt-2 px-1 leading-relaxed">
+          <p className="text-[11px] text-[var(--ink-mute)] mt-2 px-1 leading-relaxed">
             这两件道具已存在，但展台配置里没有对应行 —— 大概率随活动/礼包后续放出。
           </p>
         </section>
@@ -105,12 +105,12 @@ export default function PedestalAtlasTab() {
           <div className="grid grid-cols-4 gap-2">
             {['普通', '稀有', '珍品', '天工'].map((name, i) => (
               <div key={name} className="rounded-xl py-2 text-center" style={{ background: 'var(--bg-2)' }}>
-                <div className="text-[9px] font-bold" style={{ color: (RARITY_ACCENT[i + 1] || RARITY_ACCENT[1]).deep }}>{name}</div>
+                <div className="text-[11px] font-bold" style={{ color: (RARITY_ACCENT[i + 1] || RARITY_ACCENT[1]).deep }}>{name}</div>
                 <div className="font-mono font-bold text-sm text-[var(--ink)] mt-0.5">{PEDESTAL_SCORE?.[i] ?? 0}</div>
               </div>
             ))}
           </div>
-          <p className="text-[10px] text-[var(--ink-mute)] mt-2 leading-relaxed">
+          <p className="text-[11px] text-[var(--ink-mute)] mt-2 leading-relaxed">
             展台评分直接计入藏品总分（`CollectionScore.pedestal_score`），与藏品本体评分一起决定评分等级奖励。
           </p>
         </div>
@@ -146,13 +146,13 @@ export default function PedestalAtlasTab() {
                       className="w-32 h-32" rounded />
                   </div>
                   <p className="text-[11px] text-[var(--ink-soft)] leading-relaxed">{detail.desc || '—'}</p>
-                  <div className="flex items-center gap-2 text-[10px]">
+                  <div className="flex items-center gap-2 text-[11px]">
                     <span className="chip chip-sun" style={{ fontSize: '0.6rem' }}>评分 +{detail.score}</span>
                     {detail.isDefault && <span className="chip" style={{ fontSize: '0.6rem' }}>默认展台</span>}
                     {detail.note && <span className="chip chip-berry" style={{ fontSize: '0.6rem' }}>{detail.note}</span>}
                   </div>
                   {detail.spineRes && (
-                    <div className="text-[9px] text-[var(--ink-mute)] font-mono break-all">{detail.spineRes}</div>
+                    <div className="text-[11px] text-[var(--ink-mute)] font-mono break-all">{detail.spineRes}</div>
                   )}
                 </div>
               </motion.div>

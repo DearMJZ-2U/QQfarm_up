@@ -93,7 +93,7 @@ function ItemCard({ item, onOpen }: { item: CollectionItem; onOpen: (i: Collecti
       </div>
       <div className="px-0.5">
         <div className="font-bold text-[11px] sm:text-xs text-[var(--ink)] leading-snug line-clamp-1">{item.name}</div>
-        <div className="text-[9px] text-[var(--ink-mute)] mt-0.5">基础 {item.starScores[0]?.score || 0} 分</div>
+        <div className="text-[11px] text-[var(--ink-mute)] mt-0.5">基础 {item.starScores[0]?.score || 0} 分</div>
       </div>
     </button>
   );
@@ -121,13 +121,13 @@ function SeriesCard({ s, onOpen }: { s: Series; onOpen: (i: CollectionItem) => v
               <span className="chip chip-sun" style={{ fontSize: '0.55rem', padding: '0.05rem 0.4rem' }}>首页展示</span>
             )}
           </div>
-          <div className="text-[10px] text-[var(--ink-soft)] mt-0.5 line-clamp-1">
+          <div className="text-[11px] text-[var(--ink-soft)] mt-0.5 line-clamp-1">
             {s.desc || '活动限定系列（不走变异概率）'}
           </div>
         </div>
         <div className="text-right flex-shrink-0">
           <div className="font-mono font-bold text-sm text-[var(--ink)]">{s.items.length}</div>
-          <div className="text-[9px] text-[var(--ink-mute)]">件</div>
+          <div className="text-[11px] text-[var(--ink-mute)]">件</div>
         </div>
       </button>
 
@@ -139,10 +139,10 @@ function SeriesCard({ s, onOpen }: { s: Series; onOpen: (i: CollectionItem) => v
               {/* 概率组 */}
               {s.groups.length > 0 && (
                 <div className="rounded-xl p-2.5" style={{ background: 'var(--bg-2)' }}>
-                  <div className="text-[9px] uppercase tracking-widest font-bold text-[var(--ink-mute)] mb-1.5">触发概率（蓝晶土地专属）</div>
+                  <div className="text-[11px] font-bold text-[var(--ink-mute)] mb-1.5">触发概率（蓝晶土地专属）</div>
                   <div className="grid grid-cols-2 gap-1.5">
                     {s.groups.map(g => (
-                      <div key={g.poolId} className="flex items-center justify-between text-[10px]">
+                      <div key={g.poolId} className="flex items-center justify-between text-[11px]">
                         <span className="text-[var(--ink-soft)] truncate">{g.groupName}</span>
                         <span className="font-mono font-bold" style={{ color: 'var(--berry-deep)' }}>
                           {g.probabilityPct}
@@ -150,7 +150,7 @@ function SeriesCard({ s, onOpen }: { s: Series; onOpen: (i: CollectionItem) => v
                       </div>
                     ))}
                   </div>
-                  <div className="text-[9px] text-[var(--ink-mute)] mt-1.5">
+                  <div className="text-[11px] text-[var(--ink-mute)] mt-1.5">
                     保底：{s.groups.map(g => `${g.groupName.split('·')[0]} ${g.guarantee} 次`).join(' · ')}（各档独立累计）
                   </div>
                 </div>
@@ -158,16 +158,16 @@ function SeriesCard({ s, onOpen }: { s: Series; onOpen: (i: CollectionItem) => v
 
               {/* 星级需求 */}
               <div className="rounded-xl p-2.5" style={{ background: 'var(--bg-2)' }}>
-                <div className="text-[9px] uppercase tracking-widest font-bold text-[var(--ink-mute)] mb-1.5">星级升级需求</div>
+                <div className="text-[11px] font-bold text-[var(--ink-mute)] mb-1.5">星级升级需求</div>
                 <div className="flex gap-1.5 overflow-x-auto no-scrollbar">
                   {s.starLevels.map(st => (
                     <div key={st.starLevel} className="flex-shrink-0 rounded-lg px-2 py-1 text-center"
                       style={{ background: 'var(--surface)', border: '1px solid var(--line)' }}>
-                      <div className="text-[9px] font-bold" style={{ color: 'var(--sun-deep)' }}>{'★'.repeat(st.starLevel)}</div>
-                      <div className="text-[9px] text-[var(--ink-soft)] mt-0.5 whitespace-nowrap">
+                      <div className="text-[11px] font-bold" style={{ color: 'var(--sun-deep)' }}>{'★'.repeat(st.starLevel)}</div>
+                      <div className="text-[11px] text-[var(--ink-soft)] mt-0.5 whitespace-nowrap">
                         {st.needItems} 件
                       </div>
-                      {st.gold > 0 && <div className="text-[9px] text-[var(--ink-mute)] whitespace-nowrap">{fmtGold(st.gold)}</div>}
+                      {st.gold > 0 && <div className="text-[11px] text-[var(--ink-mute)] whitespace-nowrap">{fmtGold(st.gold)}</div>}
                     </div>
                   ))}
                 </div>
@@ -224,7 +224,7 @@ export default function CollectionAtlasTab() {
       <section>
         <div className="section-eyebrow mb-3">藏品评分奖励（{SCORE.rewards.length} 级）</div>
         <div className="sticker-lg overflow-hidden">
-          <div className="grid grid-cols-3 px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-[var(--ink-mute)]"
+          <div className="grid grid-cols-3 px-4 py-2.5 text-[11px] font-bold text-[var(--ink-mute)]"
             style={{ background: 'var(--bg-2)', borderBottom: '1.5px solid var(--line)' }}>
             <span>等级</span>
             <span className="text-right">所需评分</span>
@@ -236,7 +236,7 @@ export default function CollectionAtlasTab() {
                 style={{ borderBottom: '1px solid var(--line)' }}>
                 <span className="font-mono font-bold text-[var(--ink)]">Lv{r.level}</span>
                 <span className="font-mono text-right text-[var(--ink-soft)] tnum">{r.score.toLocaleString()}</span>
-                <span className="text-right text-[10px]" style={{ color: r.rewards ? 'var(--sun-deep)' : 'var(--ink-mute)' }}>
+                <span className="text-right text-[11px]" style={{ color: r.rewards ? 'var(--sun-deep)' : 'var(--ink-mute)' }}>
                   {r.rewards || '—'}
                 </span>
               </div>
@@ -249,7 +249,7 @@ export default function CollectionAtlasTab() {
       <section>
         <div className="section-eyebrow mb-3">藏品属性加成（{BUFFS.length} 条）</div>
         <div className="sticker-lg overflow-hidden">
-          <div className="grid grid-cols-[auto_1fr_auto] px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-[var(--ink-mute)]"
+          <div className="grid grid-cols-[auto_1fr_auto] px-4 py-2.5 text-[11px] font-bold text-[var(--ink-mute)]"
             style={{ background: 'var(--bg-2)', borderBottom: '1.5px solid var(--line)' }}>
             <span>评分等级</span>
             <span className="pl-3">属性</span>
@@ -260,7 +260,7 @@ export default function CollectionAtlasTab() {
               <div key={b.id} className="grid grid-cols-[auto_1fr_auto] px-4 py-2 text-xs items-center"
                 style={{ borderBottom: '1px solid var(--line)' }}>
                 <span className="font-mono font-bold text-[var(--ink)] w-12">Lv{b.level}</span>
-                <span className="pl-3 text-[10px] text-[var(--ink-soft)]">{b.attrId}</span>
+                <span className="pl-3 text-[11px] text-[var(--ink-soft)]">{b.attrId}</span>
                 <span className="font-mono font-bold text-right tnum" style={{ color: 'var(--leaf-deep)' }}>
                   +{b.value}
                 </span>
@@ -268,7 +268,7 @@ export default function CollectionAtlasTab() {
             ))}
           </div>
         </div>
-        <p className="text-[10px] text-[var(--ink-mute)] mt-2 px-1 leading-relaxed">
+        <p className="text-[11px] text-[var(--ink-mute)] mt-2 px-1 leading-relaxed">
           「节省10%肥料」数值为万分比累加；「蓝晶土地藏品变异概率提升」「额外产出概率提升」「经验提升」为百分比加成。
         </p>
       </section>
@@ -307,18 +307,18 @@ export default function CollectionAtlasTab() {
                 </div>
                 <div className="px-4 pb-4">
                   <div className="rounded-xl p-2.5" style={{ background: 'var(--bg-2)' }}>
-                    <div className="text-[9px] uppercase tracking-widest font-bold text-[var(--ink-mute)] mb-1.5">各星级单件评分</div>
+                    <div className="text-[11px] font-bold text-[var(--ink-mute)] mb-1.5">各星级单件评分</div>
                     <div className="flex gap-1.5">
                       {detail.starScores.map(s => (
                         <div key={s.star} className="flex-1 rounded-lg py-1 text-center"
                           style={{ background: 'var(--surface)' }}>
-                          <div className="text-[9px] font-bold" style={{ color: 'var(--sun-deep)' }}>{'★'.repeat(s.star)}</div>
-                          <div className="font-mono text-[10px] font-bold text-[var(--ink)]">{s.score}</div>
+                          <div className="text-[11px] font-bold" style={{ color: 'var(--sun-deep)' }}>{'★'.repeat(s.star)}</div>
+                          <div className="font-mono text-[11px] font-bold text-[var(--ink)]">{s.score}</div>
                         </div>
                       ))}
                     </div>
                   </div>
-                  <div className="text-[9px] text-[var(--ink-mute)] mt-2 flex items-center gap-1">
+                  <div className="text-[11px] text-[var(--ink-mute)] mt-2 flex items-center gap-1">
                     <Lock size={9} /> 仅在蓝晶土地上触发藏品变异后获得，不可被好友偷取
                   </div>
                 </div>

@@ -111,7 +111,7 @@ function FunctionalView() {
                   <h3 className="font-display text-base font-bold" style={{ color: `var(--${accent}-deep)` }}>
                     {cat.name}
                   </h3>
-                  <p className="text-[10px] text-[var(--ink-soft)]">{cat.desc}</p>
+                  <p className="text-[11px] text-[var(--ink-soft)]">{cat.desc}</p>
                 </div>
                 <span className="chip chip-on-tint" style={{ color: `var(--${accent}-deep)` }}>
                   {cat.items.length} 件
@@ -166,7 +166,7 @@ function Section({ title, desc, icon, count, accent, children }: {
             <h3 className="font-display text-base font-bold" style={{ color: `var(--${accent}-deep)` }}>
               {title}
             </h3>
-            {desc && <p className="text-[10px] text-[var(--ink-soft)]">{desc}</p>}
+            {desc && <p className="text-[11px] text-[var(--ink-soft)]">{desc}</p>}
           </div>
           <span className="chip chip-on-tint" style={{ color: `var(--${accent}-deep)` }}>
             {count}

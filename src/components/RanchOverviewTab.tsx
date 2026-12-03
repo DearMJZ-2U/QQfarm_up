@@ -114,7 +114,7 @@ export default function RanchOverviewTab() {
                   <div className="flex items-center gap-1.5">
                     <span className="text-[19px] font-bold leading-tight" style={{ color: 'var(--ink)' }}>{sheet.name}</span>
                     {sheet.lv && (
-                      <span className="text-[10.5px] font-bold px-1.5 py-0.5 rounded"
+                      <span className="text-[11px] font-bold px-1.5 py-0.5 rounded"
                         style={{ background: 'var(--sun-bg)', color: 'var(--sun-deep)' }}>{sheet.lv}</span>
                     )}
                   </div>
@@ -124,7 +124,7 @@ export default function RanchOverviewTab() {
                   {sheet.rateNum && (
                     <div className="text-[17px] font-bold mt-0.5" style={{ color: 'var(--leaf-deep)' }}>
                       {sheet.rateNum}
-                      <span className="text-[10.5px] font-bold ml-0.5" style={{ color: 'var(--ink-mute)' }}>{sheet.rateUnit}</span>
+                      <span className="text-[11px] font-bold ml-0.5" style={{ color: 'var(--ink-mute)' }}>{sheet.rateUnit}</span>
                     </div>
                   )}
                 </div>
@@ -138,7 +138,7 @@ export default function RanchOverviewTab() {
                 {sheet.stages.map((src, i) => (
                   <figure key={i} className="text-center m-0">
                     <img src={src} alt="" className="w-full aspect-square object-contain" />
-                    <figcaption className="text-[10px]" style={{ color: 'var(--ink-mute)' }}>{STAGE_LABEL[i]}</figcaption>
+                    <figcaption className="text-[11px]" style={{ color: 'var(--ink-mute)' }}>{STAGE_LABEL[i]}</figcaption>
                   </figure>
                 ))}
               </div>

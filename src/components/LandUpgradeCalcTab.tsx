@@ -212,21 +212,21 @@ export default function LandUpgradeCalcTab() {
               <div key={lt}
                 className={`stat-tile stat-tile-${color === 'ink' ? 'ink' : color} relative`}
                 style={{ opacity: has ? 1 : 0.5 }}>
-                <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded-md text-[10px] font-bold"
+                <span className="absolute top-2 right-2 px-1.5 py-0.5 rounded-md text-[11px] font-bold"
                   style={{ background: 'rgba(255,255,255,0.85)', color: `var(--${color}-deep)` }}>
                   {has ? '配置' : '剩余'}
                 </span>
                 <div className="flex items-center gap-1.5 pr-12">
                   <span className="text-sm font-bold truncate" style={{ color: `var(--${color}-deep)` }}>{lt}</span>
                 </div>
-                <div className="text-[10px] font-mono tnum font-bold leading-relaxed" style={{ color: `var(--${color}-deep)` }}>
+                <div className="text-[11px] font-mono tnum font-bold leading-relaxed" style={{ color: `var(--${color}-deep)` }}>
                   💰 {has ? formatGold(s.gold) : '—'}
                   <span className="opacity-50 mx-1">·</span>
                   🫘 {s.beans > 0 ? s.beans.toLocaleString() : '—'}
                 </div>
                 <div className="font-mono tnum text-2xl font-black mt-1" style={{ color: 'var(--ink)' }}>
                   {s.count}
-                  <span className="text-[10px] font-bold text-[var(--ink-mute)] ml-1">次</span>
+                  <span className="text-[11px] font-bold text-[var(--ink-mute)] ml-1">次</span>
                 </div>
               </div>
             );
@@ -241,7 +241,7 @@ export default function LandUpgradeCalcTab() {
           <span className="text-[var(--ink-mute)] font-mono tnum ml-auto">{events.length} 条</span>
         </div>
         <div className="sticker-lg overflow-hidden">
-          <div className="flex items-center gap-2 px-4 py-2.5 text-[10px] font-bold uppercase tracking-widest text-[var(--ink-mute)]"
+          <div className="flex items-center gap-2 px-4 py-2.5 text-[11px] font-bold text-[var(--ink-mute)]"
             style={{ background: 'var(--bg-2)', borderBottom: '1.5px solid var(--line)' }}>
             <span className="w-8">地块</span>
             <span className="w-14 text-center">等级</span>
@@ -264,21 +264,21 @@ export default function LandUpgradeCalcTab() {
                     style={{ borderBottom: i < events.length - 1 ? '1px solid var(--line)' : 'none' }}>
                     <div className="font-mono font-bold text-[var(--ink-mute)]">#{e.plotId}</div>
                     <div className="flex justify-center">
-                      <span className="inline-flex items-center px-1.5 py-0.5 rounded-md font-mono tnum text-[10px] font-bold"
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded-md font-mono tnum text-[11px] font-bold"
                         style={{ background: 'var(--bg-2)', color: 'var(--ink-soft)' }}>
                         Lv{e.level}
                       </span>
                     </div>
                     <div className="min-w-0">
-                      <span className="inline-flex items-center px-1.5 py-0.5 rounded-md font-bold text-[10px]"
+                      <span className="inline-flex items-center px-1.5 py-0.5 rounded-md font-bold text-[11px]"
                         style={{ background: `var(--${color}-bg)`, color: `var(--${color}-deep)` }}>
                         {e.type}
                       </span>
                     </div>
-                    <div className="text-right font-mono tnum text-[10px] font-bold" style={{ color: 'var(--sun-deep)' }}>
+                    <div className="text-right font-mono tnum text-[11px] font-bold" style={{ color: 'var(--sun-deep)' }}>
                       {formatGold(e.gold)}
                     </div>
-                    <div className="text-right font-mono tnum text-[10px] font-bold" style={{ color: e.beans > 0 ? 'var(--plum-deep)' : 'var(--ink-mute)' }}>
+                    <div className="text-right font-mono tnum text-[11px] font-bold" style={{ color: e.beans > 0 ? 'var(--plum-deep)' : 'var(--ink-mute)' }}>
                       {e.beans > 0 ? e.beans.toLocaleString() : '—'}
                     </div>
                   </motion.div>

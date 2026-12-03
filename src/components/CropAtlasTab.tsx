@@ -117,7 +117,7 @@ export default function CropAtlasTab() {
             value={seasonFilter}
             onChange={(id) => setSeasonFilter(id as 'all' | '1' | '2')}
           />
-          <span className="ml-auto text-[10px] font-mono text-[var(--ink-mute)] tnum">显示 {filtered.length}</span>
+          <span className="ml-auto text-[11px] font-mono text-[var(--ink-mute)] tnum">显示 {filtered.length}</span>
         </div>
       </div>
 
@@ -128,7 +128,7 @@ export default function CropAtlasTab() {
             <span className="w-1.5 h-1.5 rounded-full" style={{ background: `var(--${g.color})` }} />
             <span className="section-eyebrow">{g.label}</span>
             <span className="chip chip-ink">{g.items.length}</span>
-            {g.hint && <span className="text-[10px] text-[var(--ink-mute)]">{g.hint}</span>}
+            {g.hint && <span className="text-[11px] text-[var(--ink-mute)]">{g.hint}</span>}
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
             {g.items.map((s: any, idx: number) => (
@@ -137,7 +137,10 @@ export default function CropAtlasTab() {
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.25, delay: Math.min(idx * 0.01, 0.3) }}
                 onClick={() => setDetail(s)}
-                className="sticker sticker-press p-3 sm:p-4 cursor-pointer relative">
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setDetail(s); } }}
+                className="sticker sticker-press p-3 sm:p-4 cursor-pointer relative focus-visible:outline-2 focus-visible:outline-[var(--primary)]">
                 <div className="flex items-center justify-between mb-2 sm:mb-3">
                   <span className="chip chip-leaf" style={{ fontSize: '0.6rem' }}>Lv{s.requiredLevel}</span>
                   <span className="flex items-center gap-1">
@@ -150,7 +153,7 @@ export default function CropAtlasTab() {
                 </div>
                 <div className="text-center">
                   <div className="font-bold text-sm sm:text-base text-[var(--ink)] truncate">{s.name}</div>
-                  <div className="text-[10px] sm:text-[11px] text-[var(--ink-mute)] mt-1 flex items-center justify-center gap-1.5">
+                  <div className="text-[11px] sm:text-[11px] text-[var(--ink-mute)] mt-1 flex items-center justify-center gap-1.5">
                     <span className="flex items-center gap-0.5"><Star size={9} className="text-[var(--plum)]" />{s.exp}</span>
                     <span className="text-[var(--line-strong)]">·</span>
                     <span className="flex items-center gap-0.5"><Coins size={9} className="text-[var(--sun-deep)]" />{s.price}</span>
@@ -257,7 +260,7 @@ export default function CropAtlasTab() {
                             );
                           })}
                         </div>
-                        <div className="text-[10px] sm:text-[11px] font-mono text-[var(--ink-mute)] pt-2 border-t border-[var(--line)]">
+                        <div className="text-[11px] sm:text-[11px] font-mono text-[var(--ink-mute)] pt-2 border-t border-[var(--line)]">
                           总时长 <span className="font-bold text-[var(--ink)]">{fmtSec(totalSec)}</span>
                         </div>
                       </div>

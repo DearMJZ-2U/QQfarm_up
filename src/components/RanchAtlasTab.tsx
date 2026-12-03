@@ -77,7 +77,7 @@ function AnimalCard({ animal, onOpen }: { animal: Animal; onOpen: (a: Animal) =>
             Lv.{animal.unlockLevel}
           </span>
         </div>
-        <div className="text-[10px] text-[var(--ink-mute)] truncate" title={animal.product}>
+        <div className="text-[11px] text-[var(--ink-mute)] truncate" title={animal.product}>
           产出 {animal.product}
         </div>
       </div>
@@ -147,7 +147,7 @@ function AnimalDetail({ animal, onClose }: { animal: Animal; onClose: () => void
                     <div className="flex-1 flex flex-col items-center gap-1.5 min-w-0">
                       <RemoteImage urls={[publicUrl(s)]} name={`${animal.name}${i}`}
                         className="w-full aspect-square" rounded />
-                      <span className="text-[10px] font-bold text-[var(--ink-soft)]">{stageNames[i] || `阶段 ${i + 1}`}</span>
+                      <span className="text-[11px] font-bold text-[var(--ink-soft)]">{stageNames[i] || `阶段 ${i + 1}`}</span>
                     </div>
                     {i < animal.stages.length - 1 && (
                       <span className="text-[var(--ink-mute)]/60 text-lg flex-shrink-0 pb-5" aria-hidden>›</span>
@@ -156,7 +156,7 @@ function AnimalDetail({ animal, onClose }: { animal: Animal; onClose: () => void
                 ))}
               </div>
               {isGiant(animal) && (
-                <p className="text-[10px] text-[var(--ink-mute)] mt-2 leading-relaxed">
+                <p className="text-[11px] text-[var(--ink-mute)] mt-2 leading-relaxed">
                   官方包里这只只有「幼崽 / 成熟」两帧美术，中间两个阶段沿用幼崽图，不是漏抓。
                 </p>
               )}
@@ -264,7 +264,7 @@ export default function RanchAtlasTab() {
                   <div key="giant-header" className="col-span-full flex items-center gap-2 pt-1">
                     <span className="section-eyebrow">巨大化幼崽 · {list.filter(isGiant).length} 只</span>
                     <span className="flex-1 h-px" style={{ background: 'var(--line)' }} />
-                    <span className="text-[10px] text-[var(--ink-mute)]">入栏后必定长成对应的巨大化动物</span>
+                    <span className="text-[11px] text-[var(--ink-mute)]">入栏后必定长成对应的巨大化动物</span>
                   </div>,
                 );
               }

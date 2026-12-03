@@ -175,7 +175,7 @@ function DecorView({ items }: { items: any[] }) {
                     <div className="px-0.5">
                       <div className="text-[11px] font-bold text-[var(--ink)] truncate" title={it.name}>{it.name}</div>
                       {it.decoration?.slotName && (
-                        <div className="text-[9px] text-[var(--ink-mute)]">{it.decoration.slotName}</div>
+                        <div className="text-[11px] text-[var(--ink-mute)]">{it.decoration.slotName}</div>
                       )}
                     </div>
                   </button>

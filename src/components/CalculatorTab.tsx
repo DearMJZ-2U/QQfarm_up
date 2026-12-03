@@ -334,7 +334,7 @@ export default function CalculatorTab() {
             transition={{ duration: 0.3 }}>
             <div className="flex items-center justify-between mb-3 px-1">
               <div className="section-eyebrow">土地配置</div>
-              <div className="text-[10px] font-mono text-[var(--ink-mute)] tnum">
+              <div className="text-[11px] font-mono text-[var(--ink-mute)] tnum">
                 已分配 {(typeof redLands === 'number' ? redLands : 0) + (typeof blackLands === 'number' ? blackLands : 0) + (typeof goldLands === 'number' ? goldLands : 0) + (typeof purpleLands === 'number' ? purpleLands : 0) + (typeof blueLands === 'number' ? blueLands : 0)} / {typeof totalLands === 'number' ? totalLands : 0}
               </div>
             </div>
@@ -357,7 +357,7 @@ export default function CalculatorTab() {
                       </span>
                     </div>
                     <div className="text-[11px] font-bold text-[var(--ink)] leading-none">{li.label}</div>
-                    <div className="text-[9px] text-[var(--ink-soft)] mt-0.5 leading-tight h-6">{li.sub}</div>
+                    <div className="text-[11px] text-[var(--ink-soft)] mt-0.5 leading-tight h-6">{li.sub}</div>
                     {li.readonly ? (
                       <div className="font-mono tnum text-2xl sm:text-3xl font-bold text-[var(--ink)] mt-1">{getRemaining(li.key)}</div>
                     ) : (
@@ -385,85 +385,66 @@ export default function CalculatorTab() {
       {/* RESULTS */}
       {calculatedRows.length > 0 && bestFert && (
         <>
-          {/* Winner Card */}
+          {/* Winner Card — 与首页速算结果同构：白卡 + 大数字，不再用渐变底 */}
           <motion.section
-            initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.35, delay: 0.1 }}
-            className="relative overflow-hidden rounded-2xl sm:rounded-3xl p-3.5 sm:p-6"
-            style={{
-              background: target === 'exp'
-                ? 'linear-gradient(135deg, var(--leaf) 0%, var(--leaf-deep) 100%)'
-                : 'linear-gradient(135deg, var(--sun-deep) 0%, var(--orange-deep) 100%)',
-              boxShadow: target === 'exp' ? '0 8px 32px -8px rgba(45, 157, 61, 0.45)' : '0 8px 32px -8px rgba(255, 138, 61, 0.45)',
-            }}>
+            initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.3, delay: 0.05 }}
+            className="sticker-lg p-4 sm:p-5">
 
-            {/* Decorative blobs */}
-            <div className="absolute -top-12 -right-12 w-40 h-40 rounded-full bg-white/10" />
-            <div className="absolute -bottom-16 -left-12 w-48 h-48 rounded-full bg-white/5" />
+            <div className="flex items-center gap-2 mb-3">
+              <span className="w-6 h-6 rounded-[6px] grid place-items-center bg-[var(--data-gold-bg)] text-[var(--data-gold)]">
+                <Trophy size={13} strokeWidth={1.5} />
+              </span>
+              <span className="text-[12px] font-semibold text-[var(--text-tertiary)]">
+                最佳推荐 · {smartFert ? '智能施肥' : '自然生长'}
+              </span>
+            </div>
 
-            <div className="relative">
-              <div className="flex items-center gap-2 mb-2 sm:mb-3">
-                <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/25 flex items-center justify-center">
-                  <Trophy size={12} strokeWidth={2.5} className="text-white sm:hidden" />
-                  <Trophy size={14} strokeWidth={2.5} className="text-white hidden sm:block" />
-                </div>
-                <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-widest text-white/85">
-                  最佳推荐 · {smartFert ? '智能施肥' : '自然生长'}
-                </span>
+            <div className="flex items-center gap-3 sm:gap-4">
+              <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-[10px] grid place-items-center bg-[var(--bg-subtle)] shrink-0">
+                <CropImage seedId={bestFert.seedId} name={bestFert.name} size={56} className="sm:hidden" />
+                <CropImage seedId={bestFert.seedId} name={bestFert.name} size={72} className="hidden sm:block" />
               </div>
 
-              <div className="flex items-center gap-3 sm:gap-4">
-                <motion.div
-                  initial={{ scale: 0, rotate: -180 }}
-                  animate={{ scale: 1, rotate: 0 }}
-                  transition={{ type: 'spring', stiffness: 200, damping: 14, delay: 0.2 }}
-                  className="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl sm:rounded-3xl bg-white/95 flex items-center justify-center shadow-lg flex-shrink-0">
-                  <CropImage seedId={bestFert.seedId} name={bestFert.name} size={64} className="sm:hidden" />
-                  <CropImage seedId={bestFert.seedId} name={bestFert.name} size={96} className="hidden sm:block" />
-                </motion.div>
-
-                <div className="flex-1 min-w-0">
-                  <div className="text-white/80 text-[10px] sm:text-xs font-bold tracking-wide mb-0.5">
-                    {(bestFert as any).isSpecial
-                      ? `特殊作物 · ${bestFert.seasons > 1 ? `${bestFert.seasons} 季作物` : '单季作物'}`
-                      : `Lv${bestFert.requiredLevel} · ${bestFert.seasons > 1 ? `${bestFert.seasons} 季作物` : '单季作物'}`}
-                  </div>
-                  <h2 className="font-display text-xl sm:text-3xl font-bold text-white truncate leading-tight">
-                    {bestFert.name}
-                  </h2>
-                  <div className="font-mono tnum text-2xl sm:text-4xl font-black text-white mt-0.5 sm:mt-1.5">
-                    {(target === 'exp' ? bestFert.expPerHourFert : bestFert.goldPerHourFert).toFixed(0)}
-                    <span className="text-xs sm:text-sm font-bold text-white/70 ml-1">/小时</span>
-                  </div>
+              <div className="flex-1 min-w-0">
+                <div className="text-[11px] text-[var(--text-tertiary)] mb-0.5">
+                  {(bestFert as any).isSpecial
+                    ? `特殊作物 · ${bestFert.seasons > 1 ? `${bestFert.seasons} 季作物` : '单季作物'}`
+                    : `Lv${bestFert.requiredLevel} · ${bestFert.seasons > 1 ? `${bestFert.seasons} 季作物` : '单季作物'}`}
+                </div>
+                <h2 className="text-[18px] sm:text-[22px] font-bold text-[var(--text)] truncate leading-tight">
+                  {bestFert.name}
+                </h2>
+                <div className="font-mono tnum text-[22px] sm:text-[28px] font-bold text-[var(--primary)] mt-0.5 leading-tight">
+                  {(target === 'exp' ? bestFert.expPerHourFert : bestFert.goldPerHourFert).toFixed(0)}
+                  <span className="text-[12px] font-medium text-[var(--text-tertiary)] ml-1">/小时</span>
                 </div>
               </div>
+            </div>
 
-              <div className="grid grid-cols-3 gap-2 mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-white/20">
+            <div className="grid grid-cols-3 gap-2 mt-3 pt-3 border-t border-[var(--border)]">
+              <div>
+                <div className="text-[11px] text-[var(--text-tertiary)] mb-0.5">每日</div>
+                <div className="font-mono tnum text-[13px] sm:text-[15px] font-semibold text-[var(--text)]">
+                  {Math.round((target === 'exp' ? bestFert.expPerHourFert : bestFert.goldPerHourFert) * 24).toLocaleString()}
+                </div>
+              </div>
+              <div>
+                <div className="text-[11px] text-[var(--text-tertiary)] mb-0.5">周期</div>
+                <div className="font-mono text-[12px] sm:text-[13px] font-semibold text-[var(--text)] flex items-center gap-1 mt-0.5">
+                  <Clock size={11} strokeWidth={1.5} className="text-[var(--text-tertiary)]" />
+                  {bestFert.growTimeFertStr}
+                </div>
+              </div>
+              {bestFert.gainPercent > 0 && (
                 <div>
-                  <div className="text-[11px] font-medium text-white/70 mb-0.5">每日</div>
-                  <div className="font-mono tnum text-sm sm:text-lg font-bold text-white">
-                    {Math.round((target === 'exp' ? bestFert.expPerHourFert : bestFert.goldPerHourFert) * 24).toLocaleString()}
+                  <div className="text-[11px] text-[var(--text-tertiary)] mb-0.5">提升</div>
+                  <div className="font-mono tnum text-[13px] sm:text-[15px] font-semibold text-[var(--success-fg)] flex items-center gap-1">
+                    <TrendingUp size={11} strokeWidth={1.5} />
+                    +{bestFert.gainPercent.toFixed(0)}%
                   </div>
                 </div>
-                <div>
-                  <div className="text-[11px] font-medium text-white/70 mb-0.5">周期</div>
-                  <div className="font-mono text-[11px] sm:text-sm font-bold text-white flex items-center gap-1 mt-0.5">
-                    <Clock size={10} strokeWidth={2.5} className="opacity-70 sm:hidden" />
-                    <Clock size={11} strokeWidth={2.5} className="opacity-70 hidden sm:block" />
-                    {bestFert.growTimeFertStr}
-                  </div>
-                </div>
-                {bestFert.gainPercent > 0 && (
-                  <div>
-                    <div className="text-[11px] font-medium text-white/70 mb-0.5">提升</div>
-                    <div className="font-mono tnum text-sm sm:text-lg font-bold text-white flex items-center gap-1">
-                      <TrendingUp size={12} strokeWidth={2.5} className="opacity-70 sm:hidden" />
-                      <TrendingUp size={13} strokeWidth={2.5} className="opacity-70 hidden sm:block" />
-                      +{bestFert.gainPercent.toFixed(0)}%
-                    </div>
-                  </div>
-                )}
-              </div>
+              )}
             </div>
           </motion.section>
 
@@ -492,7 +473,7 @@ export default function CalculatorTab() {
                   </span>
                 )}
               </div>
-              <span className="text-[10px] font-mono text-[var(--ink-mute)]">共 {sortedFert.length}</span>
+              <span className="text-[11px] font-mono text-[var(--ink-mute)]">共 {sortedFert.length}</span>
             </div>
 
             <div className="overflow-x-auto">
@@ -538,12 +519,12 @@ export default function CalculatorTab() {
                               <div className="font-bold text-sm text-[var(--ink)] leading-tight truncate">{row.name}</div>
                               <div className="flex items-center gap-1.5">
                                 {(row as any).isSpecial && (
-                                  <span className="text-[9px] font-bold px-1.5 py-px rounded-full"
+                                  <span className="text-[11px] font-bold px-1.5 py-px rounded-full"
                                     style={{ background: 'var(--berry-bg)', color: 'var(--berry-deep)' }}>
                                     特殊
                                   </span>
                                 )}
-                                {row.seasons > 1 && <div className="text-[9px] text-[var(--berry-deep)] font-bold">{row.seasons} 季</div>}
+                                {row.seasons > 1 && <div className="text-[11px] text-[var(--berry-deep)] font-bold">{row.seasons} 季</div>}
                               </div>
                             </div>
                           </div>
@@ -553,7 +534,7 @@ export default function CalculatorTab() {
                             {(row as any).isSpecial ? '活动' : `Lv${row.requiredLevel}`}
                           </span>
                         </td>
-                        <td className="text-center text-[10px] font-mono text-[var(--ink-mute)] hidden sm:table-cell whitespace-nowrap">
+                        <td className="text-center text-[11px] font-mono text-[var(--ink-mute)] hidden sm:table-cell whitespace-nowrap">
                           {row.growTimeFertStr}
                         </td>
                         <td className="text-right">
