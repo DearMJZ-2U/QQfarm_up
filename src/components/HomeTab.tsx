@@ -202,9 +202,9 @@ export default function HomeTab({ onNavigate }: Props) {
         <div className="relative">
           <div className="flex items-baseline justify-between gap-3">
             <h1 className="text-[18px] font-bold tracking-[-0.02em]">收益速算</h1>
-            <span className="text-[11px] opacity-75">数据截至 2026-11-16</span>
+            <span className="text-[11px] opacity-90">数据截至 2026-11-16</span>
           </div>
-          <div className="grid grid-cols-4 gap-1 mt-3">
+          <div className="grid grid-cols-4 gap-1 mt-3 max-w-[520px]">
             {[
               ['作物', stats.seeds],
               ['超变', stats.goldFruits],
@@ -213,7 +213,7 @@ export default function HomeTab({ onNavigate }: Props) {
             ].map(([label, value]) => (
               <div key={label as string}>
                 <div className="font-mono tabular-nums text-[19px] font-bold leading-none">{value}</div>
-                <div className="text-[11px] opacity-75 mt-1">{label}</div>
+                <div className="text-[11px] opacity-90 mt-1">{label}</div>
               </div>
             ))}
           </div>
@@ -344,7 +344,8 @@ export default function HomeTab({ onNavigate }: Props) {
             {/* 结果 */}
             {calcMode === 'farm' ? (
               result ? (
-                <div className="mt-3 flex items-center gap-3 p-3 rounded-[10px] bg-[var(--bg-subtle)]">
+                <div className="mt-3 flex items-center gap-3 p-3 rounded-[10px]"
+                style={{ background: 'linear-gradient(135deg, var(--success-bg) 0%, var(--data-gold-bg) 100%)' }}>
                   <div className="w-16 h-16 shrink-0 rounded-[8px] grid place-items-center bg-[var(--surface)]">
                     <CropImage seedId={result.seedId} name={result.name} size={56} />
                   </div>
@@ -379,7 +380,8 @@ export default function HomeTab({ onNavigate }: Props) {
                 </div>
               )
             ) : (
-              <div className="mt-3 flex items-center gap-3 p-3 rounded-[10px] bg-[var(--bg-subtle)]">
+              <div className="mt-3 flex items-center gap-3 p-3 rounded-[10px]"
+                style={{ background: 'linear-gradient(135deg, var(--success-bg) 0%, var(--data-gold-bg) 100%)' }}>
                 <div className="w-16 h-16 shrink-0 rounded-[8px] grid place-items-center bg-[var(--surface)]">
                   <RemoteImage urls={[publicUrl('ranch_images/60012_4.png')]} name="牧场" size={56} />
                 </div>

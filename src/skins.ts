@@ -17,8 +17,8 @@ export const SKINS: SkinDef[] = [
   {
     id: 'farm',
     name: '田园',
-    desc: '奶油纸 · 森绿',
-    swatch: ['#F8F2E3', '#2B5F26', '#B78103'],
+    desc: '奶油纸 · 亮绿',
+    swatch: ['#FFF7E8', '#2D9D3D', '#FFCB45'],
   },
   {
     id: 'fresh',
