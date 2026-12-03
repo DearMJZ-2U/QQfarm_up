@@ -23,6 +23,7 @@ import {
 } from './ui';
 import { ATLAS_TABS } from '../nav';
 import { DATA_VERSION } from '../dataVersion';
+import { ATLAS_TILE_IMAGES, FEATURE_IMAGES } from '../homeImages';
 
 // 牧场「可养动物」= 牧场配置里的窝/棚主体（60001-60016、70001-70012）；
 // 65001+/75001+ 是「巨大化幼崽」道具条目，只进图鉴不算可养种类。
@@ -171,16 +172,6 @@ export default function HomeTab({ onNavigate }: Props) {
     return [...arr].sort((a, b) => (b.points || 0) - (a.points || 0)).slice(0, 3);
   }, []);
 
-  // 图鉴磁贴：用游戏内原图做代表图（imageScale 用来裁掉素材自带的深色底板）
-  const TILE_IMAGES: Record<string, { src: string; scale?: number }> = {
-    crops: { src: 'seed_images_named/20416_哈哈南瓜_Crop_416_6.png' },
-    costume: { src: 'item_images/17_201011_桂月华庭小屋.png', scale: 1.15 },
-    collection: { src: 'item_images/35_740004_樱舞春歌.png', scale: 1.45 },
-    pedestal: { src: 'item_images/34_610100_默认.png' },
-    lands: { src: 'land_images/land_valid5.png' },
-    mutation: { src: 'item_images/mutant_butterfly.png' },
-  };
-
   const atlasTiles = useMemo(() => {
     const countOf: Record<string, number | undefined> = {
       crops: stats.seeds,
@@ -200,12 +191,7 @@ export default function HomeTab({ onNavigate }: Props) {
     };
     return ATLAS_TABS
       .filter((t) => targetOf[t.id])
-      .map((t) => ({
-        ...t,
-        count: countOf[t.id],
-        target: targetOf[t.id],
-        img: TILE_IMAGES[t.id],
-      }));
+      .map((t) => ({ ...t, count: countOf[t.id], target: targetOf[t.id] }));
   }, [stats]);
 
   return (
@@ -246,7 +232,7 @@ export default function HomeTab({ onNavigate }: Props) {
             <RowCard onClick={() => onNavigate('more_shudi')} chevron tone="warning">
               <div className="flex items-center gap-3">
                 <span className="w-12 h-12 shrink-0 rounded-[10px] grid place-items-center bg-[var(--surface)] border border-[var(--border)] overflow-hidden">
-                  <RemoteImage urls={[publicUrl('item_images/19_1032_蜜薯.png')]} name="蜜薯" size={44} className="scale-[1.5]" />
+                  <RemoteImage urls={[publicUrl(FEATURE_IMAGES.shudi.src)]} name="蜜薯" size={44} className="scale-[1.5]" />
                 </span>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
@@ -264,7 +250,7 @@ export default function HomeTab({ onNavigate }: Props) {
           <RowCard onClick={() => onNavigate('more_ranch')} chevron tone="success">
             <div className="flex items-center gap-3">
               <span className="w-12 h-12 shrink-0 rounded-[10px] grid place-items-center bg-[var(--surface)] border border-[var(--border)]">
-                <RemoteImage urls={[publicUrl('ranch_images/60012_4.png')]} name="牧场全览" size={40} />
+                <RemoteImage urls={[publicUrl(FEATURE_IMAGES.ranch.src)]} name="牧场全览" size={40} />
               </span>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
@@ -448,8 +434,8 @@ export default function HomeTab({ onNavigate }: Props) {
                   <Tile
                     label={t.label}
                     icon={t.icon}
-                    image={t.img ? publicUrl(t.img.src) : undefined}
-                    imageScale={t.img?.scale}
+                    image={ATLAS_TILE_IMAGES[t.id] ? publicUrl(ATLAS_TILE_IMAGES[t.id].src) : undefined}
+                    imageScale={ATLAS_TILE_IMAGES[t.id]?.scale}
                     count={t.count}
                     onClick={() => onNavigate(t.target)}
                   />

@@ -1,9 +1,10 @@
+import { useEffect, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { Icon } from './Icon';
 
 export interface TileProps {
   label: string;
-  /** 线性图标（没有图片时的兜底） */
+  /** 线性图标（没有图片、或图片加载失败时的兜底） */
   icon?: LucideIcon;
   /** 游戏原图 URL —— 优先于 icon */
   image?: string;
@@ -20,8 +21,15 @@ export interface TileProps {
 /**
  * 方块磁贴：图在上、名称在中、数量在下。
  * 高度由内容决定（不再强制 aspect-square），避免中间一小块、四周一大片留白。
+ * 图片加载失败时自动降级为线性图标，不会出现裂图。
  */
 export function Tile({ label, icon, image, imageScale, count, onClick, className = '' }: TileProps) {
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => { setFailed(false); }, [image]);
+
+  const showImage = !!image && !failed;
+
   return (
     <button
       type="button"
@@ -35,12 +43,13 @@ export function Tile({ label, icon, image, imageScale, count, onClick, className
       ].filter(Boolean).join(' ')}
     >
       <span className="shrink-0 grid place-items-center overflow-hidden" style={{ width: 52, height: 52 }}>
-        {image ? (
+        {showImage ? (
           <img
             src={image}
             alt=""
             loading="lazy"
             decoding="async"
+            onError={() => setFailed(true)}
             className="w-full h-full object-contain"
             style={imageScale ? { transform: `scale(${imageScale})` } : undefined}
           />
