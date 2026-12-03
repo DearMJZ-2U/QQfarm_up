@@ -172,9 +172,9 @@ export default function HomeTab({ onNavigate }: Props) {
 
   // 图鉴磁贴：用游戏内原图做代表图（imageScale 用来裁掉素材自带的深色底板）
   const TILE_IMAGES: Record<string, { src: string; scale?: number }> = {
-    crops: { src: 'seed_images_named/20046_爱心果_Crop_46_6.png' },
+    crops: { src: 'seed_images_named/20416_哈哈南瓜_Crop_416_6.png' },
     costume: { src: 'item_images/costume_晴空庄园小屋.png', scale: 2.05 },
-    collection: { src: 'item_images/35_710001_菇菇氧.png' },
+    collection: { src: 'item_images/35_740004_樱舞春歌.png', scale: 1.45 },
     pedestal: { src: 'item_images/34_610100_默认.png' },
     lands: { src: 'land_images/land_valid5.png' },
     mutation: { src: 'item_images/mutant_butterfly.png' },
