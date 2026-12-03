@@ -1,46 +1,59 @@
-import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { Icon } from './Icon';
 
 export interface TileProps {
   label: string;
-  /** 线性图标（界面元素） */
+  /** 线性图标（没有图片时的兜底） */
   icon?: LucideIcon;
-  /** 游戏原图（内容元素）—— 与 icon 二选一 */
-  image?: ReactNode;
+  /** 游戏原图 URL —— 优先于 icon */
+  image?: string;
+  /**
+   * 图片裁切缩放。部分游戏素材自带深色展示底板，
+   * 放大后配合外层 overflow-hidden 可以只留主体（例如装扮小屋）。
+   */
+  imageScale?: number;
   count?: number;
   onClick: () => void;
   className?: string;
 }
 
 /**
- * 方块磁贴：图标在上、名称在中、数量在下。
- * 只有一种配色（中性 + 品牌色图标底），不再按分类涂 6 种颜色。
+ * 方块磁贴：图在上、名称在中、数量在下。
+ * 高度由内容决定（不再强制 aspect-square），避免中间一小块、四周一大片留白。
  */
-export function Tile({ label, icon, image, count, onClick, className = '' }: TileProps) {
+export function Tile({ label, icon, image, imageScale, count, onClick, className = '' }: TileProps) {
   return (
     <button
       type="button"
       onClick={onClick}
       className={[
-        'group flex flex-col items-center justify-center gap-1.5 p-2 text-center',
-        'aspect-square w-full rounded-[12px]',
-        'bg-[var(--surface)] border border-[var(--border)]',
+        'group flex flex-col items-center justify-center gap-1 py-2.5 px-1.5 text-center w-full',
+        'rounded-[12px] bg-[var(--surface)] border border-[var(--border)]',
         'transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]',
         'active:bg-[var(--bg-subtle)]',
         className,
       ].filter(Boolean).join(' ')}
     >
-      <span
-        className="w-9 h-9 rounded-[8px] flex items-center justify-center shrink-0 bg-[var(--primary-subtle)] text-[var(--primary)]"
-        aria-hidden
-      >
-        {image ?? (icon ? <Icon as={icon} size="md" /> : null)}
+      <span className="shrink-0 grid place-items-center overflow-hidden" style={{ width: 52, height: 52 }}>
+        {image ? (
+          <img
+            src={image}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            className="w-full h-full object-contain"
+            style={imageScale ? { transform: `scale(${imageScale})` } : undefined}
+          />
+        ) : icon ? (
+          <span className="w-9 h-9 rounded-[8px] grid place-items-center bg-[var(--primary-subtle)] text-[var(--primary)]">
+            <Icon as={icon} size="md" />
+          </span>
+        ) : null}
       </span>
-      <span className="w-full truncate text-[11px] font-semibold leading-tight text-[var(--text)]">
+
+      <span className="w-full truncate text-[13px] font-semibold leading-tight text-[var(--text)]">
         {label}
       </span>
-      {/* 数量行固定占位，保证同一行里有没有数字的磁贴基线对齐 */}
       <span className="h-3 text-[11px] font-mono tabular-nums leading-none text-[var(--text-tertiary)]">
         {count ?? ''}
       </span>

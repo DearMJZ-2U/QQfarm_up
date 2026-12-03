@@ -170,7 +170,16 @@ export default function HomeTab({ onNavigate }: Props) {
     return [...arr].sort((a, b) => (b.points || 0) - (a.points || 0)).slice(0, 3);
   }, []);
 
-  // 图鉴磁贴：只保留 6 个高频入口，配色统一由 Tile 决定
+  // 图鉴磁贴：用游戏内原图做代表图（imageScale 用来裁掉素材自带的深色底板）
+  const TILE_IMAGES: Record<string, { src: string; scale?: number }> = {
+    crops: { src: 'seed_images_named/20046_爱心果_Crop_46_6.png' },
+    costume: { src: 'item_images/costume_晴空庄园小屋.png', scale: 2.05 },
+    collection: { src: 'item_images/35_710001_菇菇氧.png' },
+    pedestal: { src: 'item_images/34_610100_默认.png' },
+    lands: { src: 'land_images/land_valid5.png' },
+    mutation: { src: 'item_images/mutant_butterfly.png' },
+  };
+
   const atlasTiles = useMemo(() => {
     const countOf: Record<string, number | undefined> = {
       crops: stats.seeds,
@@ -190,7 +199,12 @@ export default function HomeTab({ onNavigate }: Props) {
     };
     return ATLAS_TABS
       .filter((t) => targetOf[t.id])
-      .map((t) => ({ ...t, count: countOf[t.id], target: targetOf[t.id] }));
+      .map((t) => ({
+        ...t,
+        count: countOf[t.id],
+        target: targetOf[t.id],
+        img: TILE_IMAGES[t.id],
+      }));
   }, [stats]);
 
   return (
@@ -433,6 +447,8 @@ export default function HomeTab({ onNavigate }: Props) {
                   <Tile
                     label={t.label}
                     icon={t.icon}
+                    image={t.img ? publicUrl(t.img.src) : undefined}
+                    imageScale={t.img?.scale}
                     count={t.count}
                     onClick={() => onNavigate(t.target)}
                   />
