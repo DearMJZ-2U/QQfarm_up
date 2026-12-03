@@ -9,6 +9,7 @@
 // 这里通过 onQuote 回传给外层。
 import { useEffect, useRef, useState } from 'react';
 import { publicUrl } from './shared';
+import { useIframeSkin } from '../iframeSkin';
 
 export interface ShudiQuote {
   text: string;
@@ -26,8 +27,12 @@ export default function ShudiCalcTab({ onQuote }: Props = {}) {
   const [ready, setReady] = useState(false);
   const [height, setHeight] = useState(MIN_H);
   const boxRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
   const onQuoteRef = useRef(onQuote);
   onQuoteRef.current = onQuote;
+
+  // 把主站设计令牌注入 iframe，消除暖米色板与新设计的冲突
+  useIframeSkin(iframeRef, ready);
 
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
@@ -56,6 +61,7 @@ export default function ShudiCalcTab({ onQuote }: Props = {}) {
           </div>
         )}
         <iframe
+          ref={iframeRef}
           src={publicUrl('shudi_calc.html')}
           title="蜜薯价格计算器"
           onLoad={() => setReady(true)}

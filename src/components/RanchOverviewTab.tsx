@@ -8,6 +8,7 @@
 // 弹层在 React 这层用 Portal 覆盖真实视口。
 import { useEffect, useRef, useState } from 'react';
 import { publicUrl, Portal } from './shared';
+import { useIframeSkin } from '../iframeSkin';
 
 const MIN_H = 900;
 const STAGE_LABEL = ['幼崽', '幼年', '成长', '成熟'];
@@ -28,6 +29,10 @@ export default function RanchOverviewTab() {
   const [height, setHeight] = useState(MIN_H);
   const [sheet, setSheet] = useState<SheetData | null>(null);
   const boxRef = useRef<HTMLDivElement>(null);
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  // 把主站设计令牌注入 iframe，消除暖米色板与新设计的冲突
+  useIframeSkin(iframeRef, ready);
 
   useEffect(() => {
     const onMsg = (e: MessageEvent) => {
@@ -71,6 +76,7 @@ export default function RanchOverviewTab() {
           </div>
         )}
         <iframe
+          ref={iframeRef}
           src={publicUrl('ranch_overview.html')}
           title="牧场全览"
           onLoad={() => setReady(true)}

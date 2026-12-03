@@ -214,8 +214,18 @@ function categoryCount(c: any): number {
   return (c.items || []).filter((it: any) => !HIDDEN_ITEM_IDS.has(it.id)).length;
 }
 
-export default function ItemsTab({ initialCategoryId }: { initialCategoryId?: string } = {}) {
-  const [catId, setCatId] = React.useState(initialCategoryId || '05');
+export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChange }: {
+  initialCategoryId?: string;
+  /** 受控分类（由 App 的路由状态提供）。传入时组件自身不再持有分类状态。 */
+  categoryId?: string;
+  onCategoryChange?: (id: string) => void;
+} = {}) {
+  const [internalCatId, setInternalCatId] = React.useState(initialCategoryId || '05');
+  const catId = categoryId ?? internalCatId;
+  const setCatId = React.useCallback((id: string) => {
+    setInternalCatId(id);
+    onCategoryChange?.(id);
+  }, [onCategoryChange]);
   const [goldDetail, setGoldDetail] = React.useState<GoldDetail | null>(null);
   const [query, setQuery] = React.useState('');
   // 活动玩法(32) 多级导航：玩法 → 子分类 → 内容
@@ -223,12 +233,12 @@ export default function ItemsTab({ initialCategoryId }: { initialCategoryId?: st
   const [wishDirId, setWishDirId] = React.useState(1);
   const [charmTypeId, setCharmTypeId] = React.useState('进攻类');
 
-  // 当父组件传入新的 initialCategoryId 时切换分类
+  // 非受控模式下，父组件传入新的 initialCategoryId 时切换分类
   React.useEffect(() => {
-    if (initialCategoryId && initialCategoryId !== catId) {
-      setCatId(initialCategoryId);
+    if (categoryId === undefined && initialCategoryId && initialCategoryId !== internalCatId) {
+      setInternalCatId(initialCategoryId);
     }
-  }, [initialCategoryId]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [initialCategoryId, categoryId, internalCatId]);
 
   const cat = categories.find(c => c.id === catId);
   // 种子(05) 保持「品级优先」的作物图鉴习惯；其余分类统一按发布时间由新到旧。
@@ -373,7 +383,7 @@ export default function ItemsTab({ initialCategoryId }: { initialCategoryId?: st
   const visibleCount = visibleItems.filter((it: any) => (it as any).kind !== 'groupHeader').length;
 
   return (
-    <div className="space-y-4 fade-in">
+    <div className="space-y-4 fade-in" data-category-id={catId}>
       {/* Hero */}
       <header className="page-header">
         <span className="page-header-chip" style={{ background: 'var(--berry-bg)', color: 'var(--berry-deep)' }}>

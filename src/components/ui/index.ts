@@ -36,3 +36,6 @@ export type { SegmentedTabsProps, SegmentedItem } from './Tabs';
 
 export { Modal, Sheet, Dialog, Drawer } from './Modal';
 export type { ModalProps } from './Modal';
+
+export { TabBar, SideNav, CategoryRail } from './Nav';
+export type { NavEntry, SideSection } from './Nav';
