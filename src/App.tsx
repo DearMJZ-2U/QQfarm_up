@@ -216,13 +216,15 @@ export default function App() {
       case 'tools':
         return (
           <div className="space-y-4">
-            <SegmentedTabs
-              items={TOOLS_TABS}
-              value={sub}
-              onChange={(id) => navigate({ tab: 'tools', sub: id })}
-              full
-              ariaLabel="工具"
-            />
+            <div className="sticky top-14 z-10 -mx-4 px-4 py-2 bg-[var(--bg)]">
+              <SegmentedTabs
+                items={TOOLS_TABS}
+                value={sub}
+                onChange={(id) => navigate({ tab: 'tools', sub: id })}
+                full
+                ariaLabel="工具"
+              />
+            </div>
             {sub === 'level' && <LevelSearchTab />}
             {sub === 'land' && <LandUpgradeCalcTab />}
             {sub === 'shudi' && <ShudiCalcTab onQuote={setShudiQuote} />}

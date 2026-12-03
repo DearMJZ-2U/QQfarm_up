@@ -22,13 +22,13 @@ export default function LevelSearchTab() {
   const avgExp = Math.round(maxCumulative / maxLevel);
 
   const sectionLevels = [
-    { label: '新手村',   range: [1, 20]   as [number, number], emoji: '🌱', accent: 'sky'    as const },
-    { label: '初级农场', range: [21, 60]  as [number, number], emoji: '🌿', accent: 'leaf'   as const },
-    { label: '中高级',   range: [61, 100] as [number, number], emoji: '🌾', accent: 'sun'    as const },
-    { label: '精英',     range: [101, 160] as [number, number], emoji: '⭐', accent: 'orange' as const },
-    { label: '大师级',   range: [161, 200] as [number, number], emoji: '👑', accent: 'plum'   as const },
+    { label: '新手村',   range: [1, 20]   as [number, number] },
+    { label: '初级农场', range: [21, 60]  as [number, number] },
+    { label: '中高级',   range: [61, 100] as [number, number] },
+    { label: '精英',     range: [101, 160] as [number, number] },
+    { label: '大师级',   range: [161, 200] as [number, number] },
     // 2026-10-31：蓝晶土地开放（Lv125 起可升）；2026-11-16 起 201-280 是蓝晶段（原 201-240）
-    { label: '蓝晶级',   range: [201, maxLevel] as [number, number], emoji: '💠', accent: 'sky' as const },
+    { label: '蓝晶级',   range: [201, maxLevel] as [number, number] },
   ];
 
   const rangeInvalid = rangeStart > rangeEnd;
@@ -54,7 +54,7 @@ export default function LevelSearchTab() {
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
         <StatTile label="总等级数" value={maxLevel} color="leaf" />
         <StatTile label="最高累计" value={`${(maxCumulative / 1_000_000).toFixed(1)}m`} color="sun" />
-        <StatTile label="平均每级" value={avgExp.toLocaleString()} color="sky" />
+        <StatTile label="平均每级" value={`${(avgExp / 1_000_000).toFixed(2)}m`} color="sky" />
       </div>
 
       {/* Search + Range */}
@@ -102,17 +102,16 @@ export default function LevelSearchTab() {
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.25, delay: i * 0.04 }}
             onClick={() => { setRangeStart(s.range[0]); setRangeEnd(s.range[1]); setSearch(''); setTimeout(() => document.getElementById(`lv-${s.range[0]}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 50); }}
-            className="flex-shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-full font-bold text-xs whitespace-nowrap"
-            style={{ background: `var(--${s.accent})`, color: 'white', boxShadow: `0 2px 0 var(--${s.accent}-deep)` }}>
-            <span>{s.emoji}</span><span>{s.label}</span>
-            <span className="font-mono opacity-80">Lv{s.range[0]}–{s.range[1]}</span>
+            className="flex-shrink-0 flex items-center gap-1.5 h-9 px-3 rounded-full font-semibold text-[12px] whitespace-nowrap border border-[var(--border)] bg-[var(--surface)] text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text)]">
+            <span>{s.label}</span>
+            <span className="font-mono text-[11px] text-[var(--text-tertiary)]">Lv{s.range[0]}–{s.range[1]}</span>
           </motion.button>
         ))}
       </div>
 
       {/* Table */}
       <div className="sticker-lg overflow-hidden">
-        <div className="grid grid-cols-3 px-4 py-3 text-[10px] font-bold uppercase tracking-widest text-[var(--ink-mute)]"
+        <div className="grid grid-cols-3 px-4 py-2.5 text-[12px] font-medium text-[var(--text-tertiary)]"
           style={{ background: 'var(--bg-2)', borderBottom: '1.5px solid var(--line)' }}>
           <span>等级</span>
           <span className="text-right">累计经验</span>
@@ -129,9 +128,9 @@ export default function LevelSearchTab() {
                   borderBottom: '1px solid var(--line)',
                   borderLeft: isMatch ? '3px solid var(--leaf)' : '3px solid transparent',
                 }}>
-                <span className="font-mono font-bold text-[var(--ink)] tnum">Lv{l.level}</span>
+                <span className="font-mono font-semibold text-[var(--text-secondary)] tnum">Lv{l.level}</span>
                 <span className="font-mono text-right text-[var(--ink-soft)] tnum">{l.cumulativeExp.toLocaleString()}</span>
-                <span className="font-mono text-right font-bold tnum" style={{ color: 'var(--orange-deep)' }}>
+                <span className="font-mono text-right font-semibold text-[var(--text)] tnum">
                   {l.levelUpExp.toLocaleString()}
                 </span>
               </div>
