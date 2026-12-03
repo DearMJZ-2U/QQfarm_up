@@ -34,6 +34,9 @@ export type { FieldProps, NumberFieldProps } from './Field';
 export { SegmentedTabs } from './Tabs';
 export type { SegmentedTabsProps, SegmentedItem } from './Tabs';
 
+export { Collapsible } from './Collapsible';
+export type { CollapsibleProps } from './Collapsible';
+
 export { Modal, Sheet, Dialog, Drawer } from './Modal';
 export type { ModalProps } from './Modal';
 

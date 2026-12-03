@@ -6,7 +6,7 @@ import bonusData from '../data/super_atlas_bonus.json';
 import bichonForms from '../data/bichon_forms.json';
 import { CropImage, GrowthPhases, RemoteImage, mutationIconUrls, goldenAtlasImageUrls, goldSeedIds, Portal, StatTile, EmptyState, publicUrl } from './shared';
 import { MUTATION_RULES, MUTATION_PROBABILITIES, COLLECTION_PROBABILITIES, getProbabilitiesFor } from '../data/mutation-rules';
-import { SegmentedTabs } from './ui';
+import { SegmentedTabs, Collapsible } from './ui';
 
 type BonusType = 'exp' | 'steal' | 'fert' | 'gold';
 
@@ -302,15 +302,15 @@ export default function MutationAtlasTab() {
 
       {tab === 'types' && (
         <>
-          <div className="sticker p-4" style={{ borderLeft: '3px solid var(--primary)' }}>
-            <div className="flex items-center gap-1.5 mb-2">
-              <BookOpen size={14} strokeWidth={1.5} className="text-[var(--text-tertiary)]" />
-              <span className="text-[12px] font-semibold text-[var(--text-secondary)]">变异规则</span>
-            </div>
-            <ol className="space-y-1.5 text-[12px] text-[var(--text-secondary)] leading-relaxed list-decimal list-inside">
+          <Collapsible
+            title="变异规则"
+            icon={BookOpen}
+            summary={`${MUTATION_RULES.length} 条 · 点开查看`}
+            defaultOpen={false}>
+            <ol className="space-y-2 text-[12px] text-[var(--text-secondary)] leading-relaxed list-decimal list-inside marker:text-[var(--text-tertiary)]">
               {MUTATION_RULES.map((r, i) => <li key={i}>{r}</li>)}
             </ol>
-          </div>
+          </Collapsible>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
             {/* mutationTypes 已由提取脚本按「变异发布新→旧」排好（releaseOrder = mutant_effect.id 降序），

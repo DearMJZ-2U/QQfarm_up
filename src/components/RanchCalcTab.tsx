@@ -3,7 +3,7 @@ import { motion } from 'motion/react';
 import { Sparkles, Trophy, Zap, Clock, Home, PawPrint } from 'lucide-react';
 import rawCalc from '../data/ranch_calc.json';
 import { RemoteImage, StatTile, EmptyState, publicUrl } from './shared';
-import { SegmentedTabs } from './ui';
+import { SegmentedTabs, Collapsible } from './ui';
 
 /* ────────────────────────────────────────────────────────────
  * 牧场收益计算器
@@ -262,7 +262,6 @@ export default function RanchCalcTab() {
   const [organicPrice, setOrganicPrice] = useState<number | ''>(0);
   const [target, setTarget] = useState<'coupon' | 'exp'>('coupon');
   const [plan, setPlan] = useState<'money' | 'exp'>('money');
-  const [showFormula, setShowFormula] = useState(false);
 
   const lv = typeof ranchLevel === 'number' ? Math.max(1, Math.min(65, ranchLevel)) : 1;
 
@@ -769,17 +768,9 @@ export default function RanchCalcTab() {
         <EmptyState emoji="🐄" title="当前等级还没有可养动物" hint="调高牧场等级，或在图鉴里确认动物解锁条件" />
       )}
 
-      {/* 公式 */}
-      <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="sticker-lg p-4 sm:p-5">
-        <button onClick={() => setShowFormula(v => !v)} className="flex items-center justify-between w-full">
-          <div className="flex items-center gap-2">
-            <Zap size={14} strokeWidth={2.5} className="text-[var(--sun-deep)]" />
-            <span className="font-display text-sm font-bold text-[var(--ink)]">口径与假设（点开看全）</span>
-          </div>
-          <span className="text-[11px] font-mono text-[var(--ink-mute)]">{showFormula ? '收起 ▲' : '展开 ▼'}</span>
-        </button>
-        {showFormula && (
-          <div className="mt-3 text-[11px] text-[var(--ink-soft)] leading-relaxed space-y-2">
+      {/* 口径与假设：长文本，默认折叠 */}
+      <Collapsible title="口径与假设" icon={Zap} summary="公式 · 成本 · 未纳入项" defaultOpen={false}>
+        <div className="text-[12px] text-[var(--text-secondary)] leading-relaxed space-y-2">
             <p><b>周期</b> = 幼崽期 + 成长期 + 产出轮数 × 每轮时长；牧草按「一份草喂 X 秒」连续扣，周期内的份数是小数（可跨轮结转），所以短周期动物不会被整份草吃掉收益。</p>
             <p><b>收益</b> = 轮数 ×（主产物价 × 个数 + 副产物价 × 个数）×（1 + 建筑售价加成）；窝 Lv5/6/7/8 售价 +10/20/30/40%，棚 Lv5/6/7/8 经验 +10/20/30/40%。</p>
             <p><b>经验</b> = 轮数 × 产出经验 + 收获经验（同一个建筑加成），所以「经验王」多半出在棚。</p>
@@ -787,12 +778,11 @@ export default function RanchCalcTab() {
             <p><b>罐头</b>：普通罐头每只每轮 1 个，直接削掉最长阶段对应小时数；有机罐头按「每轮用量」逐个削最长阶段（单阶段保底 30 秒操作时间，整轮周期最多压到原始的一半，避免出现「罐头无限刷」的失真值）。两者都会缩短周期、减少牧草消耗，从而抬高每小时收益；单价填 0 表示按免费/库存充足算，显示的是理论上限。</p>
             <p><b>建筑</b>：牧场地图上只有窝 / 棚 / 牧草机三种建筑，窝、棚<b>各 1 座</b>，栏位 = 单座容量。建筑等级默认<b>按牧场等级自动匹配到该级可升的最高级</b>（栏数随之跳变，Lv25 = 窝 Lv4 / 6 栏、棚 Lv2 / 4 栏、牧草机 Lv3 / 560 份），仍可手动降 / 升，改牧场等级后会重新对齐（也可点「恢复自动」）。<b>棚需牧场 Lv21（首个棚动物「羊」）才解锁</b>，未达标时整卡置灰且不计栏位；升级门槛只看牧场等级（RANCH_LEVEL），与主城等级无关。</p>
             <p><b>未纳入</b>：巨大化动物（产物结算为松果，不是金券）、偷菜/放蚊子/帮忙清理的社交收益、牧场订单与图鉴收集奖励。</p>
-            <p className="text-[11px] text-[var(--ink-mute)]">
+            <p className="text-[11px] text-[var(--text-tertiary)]">
               数据快照：{new Date((rawCalc as any).generatedAt).toLocaleString('zh-CN')} · 动物 {DATA.animals.length} 种 · 牧场等级曲线 1–{DATA.levels.length}
             </p>
           </div>
-        )}
-      </motion.section>
+      </Collapsible>
     </div>
   );
 }

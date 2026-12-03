@@ -20,6 +20,7 @@ import WeChatGroupModal, { WeChatGroupIcon } from './components/WeChatGroupModal
 import DonateModal from './components/DonateModal';
 
 import { Icon, IconButton, SegmentedTabs, Sheet, TabBar, SideNav, CategoryRail } from './components/ui';
+import { SKINS, DEFAULT_SKIN, SKIN_STORAGE_KEY, type SkinId } from './skins';
 import type { SideSection } from './components/ui';
 import {
   useAppRoute, PRIMARY_TABS, ATLAS_TABS, TOOLS_TABS, DEFAULT_SUB, TAB_TITLE, subLabel,
@@ -73,6 +74,11 @@ export default function App() {
     if (saved === 'light' || saved === 'dark') return saved;
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   });
+  const [skin, setSkin] = useState<SkinId>(() => {
+    if (typeof window === 'undefined') return DEFAULT_SKIN;
+    const saved = localStorage.getItem(SKIN_STORAGE_KEY);
+    return (SKINS.some((k) => k.id === saved) ? saved : DEFAULT_SKIN) as SkinId;
+  });
   // 计算器口径上提到 App：离开计算器再回来不再重置
   const [calcMode, setCalcMode] = useState<CalcMode>('ranch');
   const [wechatGroupOpen, setWechatGroupOpen] = useState(false);
@@ -83,6 +89,11 @@ export default function App() {
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
   }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.dataset.skin = skin;
+    localStorage.setItem(SKIN_STORAGE_KEY, skin);
+  }, [skin]);
 
   useEffect(() => {
     const mq = window.matchMedia('(prefers-color-scheme: dark)');
@@ -289,13 +300,41 @@ export default function App() {
             </div>
           </div>
 
+          <button
+            type="button"
+            onClick={() => setWechatGroupOpen(true)}
+            aria-label="加微信群"
+            title="加微信群"
+            className="w-11 h-11 rounded-[8px] grid place-items-center hover:bg-[var(--bg-subtle)] transition-colors"
+            style={{ color: 'var(--wechat)' }}
+          >
+            <WeChatGroupIcon size={20} />
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setDonateOpen(true)}
+            aria-label="请作者喝杯咖啡"
+            title="请作者喝杯咖啡"
+            className="relative w-11 h-11 rounded-[8px] grid place-items-center hover:bg-[var(--bg-subtle)] transition-colors"
+            style={{ color: 'var(--warning-fg)' }}
+          >
+            {/* 光晕 + 杯子轻晃：每 3.2s 一次，提示这里可以点 */}
+            <span className="absolute inset-0 grid place-items-center pointer-events-none" aria-hidden>
+              <span className="donate-ring w-7 h-7 rounded-full" />
+            </span>
+            <span className="donate-bob relative grid place-items-center">
+              <Icon as={Coffee} size="md" />
+            </span>
+          </button>
+
           <IconButton
             icon={theme === 'dark' ? Sun : Moon}
             label="切换主题"
             onClick={toggleTheme}
-            className="lg:hidden"
           />
-          <IconButton icon={MoreHorizontal} label="更多" onClick={() => setMoreOpen(true)} />
+
+          <IconButton icon={MoreHorizontal} label="设置" onClick={() => setMoreOpen(true)} />
         </header>
 
         {/* 内容 */}
@@ -344,40 +383,46 @@ export default function App() {
 
       <BackToTop hidden={hideBackToTop} />
 
-      {/* 更多：加群 / 打赏 / 主题 / 数据版本 */}
-      <Sheet open={moreOpen} onClose={() => setMoreOpen(false)} title="更多" size="sm">
-        <div className="space-y-1">
-          <button
-            type="button"
-            onClick={() => { setMoreOpen(false); setWechatGroupOpen(true); }}
-            className="w-full flex items-center gap-3 h-12 px-2 rounded-[8px] hover:bg-[var(--bg-subtle)] transition-colors text-left"
-          >
-            <WeChatGroupIcon size={20} className="shrink-0" style={{ color: 'var(--wechat)' }} />
-            <span className="text-[14px] font-medium">加微信群</span>
-          </button>
+      {/* 设置：皮肤 + 数据版本（加群/打赏/主题已在顶栏常驻） */}
+      <Sheet open={moreOpen} onClose={() => setMoreOpen(false)} title="设置" size="sm">
+        <div className="space-y-4">
+          <div>
+            <div className="text-[12px] font-medium text-[var(--text-tertiary)] mb-2">配色皮肤</div>
+            <div className="grid grid-cols-3 gap-2">
+              {SKINS.map((sk) => {
+                const active = skin === sk.id;
+                return (
+                  <button
+                    key={sk.id}
+                    type="button"
+                    onClick={() => setSkin(sk.id)}
+                    aria-pressed={active}
+                    className={[
+                      'rounded-[10px] border p-2 text-left transition-colors',
+                      active
+                        ? 'border-[var(--primary)] bg-[var(--primary-subtle)]'
+                        : 'border-[var(--border)] hover:border-[var(--border-strong)]',
+                    ].join(' ')}
+                  >
+                    <span className="flex items-center gap-1 mb-2">
+                      {sk.swatch.map((c, i) => (
+                        <span
+                          key={i}
+                          className="w-4 h-4 rounded-full border border-black/10"
+                          style={{ background: c }}
+                        />
+                      ))}
+                    </span>
+                    <span className="block text-[12px] font-semibold text-[var(--text)]">{sk.name}</span>
+                    <span className="block text-[11px] text-[var(--text-tertiary)] truncate">{sk.desc}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-          <button
-            type="button"
-            onClick={() => { setMoreOpen(false); setDonateOpen(true); }}
-            className="w-full flex items-center gap-3 h-12 px-2 rounded-[8px] hover:bg-[var(--bg-subtle)] transition-colors text-left"
-          >
-            <Icon as={Coffee} size="md" className="text-[var(--warning-fg)]" />
-            <span className="text-[14px] font-medium">请作者喝杯咖啡</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={toggleTheme}
-            className="w-full flex items-center gap-3 h-12 px-2 rounded-[8px] hover:bg-[var(--bg-subtle)] transition-colors text-left"
-          >
-            <Icon as={theme === 'dark' ? Sun : Moon} size="md" className="text-[var(--text-secondary)]" />
-            <span className="text-[14px] font-medium">
-              {theme === 'dark' ? '切换到浅色' : '切换到深色'}
-            </span>
-          </button>
-
-          <div className="flex items-center gap-3 h-12 px-2 text-[13px] text-[var(--text-tertiary)]">
-            <Icon as={Info} size="md" />
+          <div className="flex items-center gap-3 h-11 px-2 rounded-[8px] bg-[var(--bg-subtle)] text-[13px] text-[var(--text-tertiary)]">
+            <Icon as={Info} size="sm" />
             <span>数据截至 {DATA_VERSION}</span>
           </div>
         </div>

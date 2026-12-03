@@ -46,7 +46,11 @@ export function StatTile({
     >
       <div className="flex items-center justify-between gap-2">
         <span className="text-[12px] font-medium text-[var(--text-tertiary)] truncate">{label}</span>
-        {icon && <Icon as={icon} size="xs" className="text-[var(--text-tertiary)]" />}
+        {icon && (
+          <span className="w-6 h-6 rounded-[6px] grid place-items-center shrink-0 bg-[var(--primary-subtle)] text-[var(--primary)]">
+            <Icon as={icon} size="xs" />
+          </span>
+        )}
       </div>
       <div className="flex items-baseline gap-1">
         <span className="font-mono tabular-nums text-[22px] font-bold leading-tight text-[var(--text)]">

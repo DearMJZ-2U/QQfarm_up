@@ -202,6 +202,48 @@ export default function HomeTab({ onNavigate }: Props) {
         <span className="text-[11px] text-[var(--text-tertiary)]">数据截至 2026-11-16</span>
       </div>
 
+      {/* 本期内容 */}
+      <section>
+        <SectionHeader title="本期内容" icon={Sparkles} />
+        <div className="grid sm:grid-cols-2 gap-2">
+          {shudiLeft > 0 && (
+            <RowCard onClick={() => onNavigate('more_shudi')} chevron>
+              <div className="flex items-center gap-3">
+                <span className="w-10 h-10 shrink-0 rounded-[8px] grid place-items-center bg-[var(--warning-bg)] text-[var(--warning-fg)]">
+                  <Icon as={Carrot} size="md" />
+                </span>
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-[13px] font-semibold truncate">蜜薯价格计算器</span>
+                    <Chip tone="warning" size="xs">剩 {shudiLeft} 天</Chip>
+                  </div>
+                  <div className="text-[11px] text-[var(--text-tertiary)] truncate">
+                    以薯换福 · 反推每天要卖到多少
+                  </div>
+                </div>
+              </div>
+            </RowCard>
+          )}
+
+          <RowCard onClick={() => onNavigate('more_ranch')} chevron>
+            <div className="flex items-center gap-3">
+              <span className="w-10 h-10 shrink-0 rounded-[8px] grid place-items-center bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
+                <Icon as={PawPrint} size="md" />
+              </span>
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[13px] font-semibold truncate">牧场全览图</span>
+                  <Chip tone="neutral" size="xs">{husbandryCount} 种</Chip>
+                </div>
+                <div className="text-[11px] text-[var(--text-tertiary)] truncate">
+                  幼崽到整只 · 收益排行 · 建筑成本
+                </div>
+              </div>
+            </div>
+          </RowCard>
+        </div>
+      </section>
+
       {/* 概览 */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
         <StatTile label="作物" value={stats.seeds} unit="种" icon={Wheat} />
@@ -372,48 +414,6 @@ export default function HomeTab({ onNavigate }: Props) {
 
         {/* 右侧栏 */}
         <div className="space-y-6 lg:col-span-4">
-
-          {/* 本期内容 */}
-          <section>
-            <SectionHeader title="本期内容" icon={Sparkles} />
-            <div className="space-y-2">
-              {shudiLeft > 0 && (
-                <RowCard onClick={() => onNavigate('more_shudi')} chevron>
-                  <div className="flex items-center gap-3">
-                    <span className="w-10 h-10 shrink-0 rounded-[8px] grid place-items-center bg-[var(--warning-bg)] text-[var(--warning-fg)]">
-                      <Icon as={Carrot} size="md" />
-                    </span>
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <span className="text-[13px] font-semibold truncate">蜜薯价格计算器</span>
-                        <Chip tone="warning" size="xs">剩 {shudiLeft} 天</Chip>
-                      </div>
-                      <div className="text-[11px] text-[var(--text-tertiary)] truncate">
-                        以薯换福 · 反推每天要卖到多少
-                      </div>
-                    </div>
-                  </div>
-                </RowCard>
-              )}
-
-              <RowCard onClick={() => onNavigate('more_ranch')} chevron>
-                <div className="flex items-center gap-3">
-                  <span className="w-10 h-10 shrink-0 rounded-[8px] grid place-items-center bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
-                    <Icon as={PawPrint} size="md" />
-                  </span>
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-1.5">
-                      <span className="text-[13px] font-semibold truncate">牧场全览图</span>
-                      <Chip tone="neutral" size="xs">{husbandryCount} 种</Chip>
-                    </div>
-                    <div className="text-[11px] text-[var(--text-tertiary)] truncate">
-                      幼崽到整只 · 收益排行 · 建筑成本
-                    </div>
-                  </div>
-                </div>
-              </RowCard>
-            </div>
-          </section>
 
           {/* 黄金 Top3 */}
           <section>
