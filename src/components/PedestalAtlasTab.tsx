@@ -132,7 +132,7 @@ export default function PedestalAtlasTab() {
                 <div className="p-4 space-y-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <h3 className="font-display italic font-bold text-base text-[var(--ink)]">{detail.name}</h3>
+                      <h3 className="font-display font-bold text-base text-[var(--ink)]">{detail.name}</h3>
                       <span className="chip" style={{
                         fontSize: '0.55rem', padding: '0.05rem 0.4rem',
                         background: (RARITY_ACCENT[detail.rarity] || RARITY_ACCENT[1]).bg,

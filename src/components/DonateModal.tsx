@@ -38,7 +38,7 @@ export default function DonateModal({ open, onClose }: { open: boolean; onClose:
                   style={{ background: 'var(--orange)', color: '#FFFFFF', boxShadow: '0 2px 0 var(--orange-deep)' }}>
                   <Coffee size={22} strokeWidth={2.5} />
                 </div>
-                <div id="donate-title" className="font-display italic text-lg font-bold text-[var(--ink)] leading-snug">
+                <div id="donate-title" className="font-display text-lg font-bold text-[var(--ink)] leading-snug">
                   {DONATE.title}
                 </div>
                 <div className="text-xs font-bold text-[var(--ink-soft)] mt-1 leading-relaxed">

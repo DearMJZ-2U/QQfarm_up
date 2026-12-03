@@ -88,7 +88,7 @@ function GoldenDetail({ item, onClose }: { item: GoldenEntry; onClose: () => voi
                 )}
               </div>
               <div>
-                <h3 className="font-display italic text-lg sm:text-2xl font-bold text-[var(--ink)] leading-tight">{item.name}</h3>
+                <h3 className="font-display text-lg sm:text-2xl font-bold text-[var(--ink)] leading-tight">{item.name}</h3>
                 <div className="flex items-center gap-1.5 mt-1 sm:mt-1.5">
                   <span className="chip chip-sun">+{item.points} 点</span>
                   {isGold && <span className="chip chip-orange">黄金</span>}
@@ -181,7 +181,7 @@ function BichonDetail({ onClose }: { onClose: () => void }) {
                 <RemoteImage urls={mutationIconUrls('extraRes/gui/texture/mutant/icon/bichon.png', '比熊')} name="比熊" className="w-12 h-12 sm:w-20 sm:h-20" rounded />
               </div>
               <div>
-                <h3 className="font-display italic text-lg sm:text-2xl font-bold text-[var(--ink)] leading-tight">比熊变异</h3>
+                <h3 className="font-display text-lg sm:text-2xl font-bold text-[var(--ink)] leading-tight">比熊变异</h3>
                 <div className="flex items-center gap-1.5 mt-1 sm:mt-1.5 flex-wrap">
                   <span className="chip chip-berry">售价 ×4</span>
                   <span className="chip chip-sun">{forms.length} 款形态</span>
@@ -376,7 +376,7 @@ export default function MutationAtlasTab() {
             <div className="px-4 py-3 sm:px-5 sm:py-4 flex items-center gap-2"
               style={{ background: 'var(--berry-bg)', borderBottom: '1.5px solid var(--berry-soft)' }}>
               <span className="text-base sm:text-lg">📊</span>
-              <h3 className="font-display italic text-base sm:text-lg font-bold text-[var(--berry-deep)]">概率展示</h3>
+              <h3 className="font-display text-base sm:text-lg font-bold text-[var(--berry-deep)]">概率展示</h3>
               <span className="chip chip-berry ml-auto" style={{ fontSize: '0.65rem' }}>
                 {MUTATION_PROBABILITIES.length} 行 · {probabilityGroups.length} 档品质
               </span>
@@ -452,7 +452,7 @@ export default function MutationAtlasTab() {
               <div className="px-4 py-3 sm:px-5 sm:py-4 flex items-center gap-2"
                 style={{ background: 'var(--plum-bg)', borderBottom: '1.5px solid var(--plum-soft)' }}>
                 <span className="text-base sm:text-lg">🏺</span>
-                <h3 className="font-display italic text-base sm:text-lg font-bold text-[var(--plum-deep)]">藏品变异概率</h3>
+                <h3 className="font-display text-base sm:text-lg font-bold text-[var(--plum-deep)]">藏品变异概率</h3>
                 <span className="chip chip-plum ml-auto" style={{ fontSize: '0.65rem' }}>
                   {COLLECTION_PROBABILITIES.length} 组 · 仅蓝晶土地
                 </span>
@@ -578,7 +578,7 @@ export default function MutationAtlasTab() {
             <div className="px-4 py-3 sm:px-5 sm:py-4 flex items-center gap-2"
               style={{ background: 'var(--sun-bg)', borderBottom: '1.5px solid var(--sun-soft)' }}>
               <span className="text-base sm:text-lg">📈</span>
-              <h3 className="font-display italic text-base sm:text-lg font-bold text-[var(--sun-deep)]">等级加成一览</h3>
+              <h3 className="font-display text-base sm:text-lg font-bold text-[var(--sun-deep)]">等级加成一览</h3>
               <span className="chip chip-sun ml-auto" style={{ fontSize: '0.65rem' }}>{bonusData.levels.length} 级</span>
             </div>
             <div className="px-4 sm:px-5 pt-3 pb-1.5 hidden sm:grid grid-cols-12 gap-2 text-xs sm:text-sm font-bold uppercase tracking-wide text-[var(--ink-mute)]">

@@ -65,7 +65,7 @@ export default function WeChatGroupModal({ open, onClose }: { open: boolean; onC
               {/* 标题 */}
               <div className="w-full text-center px-6">
                 <div className="text-2xl mb-1" aria-hidden>🌾</div>
-                <div id="wechat-group-title" className="font-display italic text-lg font-bold text-[var(--ink)] leading-snug">
+                <div id="wechat-group-title" className="font-display text-lg font-bold text-[var(--ink)] leading-snug">
                   计算收益，极致运营，猛冲等级
                 </div>
                 <div className="text-xs font-bold text-[var(--ink-soft)] mt-1">

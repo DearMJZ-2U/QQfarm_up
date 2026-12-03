@@ -1,9 +1,10 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sparkles, Trophy, Zap, Coins, Clock, TrendingUp, Wand2 } from 'lucide-react';
+import { Sparkles, Trophy, Zap, Coins, Clock, TrendingUp, Wand2, FlaskConical, Repeat2, EyeOff } from 'lucide-react';
 import seedsData from '../data/seeds.json';
 import fruitPricesData from '../data/fruit_prices.json';
-import { CropImage, plantAllPhasesMap, plantSeason2SecMap, plantSeason2PhasesMap, formatSec, LAND_BUFFS, NO_FERT_PLANT_SPEED, NORMAL_FERT_PLANT_SPEED, calcBestLands, EmptyState, PillTabGroup, ToggleCard } from './shared';
+import { CropImage, plantAllPhasesMap, plantSeason2SecMap, plantSeason2PhasesMap, formatSec, LAND_BUFFS, NO_FERT_PLANT_SPEED, NORMAL_FERT_PLANT_SPEED, calcBestLands, EmptyState, ToggleCard } from './shared';
+import { SegmentedTabs } from './ui';
 
 // 果实商人收购单价（金币），来自 scripts/patch_seed_revenue.mjs。
 // seeds.json 的 price 是「买种子的成本」，不能当收获所得用。
@@ -21,6 +22,15 @@ const RANK_COLORS = [
   { bg: 'var(--bg-2)', fg: 'var(--ink-soft)', medal: '🥈' },
   { bg: 'var(--orange-bg)', fg: 'var(--orange-deep)', medal: '🥉' },
 ];
+
+// 开关卡的图标：与 emoji 一一对应，换成线性图标保持全站一致
+const TOGGLE_ICONS: Record<string, any> = {
+  smartFert: FlaskConical,
+  idealMode: Sparkles,
+  secondSeasonFert: Repeat2,
+  hideSpecial: EyeOff,
+  countSeedCost: Coins,
+};
 
 export default function CalculatorTab() {
   const [level, setLevel] = useState<number | ''>(70);
@@ -251,22 +261,7 @@ export default function CalculatorTab() {
   ];
 
   return (
-    <div className="container-app pb-24 px-3 sm:px-4 fade-in space-y-6">
-      {/* HERO */}
-      <header className="pt-4 pb-2 text-center sm:text-left">
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-          <div className="inline-flex items-center gap-2 chip chip-leaf mb-4">
-            <Sparkles size={12} strokeWidth={2.5} /> 收益最大化助手
-          </div>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.3] tracking-tight text-[var(--ink)]">
-            种什么<span className="shine-text">最赚</span><span className="ml-2">？</span>
-          </h1>
-          <p className="text-sm text-[var(--ink-soft)] mt-4 max-w-md mx-auto sm:mx-0 leading-relaxed">
-            输入等级和土地配置，自动为你算出 <span className="font-bold text-[var(--leaf-deep)]">每小时收益最高</span> 的作物方案。
-          </p>
-        </motion.div>
-      </header>
-
+    <div className="space-y-6">
       {/* CONFIG — Level, Lands, Optimization target */}
       <motion.section
         initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }}
@@ -276,7 +271,7 @@ export default function CalculatorTab() {
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
           {/* Level */}
           <div>
-            <label className="block text-[10px] uppercase tracking-widest font-bold text-[var(--ink-mute)] mb-1.5">
+            <label className="block text-[12px] font-medium text-[var(--text-tertiary)] mb-1">
               账号等级
             </label>
             <input type="number" value={level}
@@ -287,7 +282,7 @@ export default function CalculatorTab() {
 
           {/* Total Lands */}
           <div>
-            <label className="block text-[10px] uppercase tracking-widest font-bold text-[var(--ink-mute)] mb-1.5">
+            <label className="block text-[12px] font-medium text-[var(--text-tertiary)] mb-1">
               土地总数
             </label>
             <input type="number" value={totalLands}
@@ -298,18 +293,17 @@ export default function CalculatorTab() {
 
           {/* Target */}
           <div className="col-span-2">
-            <label className="block text-[10px] uppercase tracking-widest font-bold text-[var(--ink-mute)] mb-1.5">
+            <label className="block text-[12px] font-medium text-[var(--text-tertiary)] mb-1">
               优化目标
             </label>
-            <PillTabGroup
+            <SegmentedTabs
               items={[
-                { id: 'exp',  label: '经验', emoji: '⚡' },
-                { id: 'gold', label: '金币', emoji: '🪙' },
+                { id: 'exp', label: '经验', icon: Zap },
+                { id: 'gold', label: '金币', icon: Coins },
               ]}
               value={target}
               onChange={(id) => setTarget(id as 'exp' | 'gold')}
-              accent={target === 'exp' ? 'leaf' : 'sun'}
-              size="md"
+              full
             />
           </div>
         </div>
@@ -322,7 +316,7 @@ export default function CalculatorTab() {
               checked={t.checked}
               onChange={t.onChange}
               disabled={t.disabled}
-              emoji={t.emoji}
+              icon={TOGGLE_ICONS[t.id]}
               label={t.label}
               hint={t.hint}
               color={t.color}
@@ -434,7 +428,7 @@ export default function CalculatorTab() {
                       ? `特殊作物 · ${bestFert.seasons > 1 ? `${bestFert.seasons} 季作物` : '单季作物'}`
                       : `Lv${bestFert.requiredLevel} · ${bestFert.seasons > 1 ? `${bestFert.seasons} 季作物` : '单季作物'}`}
                   </div>
-                  <h2 className="font-display italic text-xl sm:text-3xl font-bold text-white truncate leading-tight">
+                  <h2 className="font-display text-xl sm:text-3xl font-bold text-white truncate leading-tight">
                     {bestFert.name}
                   </h2>
                   <div className="font-mono tnum text-2xl sm:text-4xl font-black text-white mt-0.5 sm:mt-1.5">
@@ -446,13 +440,13 @@ export default function CalculatorTab() {
 
               <div className="grid grid-cols-3 gap-2 mt-3 sm:mt-4 pt-3 sm:pt-4 border-t border-white/20">
                 <div>
-                  <div className="text-[9px] sm:text-[10px] uppercase tracking-wider text-white/70 mb-0.5">每日</div>
+                  <div className="text-[11px] font-medium text-white/70 mb-0.5">每日</div>
                   <div className="font-mono tnum text-sm sm:text-lg font-bold text-white">
                     {Math.round((target === 'exp' ? bestFert.expPerHourFert : bestFert.goldPerHourFert) * 24).toLocaleString()}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[9px] sm:text-[10px] uppercase tracking-wider text-white/70 mb-0.5">周期</div>
+                  <div className="text-[11px] font-medium text-white/70 mb-0.5">周期</div>
                   <div className="font-mono text-[11px] sm:text-sm font-bold text-white flex items-center gap-1 mt-0.5">
                     <Clock size={10} strokeWidth={2.5} className="opacity-70 sm:hidden" />
                     <Clock size={11} strokeWidth={2.5} className="opacity-70 hidden sm:block" />
@@ -461,7 +455,7 @@ export default function CalculatorTab() {
                 </div>
                 {bestFert.gainPercent > 0 && (
                   <div>
-                    <div className="text-[9px] sm:text-[10px] uppercase tracking-wider text-white/70 mb-0.5">提升</div>
+                    <div className="text-[11px] font-medium text-white/70 mb-0.5">提升</div>
                     <div className="font-mono tnum text-sm sm:text-lg font-bold text-white flex items-center gap-1">
                       <TrendingUp size={12} strokeWidth={2.5} className="opacity-70 sm:hidden" />
                       <TrendingUp size={13} strokeWidth={2.5} className="opacity-70 hidden sm:block" />
@@ -483,7 +477,7 @@ export default function CalculatorTab() {
               style={{ background: 'var(--bg-2)', borderBottom: '1.5px solid var(--line)' }}>
               <div className="flex items-center gap-2">
                 <span className="text-base">🏆</span>
-                <span className="font-display italic text-base font-bold text-[var(--ink)]">
+                <span className="font-display text-base font-bold text-[var(--ink)]">
                   {target === 'exp' ? '经验天梯榜' : '金币天梯榜'}
                 </span>
                 <span className="chip chip-ink">TOP 20</span>

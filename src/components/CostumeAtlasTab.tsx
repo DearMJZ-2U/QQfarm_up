@@ -107,7 +107,7 @@ function FunctionalView() {
                   {cat.icon}
                 </div>
                 <div className="flex-1">
-                  <h3 className="font-display italic text-base font-bold" style={{ color: `var(--${accent}-deep)` }}>
+                  <h3 className="font-display text-base font-bold" style={{ color: `var(--${accent}-deep)` }}>
                     {cat.name}
                   </h3>
                   <p className="text-[10px] text-[var(--ink-soft)]">{cat.desc}</p>
@@ -162,7 +162,7 @@ function Section({ title, desc, icon, count, accent, children }: {
             {icon}
           </div>
           <div className="flex-1">
-            <h3 className="font-display italic text-base font-bold" style={{ color: `var(--${accent}-deep)` }}>
+            <h3 className="font-display text-base font-bold" style={{ color: `var(--${accent}-deep)` }}>
               {title}
             </h3>
             {desc && <p className="text-[10px] text-[var(--ink-soft)]">{desc}</p>}
@@ -252,7 +252,7 @@ function CostumeZoom({ item, onClose }: { item: CostumeItem; onClose: () => void
               className="w-[62vw] h-[62vw] max-w-[520px] max-h-[520px]" rounded />
           </div>
           <div className="flex items-center gap-2 flex-wrap justify-center">
-            <span className="font-display italic text-lg sm:text-xl font-bold text-[var(--ink)]">{item.name}</span>
+            <span className="font-display text-lg sm:text-xl font-bold text-[var(--ink)]">{item.name}</span>
             <span className={`chip ${tagChip[item.tag] || tagChip['默认']}`}>{item.tag}</span>
           </div>
           {/* 装扮的「信息」：活动归属 / 获取方式 / 品质。数据来自道具表，desc 仍是名字，故不渲染 desc */}

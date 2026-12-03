@@ -115,7 +115,7 @@ function DecorZoom({ items, index, onClose, onIndex }: {
               className="w-[64vw] h-[64vw] max-w-[520px] max-h-[520px]" rounded />
           </div>
           <div className="flex items-center gap-2 flex-wrap justify-center">
-            <span className="font-display italic text-lg sm:text-xl font-bold text-[var(--ink)]">{item.name}</span>
+            <span className="font-display text-lg sm:text-xl font-bold text-[var(--ink)]">{item.name}</span>
             {item.decoration?.setName && <span className="chip chip-sun">{item.decoration.setName}套</span>}
             {item.decoration?.slotName && <span className="chip chip-ink">{item.decoration.slotName}</span>}
           </div>
@@ -464,7 +464,7 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
             <div className="px-4 py-3 sm:px-5 sm:py-4 flex items-center gap-2"
               style={{ background: 'var(--bg-2)', borderBottom: '1.5px solid var(--line)' }}>
               <span className="text-lg sm:text-xl">{cat?.icon}</span>
-              <span className="font-display italic text-base sm:text-lg font-bold text-[var(--ink)]">{cat?.name}</span>
+              <span className="font-display text-base sm:text-lg font-bold text-[var(--ink)]">{cat?.name}</span>
               {isPlay && (
                 <span className="chip chip-sky ml-1">
                   {playMode === 'wish' ? `心愿签 · ${selectedWishDir?.name || ''}` : `宝藏护送 · ${selectedCharmCat?.charmType || ''}`}
@@ -752,7 +752,7 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
                     const g = showGrade ? getGrade(goldDetail.rarity, goldDetail.rarityColor) : null;
                     return (
                       <h3
-                        className="font-display italic text-lg sm:text-2xl font-bold leading-tight"
+                        className="font-display text-lg sm:text-2xl font-bold leading-tight"
                         style={g ? { color: `#${g.color}` } : undefined}
                         title={g ? `品级：${g.name}` : undefined}>
                         {goldDetail.name}

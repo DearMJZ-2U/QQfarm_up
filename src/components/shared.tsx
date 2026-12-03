@@ -642,6 +642,7 @@ export function ToggleCard({
   onChange,
   disabled,
   emoji,
+  icon,
   label,
   hint,
   color,
@@ -649,7 +650,9 @@ export function ToggleCard({
   checked: boolean;
   onChange: (v: boolean) => void;
   disabled?: boolean;
-  emoji: string;
+  emoji?: string;
+  /** 优先于 emoji：线性图标与全站一致 */
+  icon?: React.ComponentType<{ size?: number; className?: string; strokeWidth?: number }>;
   label: string;
   hint: string;
   color: 'leaf' | 'orange' | 'sun' | 'berry' | 'sky' | 'plum';
@@ -673,7 +676,13 @@ export function ToggleCard({
       />
       <div className="flex-1 min-w-0">
         <div className="flex items-center gap-1.5 mb-0.5 sm:mb-1">
-          <span className="text-sm sm:text-base leading-none">{emoji}</span>
+          {icon ? (
+            <span className="leading-none text-[var(--ink-soft)]" aria-hidden>
+              {React.createElement(icon, { size: 14, strokeWidth: 1.5 })}
+            </span>
+          ) : (
+            <span className="text-sm sm:text-base leading-none">{emoji}</span>
+          )}
           <span className="text-xs font-bold text-[var(--ink)]">{label}</span>
         </div>
         <div className="text-[10px] text-[var(--ink-mute)] leading-snug">{hint}</div>

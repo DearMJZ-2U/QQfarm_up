@@ -112,7 +112,7 @@ function SeriesCard({ s, onOpen }: { s: Series; onOpen: (i: CollectionItem) => v
         </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-1.5 flex-wrap">
-            <span className="font-display italic font-bold text-sm text-[var(--ink)]">{s.name}</span>
+            <span className="font-display font-bold text-sm text-[var(--ink)]">{s.name}</span>
             <span className="chip" style={{ fontSize: '0.55rem', padding: '0.05rem 0.4rem', background: accent.bg, color: accent.deep }}>
               {s.rarityName}
             </span>
@@ -296,7 +296,7 @@ export default function CollectionAtlasTab() {
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
-                      <h3 className="font-display italic font-bold text-base text-[var(--ink)]">{detail.name}</h3>
+                      <h3 className="font-display font-bold text-base text-[var(--ink)]">{detail.name}</h3>
                       <span className="chip" style={{
                         fontSize: '0.55rem', padding: '0.05rem 0.4rem',
                         background: (RARITY_ACCENT[detail.rarity] || RARITY_ACCENT[1]).bg,

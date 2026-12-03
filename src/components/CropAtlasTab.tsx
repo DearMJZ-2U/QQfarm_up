@@ -196,7 +196,7 @@ export default function CropAtlasTab() {
                     <CropImage seedId={detail.seedId} name={detail.name} className="w-16 h-16 sm:w-28 sm:h-28" />
                   </div>
                   <div>
-                    <h3 className="font-display italic text-xl sm:text-2xl font-bold text-[var(--ink)] leading-tight">{detail.name}</h3>
+                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--ink)] leading-tight">{detail.name}</h3>
                     <div className="flex items-center gap-1.5 mt-1 sm:mt-1.5">
                       <span className="chip chip-leaf">Lv{detail.requiredLevel}</span>
                       {detail.seasons === 2 ? (

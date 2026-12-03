@@ -170,7 +170,7 @@ export default function LandAtlasTab() {
 
               <div className="p-3.5 space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <h3 className="font-display italic text-base font-bold text-[var(--ink)]">
+                  <h3 className="font-display text-base font-bold text-[var(--ink)]">
                     {lt.name}
                   </h3>
                   <span className="chip" style={{
@@ -184,7 +184,7 @@ export default function LandAtlasTab() {
                   <BuffPill emoji="⭐" label="经验" value={lt.e} accent="plum" />
                   <BuffPill emoji="🧬" label="变异" value={lt.m} accent="berry" />
                 </div>
-                {lt.note && <div className="text-[10px] text-[var(--ink-mute)] italic">📅 {lt.note}</div>}
+                {lt.note && <div className="text-[10px] text-[var(--ink-mute)] ">📅 {lt.note}</div>}
               </div>
             </motion.div>
           ))}
@@ -436,7 +436,7 @@ export default function LandAtlasTab() {
             </table>
           </div>
 
-          <div className="text-[10px] text-[var(--ink-mute)] italic text-center mt-1 px-2">
+          <div className="text-[10px] text-[var(--ink-mute)] text-center mt-1 px-2">
             💡 高亮 1-7 个为高概率段（{totalStealWeight > 0 ? (segWeightOf(1, 7) / totalStealWeight * 100).toFixed(2) : 0}%）。单次概率 = 权重 ÷ 总权重（{totalStealWeight.toLocaleString()}）。
           </div>
         </section>
@@ -467,7 +467,7 @@ export default function LandAtlasTab() {
                   <div className="px-4 py-3.5 flex items-center justify-between gap-4"
                     style={{ background: `var(--${colorKey}-bg)`, borderBottom: `1.5px solid var(--line)` }}>
                     <div className="min-w-0">
-                      <h3 className="font-display italic text-xl font-bold text-[var(--ink)] leading-tight">
+                      <h3 className="font-display text-xl font-bold text-[var(--ink)] leading-tight">
                         {mgl.name}
                       </h3>
                       <div className="text-[11px] text-[var(--ink-soft)] mt-1 font-bold">
@@ -495,7 +495,7 @@ export default function LandAtlasTab() {
                             border: `1.5px solid ${isTop ? 'var(--plum-soft)' : 'var(--line)'}`,
                           }}>
                           <div className="text-center pb-1.5" style={{ borderBottom: '1px dashed var(--line)' }}>
-                            <div className="font-display italic text-base font-bold leading-none"
+                            <div className="font-display text-base font-bold leading-none"
                               style={{ color: isTop ? 'var(--plum-deep)' : 'var(--ink)' }}>
                               Lv{lv.level}
                             </div>

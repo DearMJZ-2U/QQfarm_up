@@ -226,7 +226,7 @@ function SectionCard({ icon, title, sub, accent = 'orange', action, children, co
             {icon}
           </div>
           <div className="min-w-0 flex-1">
-            <span className="block font-display italic text-base sm:text-lg font-bold text-[var(--ink)] leading-tight">{title}</span>
+            <span className="block font-display text-base sm:text-lg font-bold text-[var(--ink)] leading-tight">{title}</span>
             {sub && <span className="block text-[11px] text-[var(--ink-mute)] truncate">{sub}</span>}
           </div>
         </button>
@@ -678,7 +678,7 @@ export default function MilkteaTab() {
           style={{ background: 'linear-gradient(135deg, var(--leaf-bg), var(--sun-bg))', border: '1.5px solid var(--leaf-soft)' }}>
           <div className="flex items-center gap-1.5 mb-1">
             <Info size={14} className="flex-shrink-0" style={{ color: 'var(--leaf-deep)' }} />
-            <span className="font-display italic text-sm font-bold" style={{ color: 'var(--leaf-deep)' }}>一句话答案</span>
+            <span className="font-display text-sm font-bold" style={{ color: 'var(--leaf-deep)' }}>一句话答案</span>
           </div>
           <p className="text-sm font-bold text-[var(--ink)] leading-relaxed">
             不氪金、不雇员工、也不用死磕热卖值 —— 只要每天把 3 个每日任务做完，
@@ -761,7 +761,7 @@ export default function MilkteaTab() {
 
         {/* 阅读顺序 */}
         <div className="rounded-2xl p-3.5" style={{ background: 'var(--sky-bg)', border: '1.5px solid var(--sky-soft)' }}>
-          <div className="font-display italic text-sm font-bold mb-2" style={{ color: 'var(--sky-deep)' }}>这页怎么读</div>
+          <div className="font-display text-sm font-bold mb-2" style={{ color: 'var(--sky-deep)' }}>这页怎么读</div>
           <ol className="text-xs text-[var(--ink-soft)] space-y-1.5 leading-relaxed">
             <li><b className="text-[var(--ink)]">① 想先算自己的收益</b> —— 最上面的「奶茶收益计算器」直接调，填背包里的果实数量就能出数。</li>
             <li><b className="text-[var(--ink)]">② 想知道活动能不能全拿</b> —— 看「每日任务」和「全套装扮能拿到吗」，这两张是攻略核心。</li>
@@ -780,7 +780,7 @@ export default function MilkteaTab() {
             style={{ background: 'var(--leaf-bg)', border: '1.5px solid var(--leaf-soft)' }}>
             <div className="flex items-center gap-1.5 mb-1">
               <Sparkles size={14} className="flex-shrink-0" style={{ color: 'var(--leaf-deep)' }} />
-              <span className="font-display italic text-sm font-bold" style={{ color: 'var(--leaf-deep)' }}>这是全活动性价比最高的一件事</span>
+              <span className="font-display text-sm font-bold" style={{ color: 'var(--leaf-deep)' }}>这是全活动性价比最高的一件事</span>
             </div>
             <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
               {DAILY.why}
@@ -832,7 +832,7 @@ export default function MilkteaTab() {
             style={{ background: 'var(--berry-bg)', border: '1.5px solid var(--berry-soft)' }}>
             <div className="flex items-center gap-1.5 mb-1">
               <AlertTriangle size={14} className="flex-shrink-0" style={{ color: 'var(--berry-deep)' }} />
-              <span className="font-display italic text-sm font-bold" style={{ color: 'var(--berry-deep)' }}>唯一要注意的坑</span>
+              <span className="font-display text-sm font-bold" style={{ color: 'var(--berry-deep)' }}>唯一要注意的坑</span>
             </div>
             <p className="text-xs text-[var(--ink-soft)] leading-relaxed">{DAILY.pitfall}</p>
             <p className="text-xs text-[var(--ink-soft)] leading-relaxed mt-1.5">
@@ -897,7 +897,7 @@ export default function MilkteaTab() {
             style={{ background: 'linear-gradient(135deg, var(--sun-bg), var(--orange-bg))', border: '1.5px solid var(--sun-soft)' }}>
             <div className="flex items-center gap-1.5 mb-1">
               <Info size={14} className="flex-shrink-0" style={{ color: 'var(--orange-deep)' }} />
-              <span className="font-display italic text-sm font-bold" style={{ color: 'var(--orange-deep)' }}>一句话结论</span>
+              <span className="font-display text-sm font-bold" style={{ color: 'var(--orange-deep)' }}>一句话结论</span>
             </div>
             <p className="text-xs text-[var(--ink-soft)] leading-relaxed">{PROJ.conclusion}</p>
           </div>
@@ -956,7 +956,7 @@ export default function MilkteaTab() {
 
           <div className="mt-3 rounded-2xl p-3.5"
             style={{ background: 'var(--sky-bg)', border: '1.5px solid var(--sky-soft)' }}>
-            <div className="font-display italic text-sm font-bold mb-1.5" style={{ color: 'var(--sky-deep)' }}>
+            <div className="font-display text-sm font-bold mb-1.5" style={{ color: 'var(--sky-deep)' }}>
               为什么之前说「差 6%」，现在又说够了？
             </div>
             <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
@@ -1112,7 +1112,7 @@ export default function MilkteaTab() {
           <div className="rounded-xl p-3 mb-3" style={{ background: 'var(--berry-bg)', border: '1.5px solid var(--berry-soft)' }}>
             <div className="flex items-center gap-1.5 mb-1">
               <AlertTriangle size={14} className="flex-shrink-0" style={{ color: 'var(--berry-deep)' }} />
-              <span className="font-display italic text-sm font-bold" style={{ color: 'var(--berry-deep)' }}>一句话看懂</span>
+              <span className="font-display text-sm font-bold" style={{ color: 'var(--berry-deep)' }}>一句话看懂</span>
             </div>
             <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
               种<span className="font-bold text-[var(--ink)]">森野黄金芽</span>每 1 颗 = 两条心愿各 +1：
@@ -1186,7 +1186,7 @@ export default function MilkteaTab() {
                 style={{ background: 'var(--berry-bg)', border: '1.5px solid var(--berry-soft)' }}>
                 <div className="flex items-center gap-1.5 mb-1">
                   <AlertTriangle size={14} className="flex-shrink-0" style={{ color: 'var(--berry-deep)' }} />
-                  <span className="font-display italic text-sm font-bold" style={{ color: 'var(--berry-deep)' }}>
+                  <span className="font-display text-sm font-bold" style={{ color: 'var(--berry-deep)' }}>
                     痛点：白送的种子不够用，而且买它有「时间墙」
                   </span>
                 </div>
@@ -1225,7 +1225,7 @@ export default function MilkteaTab() {
                 style={{ background: 'var(--sun-bg)', border: '1.5px solid var(--sun-soft)' }}>
                 <div className="flex items-center gap-1.5 mb-2.5">
                   <AlertTriangle size={15} className="flex-shrink-0" style={{ color: 'var(--sun-deep)' }} />
-                  <span className="font-display italic text-base font-black text-[var(--ink)]">那要不要买？</span>
+                  <span className="font-display text-base font-black text-[var(--ink)]">那要不要买？</span>
                 </div>
                 <div className="flex items-end gap-4 flex-wrap">
                   <div>
@@ -1538,7 +1538,7 @@ export default function MilkteaTab() {
           style={{ background: 'linear-gradient(135deg, var(--leaf-bg), var(--sun-bg))', border: '1.5px solid var(--leaf-soft)' }}>
           <div className="flex items-center gap-1.5 mb-1">
             <Sparkles size={14} className="flex-shrink-0" style={{ color: 'var(--leaf-deep)' }} />
-            <span className="font-display italic text-sm font-bold" style={{ color: 'var(--leaf-deep)' }}>第一优先：每天清完 3 个每日任务</span>
+            <span className="font-display text-sm font-bold" style={{ color: 'var(--leaf-deep)' }}>第一优先：每天清完 3 个每日任务</span>
           </div>
           <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
             这是全活动<b className="text-[var(--ink)]">唯一「白给」的收入</b>：不花券、不花钻石、不占员工位、不看热卖值，
@@ -1550,7 +1550,7 @@ export default function MilkteaTab() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="rounded-2xl p-3.5" style={{ background: 'var(--leaf-bg)', border: '1.5px solid var(--leaf-soft)' }}>
-            <div className="font-display italic text-sm font-bold text-[var(--leaf-deep)] mb-1.5">老板视角（奶茶券 / 小时最大）</div>
+            <div className="font-display text-sm font-bold text-[var(--leaf-deep)] mb-1.5">老板视角（奶茶券 / 小时最大）</div>
             <ul className="text-xs text-[var(--ink-soft)] space-y-1.5 leading-relaxed">
               <li>· <b>每天做满 3 个每日任务</b>（3,000 券/天，白给，优先级最高）</li>
               <li>· <b>10-19 起每天买 1 颗黄金芽种子</b>（限购 1/1，最晚 10-21）→ 冲 60 次心愿保底</li>
@@ -1561,7 +1561,7 @@ export default function MilkteaTab() {
             </ul>
           </div>
           <div className="rounded-2xl p-3.5" style={{ background: 'var(--sky-bg)', border: '1.5px solid var(--sky-soft)' }}>
-            <div className="font-display italic text-sm font-bold text-[var(--sky-deep)] mb-1.5">打工人视角（单位时间收益最高）</div>
+            <div className="font-display text-sm font-bold text-[var(--sky-deep)] mb-1.5">打工人视角（单位时间收益最高）</div>
             <ul className="text-xs text-[var(--ink-soft)] space-y-1.5 leading-relaxed">
               <li>· <b>招牌试饮</b> 最赚：工资 ×1.3 + 4 杯高级奶茶（4h 档 ≈ 92 券 ≈ 23 券/时）</li>
               <li>· 次选 <b>申请涨薪</b>：期望 1.4 倍工资（≈ 14 券/时）</li>
@@ -1583,7 +1583,7 @@ export default function MilkteaTab() {
         {PROJ && (
           <div className="mt-3 rounded-2xl p-3.5"
             style={{ background: 'var(--berry-bg)', border: '1.5px solid var(--berry-soft)' }}>
-            <div className="font-display italic text-sm font-bold text-[var(--berry-deep)] mb-1.5">活动目标：能不能拿全？</div>
+            <div className="font-display text-sm font-bold text-[var(--berry-deep)] mb-1.5">活动目标：能不能拿全？</div>
             <p className="text-xs text-[var(--ink-soft)] leading-relaxed">
               两个目标 —— <b>13 件缤纷奶茶装扮（{SHOP?.costumeTotal.toLocaleString()} 券）</b> ＋
               <b> 2 件变异装扮果实（种满 {WISH?.needPlantings ?? 60} 次）</b>，

@@ -117,7 +117,7 @@ function AnimalDetail({ animal, onClose }: { animal: Animal; onClose: () => void
               <RemoteImage urls={[publicUrl(animal.stages[3])]} name={animal.name} className="w-10 h-10" rounded />
             </div>
             <div className="flex-1 min-w-0">
-              <h3 className="font-display italic text-lg font-bold text-[var(--ink)]">{animal.name}</h3>
+              <h3 className="font-display text-lg font-bold text-[var(--ink)]">{animal.name}</h3>
               <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
                 {sheet ? (
                   <span className="chip chip-ink" style={{ fontSize: '0.62rem' }}>{sheet.sub}</span>

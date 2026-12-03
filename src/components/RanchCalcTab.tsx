@@ -2,7 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { Sparkles, Trophy, Zap, Clock, Home } from 'lucide-react';
 import rawCalc from '../data/ranch_calc.json';
-import { RemoteImage, PillTabGroup, StatTile, EmptyState, publicUrl } from './shared';
+import { RemoteImage, StatTile, EmptyState, publicUrl } from './shared';
+import { SegmentedTabs } from './ui';
 
 /* ────────────────────────────────────────────────────────────
  * 牧场收益计算器
@@ -382,21 +383,7 @@ export default function RanchCalcTab() {
   ];
 
   return (
-    <div className="container-app pb-24 px-3 sm:px-4 fade-in space-y-6">
-      {/* HERO */}
-      <header className="pt-4 pb-2 text-center sm:text-left">
-        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}>
-          <div className="inline-flex items-center gap-2 chip chip-leaf mb-4">
-            <Sparkles size={12} strokeWidth={2.5} /> 牧场收益实验室
-          </div>
-          <h1 className="font-display text-4xl sm:text-5xl font-bold leading-[1.3] tracking-tight text-[var(--ink)]">
-            养什么<span className="shine-text">最赚</span><span className="ml-2">？</span>
-          </h1>
-          <p className="text-sm text-[var(--ink-soft)] mt-4 max-w-xl mx-auto sm:mx-0 leading-relaxed">
-            按牧场等级、建筑、牧草与罐头一起算 —— 每小时经验、每小时金券、完整收益排行榜，一次看清。
-          </p>
-        </motion.div>
-      </header>
+    <div className="space-y-6">
 
       {/* CONFIG */}
       <motion.section initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4, delay: 0.05 }}
@@ -578,10 +565,11 @@ export default function RanchCalcTab() {
         <div className="flex items-center justify-between flex-wrap gap-2 mb-3">
           <div className="flex items-center gap-2">
             <Home size={14} strokeWidth={2.5} className="text-[var(--leaf-deep)]" />
-            <span className="font-display italic text-sm font-bold text-[var(--ink)]">我的牧场满栏总账</span>
+            <span className="font-display text-sm font-bold text-[var(--ink)]">我的牧场满栏总账</span>
           </div>
-          <PillTabGroup items={[{ id: 'money', label: '赚钱配置', emoji: '🎟️' }, { id: 'exp', label: '冲级配置', emoji: '⚡' }]}
-            value={plan} onChange={id => setPlan(id as 'money' | 'exp')} accent={plan === 'money' ? 'sun' : 'leaf'} size="sm" />
+          <SegmentedTabs size="sm"
+            items={[{ id: 'money', label: '赚钱配置' }, { id: 'exp', label: '冲级配置' }]}
+            value={plan} onChange={id => setPlan(id as 'money' | 'exp')} />
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-3">
           {plan === 'money' ? (
@@ -649,7 +637,7 @@ export default function RanchCalcTab() {
                         : <span className="text-2xl">🐾</span>}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h2 className="font-display italic text-xl sm:text-2xl font-bold text-white truncate leading-tight">{m.a.name}</h2>
+                      <h2 className="font-display text-xl sm:text-2xl font-bold text-white truncate leading-tight">{m.a.name}</h2>
                       <div className="font-mono tnum text-2xl sm:text-3xl font-black text-white mt-0.5">
                         {kind === 'exp' ? fmt(m.expPerHour, 1) : fmt(m.netPerHour)}
                         <span className="text-xs font-bold text-white/70 ml-1">{kind === 'exp' ? '经验/小时' : '净金券/小时'}</span>
@@ -695,11 +683,10 @@ export default function RanchCalcTab() {
             style={{ background: 'var(--bg-2)', borderBottom: '1.5px solid var(--line)' }}>
             <div className="flex items-center gap-2 flex-wrap">
               <span className="text-base">🏆</span>
-              <span className="font-display italic text-base font-bold text-[var(--ink)]">排行榜</span>
-              <PillTabGroup
-                items={[{ id: 'coupon', label: '金券榜', emoji: '🎟️' }, { id: 'exp', label: '经验榜', emoji: '⚡' }]}
-                value={target} onChange={id => setTarget(id as 'coupon' | 'exp')}
-                accent={target === 'coupon' ? 'sun' : 'leaf'} size="sm" />
+              <span className="font-display text-base font-bold text-[var(--ink)]">排行榜</span>
+              <SegmentedTabs size="sm"
+                items={[{ id: 'coupon', label: '金券榜' }, { id: 'exp', label: '经验榜' }]}
+                value={target} onChange={id => setTarget(id as 'coupon' | 'exp')} />
               <span className="chip chip-ink">Lv{lv} 可养 {ranked.length} 种</span>
               <span className="chip" style={{ background: 'var(--bg-2)', color: 'var(--ink-soft)' }}>只显示前 10</span>
               {canParts.length > 0 && <span className="chip" style={{ background: 'var(--berry-bg)', color: 'var(--berry-deep)' }}>{canLabel}</span>}
@@ -796,7 +783,7 @@ export default function RanchCalcTab() {
         <button onClick={() => setShowFormula(v => !v)} className="flex items-center justify-between w-full">
           <div className="flex items-center gap-2">
             <Zap size={14} strokeWidth={2.5} className="text-[var(--sun-deep)]" />
-            <span className="font-display italic text-sm font-bold text-[var(--ink)]">口径与假设（点开看全）</span>
+            <span className="font-display text-sm font-bold text-[var(--ink)]">口径与假设（点开看全）</span>
           </div>
           <span className="text-[10px] font-mono text-[var(--ink-mute)]">{showFormula ? '收起 ▲' : '展开 ▼'}</span>
         </button>
