@@ -20,8 +20,6 @@ import itemsData from './data/items.json';
 export interface HomeImage {
   /** 相对 public/ 的路径 */
   src: string;
-  /** 放大裁切倍数：部分素材自带展示底板，放大后配合 overflow-hidden 只留主体 */
-  scale?: number;
 }
 
 /** 手动固定（留空 = 完全由数据决定） */
@@ -134,7 +132,7 @@ function resolveRanch(): HomeImage | undefined {
 export const ATLAS_TILE_IMAGES: Record<string, HomeImage> = {
   crops: pick('crops', resolveCrop(), { src: 'seed_images_named/20416_哈哈南瓜_Crop_416_6.png' }),
   costume: pick('costume', resolveCostume(), { src: 'item_images/17_201011_桂月华庭小屋.png' }),
-  collection: pick('collection', resolveCollection(), { src: 'item_images/35_740004_樱舞春歌.png', scale: 1.45 }),
+  collection: pick('collection', resolveCollection(), { src: 'item_images/35_740004_樱舞春歌.png' }),
   pedestal: pick('pedestal', resolvePedestal(), { src: 'item_images/34_610100_默认.png' }),
   lands: pick('lands', resolveLand(), { src: 'land_images/land_valid5.png' }),
   mutation: pick('mutation', resolveMutation(), { src: 'item_images/mutant_butterfly.png' }),

@@ -19,7 +19,7 @@ import {
   RemoteImage, goldenAtlasImageUrls, publicUrl,
 } from './shared';
 import {
-  Card, Chip, Icon, RowCard, SectionHeader, SegmentedTabs, StatTile, Tile,
+  Card, Chip, FitImage, Icon, RowCard, SectionHeader, SegmentedTabs, StatTile, Tile,
 } from './ui';
 import { ATLAS_TABS } from '../nav';
 import { DATA_VERSION } from '../dataVersion';
@@ -232,7 +232,7 @@ export default function HomeTab({ onNavigate }: Props) {
             <RowCard onClick={() => onNavigate('more_shudi')} chevron tone="warning">
               <div className="flex items-center gap-3">
                 <span className="w-12 h-12 shrink-0 rounded-[10px] grid place-items-center bg-[var(--surface)] border border-[var(--border)] overflow-hidden">
-                  <RemoteImage urls={[publicUrl(FEATURE_IMAGES.shudi.src)]} name="蜜薯" size={44} className="scale-[1.5]" />
+                  <FitImage src={publicUrl(FEATURE_IMAGES.shudi.src)} alt="蜜薯" fill={0.92} />
                 </span>
                 <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
@@ -249,8 +249,8 @@ export default function HomeTab({ onNavigate }: Props) {
 
           <RowCard onClick={() => onNavigate('more_ranch')} chevron tone="success">
             <div className="flex items-center gap-3">
-              <span className="w-12 h-12 shrink-0 rounded-[10px] grid place-items-center bg-[var(--surface)] border border-[var(--border)]">
-                <RemoteImage urls={[publicUrl(FEATURE_IMAGES.ranch.src)]} name="牧场全览" size={40} />
+              <span className="w-12 h-12 shrink-0 rounded-[10px] grid place-items-center bg-[var(--surface)] border border-[var(--border)] overflow-hidden">
+                <FitImage src={publicUrl(FEATURE_IMAGES.ranch.src)} alt="牧场全览" fill={0.92} />
               </span>
               <div className="min-w-0">
                 <div className="flex items-center gap-1.5">
@@ -435,7 +435,6 @@ export default function HomeTab({ onNavigate }: Props) {
                     label={t.label}
                     icon={t.icon}
                     image={ATLAS_TILE_IMAGES[t.id] ? publicUrl(ATLAS_TILE_IMAGES[t.id].src) : undefined}
-                    imageScale={ATLAS_TILE_IMAGES[t.id]?.scale}
                     count={t.count}
                     onClick={() => onNavigate(t.target)}
                   />

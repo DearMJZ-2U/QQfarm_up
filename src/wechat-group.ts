@@ -7,5 +7,5 @@ export const WECHAT_GROUP: { name: string; qrSrc: string; expiresOn?: string } =
     return `${base.endsWith('/') ? base : `${base}/`}wechat-group-qr.png`;
   })(),
   // 微信群二维码是 7 天临时码：换图时把这里改成新的失效日期，过期后弹窗会自动提示「已过期」
-  expiresOn: '2026-12-03',
+  expiresOn: '2026-12-10',
 };

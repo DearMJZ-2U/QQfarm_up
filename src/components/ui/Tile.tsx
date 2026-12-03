@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { Icon } from './Icon';
+import { FitImage } from './FitImage';
 
 export interface TileProps {
   label: string;
@@ -8,22 +9,23 @@ export interface TileProps {
   icon?: LucideIcon;
   /** 游戏原图 URL —— 优先于 icon */
   image?: string;
-  /**
-   * 图片裁切缩放。部分游戏素材自带深色展示底板，
-   * 放大后配合外层 overflow-hidden 可以只留主体（例如装扮小屋）。
-   */
-  imageScale?: number;
   count?: number;
   onClick: () => void;
   className?: string;
 }
 
+/** 图片框边长：内容按不含透明留白的包围盒缩放到这个尺寸 */
+const BOX = 52;
+
 /**
  * 方块磁贴：图在上、名称在中、数量在下。
  * 高度由内容决定（不再强制 aspect-square），避免中间一小块、四周一大片留白。
  * 图片加载失败时自动降级为线性图标，不会出现裂图。
+ *
+ * 图片尺寸统一交给 FitImage：按不透明包围盒归一化，
+ * 所以留白多的素材（展台、牧场）和满格素材（土地、变异）看起来一样大。
  */
-export function Tile({ label, icon, image, imageScale, count, onClick, className = '' }: TileProps) {
+export function Tile({ label, icon, image, count, onClick, className = '' }: TileProps) {
   const [failed, setFailed] = useState(false);
 
   useEffect(() => { setFailed(false); }, [image]);
@@ -42,17 +44,9 @@ export function Tile({ label, icon, image, imageScale, count, onClick, className
         className,
       ].filter(Boolean).join(' ')}
     >
-      <span className="shrink-0 grid place-items-center overflow-hidden" style={{ width: 52, height: 52 }}>
+      <span className="shrink-0 grid place-items-center overflow-hidden" style={{ width: BOX, height: BOX }}>
         {showImage ? (
-          <img
-            src={image}
-            alt=""
-            loading="lazy"
-            decoding="async"
-            onError={() => setFailed(true)}
-            className="w-full h-full object-contain"
-            style={imageScale ? { transform: `scale(${imageScale})` } : undefined}
-          />
+          <FitImage src={image!} fill={0.98} />
         ) : icon ? (
           <span className="w-9 h-9 rounded-[8px] grid place-items-center bg-[var(--primary-subtle)] text-[var(--primary)]">
             <Icon as={icon} size="md" />

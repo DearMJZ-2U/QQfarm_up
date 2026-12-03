@@ -13,6 +13,9 @@ export type { CardProps } from './Card';
 export { Tile } from './Tile';
 export type { TileProps } from './Tile';
 
+export { FitImage } from './FitImage';
+export type { FitImageProps } from './FitImage';
+
 export { RowCard } from './RowCard';
 export type { RowCardProps } from './RowCard';
 
