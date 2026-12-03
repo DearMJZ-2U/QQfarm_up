@@ -1,10 +1,11 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ShoppingBag, X, Search, ZoomIn } from 'lucide-react';
+import { ShoppingBag, X, Search, ZoomIn, Coins } from 'lucide-react';
 import itemsData from '../data/items.json';
 import releaseBatches from '../data/release_batches.json';
-import { CropImage, RemoteImage, itemImageUrls, atlasSeedImageUrl, goldSeedIds, Portal, RowCard, EmptyState, GrowthPhases, CategoryNav, getGrade, StatTile, parseGrowPhasesStr } from './shared';
-import type { CategoryNavItem } from './shared';
+import { CropImage, RemoteImage, itemImageUrls, atlasSeedImageUrl, goldSeedIds, Portal, RowCard, EmptyState, GrowthPhases, getGrade, StatTile, parseGrowPhasesStr } from './shared';
+import { CategoryRail } from './ui';
+import { itemCategoryIcon } from './itemCategoryIcons';
 
 const categories = itemsData.categories;
 
@@ -23,22 +24,6 @@ function cropGroupOf(it: any, isGolden: boolean): number {
   return 5 - (Number(it.rarity) || 1); // 4→1, 3→2, 2→3, 1→4
 }
 
-const catAccent: Record<string, 'leaf' | 'orange' | 'sun' | 'berry' | 'sky' | 'plum' | 'ink'> = {
-  '05': 'leaf',
-  '17': 'sun',
-  '02': 'orange',
-  '04': 'sky',
-  '07': 'leaf',
-  '10': 'plum',
-  '08': 'orange',
-  '09': 'berry',
-  '19': 'berry',
-  '32': 'sky',
-  '33': 'sun',
-  '01': 'ink',
-  '03': 'plum',
-  '15': 'plum',
-};
 
 interface GoldDetail {
   name: string;
@@ -287,14 +272,13 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
     return playItems.filter((i) => i.kind === 'charm' && i.charmType === (selectedCharmCat?.charmType || charmTypeId));
   }, [isPlay, playMode, playItems, selectedCharmCat, charmTypeId]);
 
-  // 给 CategoryNav 用的简化数据
-  const navItems: CategoryNavItem[] = React.useMemo(
+  // 给 CategoryRail 用的简化数据（图标用 lucide，不用 items.json 里的 emoji）
+  const navItems = React.useMemo(
     () => categories.map(c => ({
       id: c.id,
       label: c.name,
-      emoji: c.icon,
+      icon: itemCategoryIcon(c.id),
       count: categoryCount(c),
-      color: catAccent[c.id] || 'leaf',
     })),
     [],
   );
@@ -443,10 +427,11 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
 
       <div className="flex flex-col lg:flex-row gap-4">
         <div className="lg:w-52 lg:flex-shrink-0">
-          <CategoryNav
+          <CategoryRail
             items={navItems}
             value={catId}
             onChange={setCatId}
+            ariaLabel="道具分类"
           />
         </div>
 
@@ -460,7 +445,11 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
 
             <div className="px-4 py-3 sm:px-5 sm:py-4 flex items-center gap-2"
               style={{ background: 'var(--bg-2)', borderBottom: '1.5px solid var(--line)' }}>
-              <span className="text-lg sm:text-xl">{cat?.icon}</span>
+              {cat && (
+                <span className="w-6 h-6 rounded-[6px] grid place-items-center bg-[var(--bg-subtle)] text-[var(--text-secondary)]">
+                  {React.createElement(itemCategoryIcon(cat.id), { size: 14, strokeWidth: 1.5 })}
+                </span>
+              )}
               <span className="font-display text-base sm:text-lg font-bold text-[var(--ink)]">{cat?.name}</span>
               {isPlay && (
                 <span className="chip chip-sky ml-1">
@@ -563,10 +552,10 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
               visibleCount === 0 ? (
                 <div className="p-6"><EmptyState emoji="🫙" title="该分类暂无数据" /></div>
               ) : (
-                <div className="max-h-[70vh] overflow-y-auto"><DecorView items={visibleItems} /></div>
+                <div><DecorView items={visibleItems} /></div>
               )
             ) : (
-            <div className="p-2.5 sm:p-3 space-y-1.5 sm:space-y-2 max-h-[70vh] overflow-y-auto">
+            <div className="p-2.5 sm:p-3 space-y-1.5 sm:space-y-2">
               {!cat ? (
                 <EmptyState emoji="🛒" title="数据整理中" />
               ) : visibleCount === 0 ? (
@@ -596,13 +585,14 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
                           title={grade ? `品级：${grade.name}` : undefined}>
                           {item.name}
                         </div>
-                        <div className="text-[10px] sm:text-[11px] text-[var(--ink-mute)] font-mono mt-0.5 sm:mt-1">
-                          Lv{item.level} · 🌱 {item.exp}
-                          {item.seasons > 1 && <span className="ml-1.5 text-[var(--berry-deep)] font-bold">· {item.seasons}季</span>}
+                        <div className="text-[11px] text-[var(--ink-mute)] font-mono mt-0.5 sm:mt-1">
+                          Lv{item.level} · 经验 {item.exp}
+                          {item.seasons > 1 && <span className="ml-1.5 text-[var(--danger-fg)] font-semibold">· {item.seasons}季</span>}
                         </div>
                       </div>
-                      <span className="font-mono tnum text-xs sm:text-sm font-bold text-[var(--sun-deep)] flex-shrink-0">
-                        💰 {seedPrice}
+                      <span className="inline-flex items-center gap-1 font-mono tnum text-[13px] font-bold text-[var(--data-gold)] flex-shrink-0">
+                        <Coins size={12} strokeWidth={1.5} />
+                        {seedPrice}
                       </span>
                     </RowCard>
                   );
@@ -653,7 +643,7 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
                           {item.name}
                         </div>
                         {item.desc && (
-                          <div className="text-[10px] sm:text-[11px] text-[var(--ink-mute)] mt-0.5 line-clamp-2 whitespace-pre-line">
+                          <div className="text-[11px] text-[var(--ink-mute)] mt-0.5 line-clamp-2 whitespace-pre-line">
                             {item.desc}
                           </div>
                         )}
@@ -704,7 +694,7 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
                         title={grade ? `品级：${grade.name}` : undefined}>
                         {item.name}
                       </div>
-                      {item.desc && <div className="text-[10px] sm:text-[11px] text-[var(--ink-mute)] mt-0.5 sm:mt-1 line-clamp-2">{item.desc}</div>}
+                      {item.desc && <div className="text-[11px] text-[var(--ink-mute)] mt-0.5 sm:mt-1 line-clamp-2">{item.desc}</div>}
                     </div>
                     {item.level > 0 && (
                       <span className="chip chip-sky flex-shrink-0">Lv.{item.level}</span>
