@@ -158,7 +158,9 @@ export default function HomeTab({ onNavigate }: Props) {
       lands: (landsData as any).plots?.length || 0,
       costumes: costumeCount,
       collectionItems: (collectionData as any).summary?.itemCount || 0,
-      pedestals: ((collectionData as any).pedestals?.length || 0) + ((collectionData as any).orphanPedestals?.length || 0),
+      pedestals: ((collectionData as any).pedestals?.length || 0)
+        + ((collectionData as any).orphanPedestals?.length || 0)
+        + ((collectionData as any).retiredPedestals?.length || 0),
       itemTotal: itemsData.categories.reduce(
         (s: number, c: any) => s + (c.items || []).filter((it: any) => !HIDDEN_ITEM_IDS.has(it.id)).length,
         0,

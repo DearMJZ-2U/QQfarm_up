@@ -918,6 +918,42 @@
     "fileName": "20189_鸡冠花_Crop_189_Seed.png"
   },
   {
+    "cropNumber": 9007,
+    "seedId": 29007,
+    "name": "珙桐",
+    "fileName": "29007_珙桐_Crop_9007_Seed.png"
+  },
+  {
+    "cropNumber": 6024,
+    "seedId": 26024,
+    "name": "木芙蓉",
+    "fileName": "26024_木芙蓉_Crop_6024_Seed.png"
+  },
+  {
+    "cropNumber": 1159,
+    "seedId": 21159,
+    "name": "花椒",
+    "fileName": "21159_花椒_Crop_1159_Seed.png"
+  },
+  {
+    "cropNumber": 9010,
+    "seedId": 29010,
+    "name": "蒙顶山茶",
+    "fileName": "29010_蒙顶山茶_Crop_9010_Seed.png"
+  },
+  {
+    "cropNumber": 9011,
+    "seedId": 29011,
+    "name": "川芎",
+    "fileName": "29011_川芎_Crop_9011_Seed.png"
+  },
+  {
+    "cropNumber": 2990,
+    "seedId": 22990,
+    "name": "儿菜",
+    "fileName": "22990_儿菜_Crop_2990_Seed.png"
+  },
+  {
     "cropNumber": 1542,
     "seedId": 21542,
     "name": "新春红包",
@@ -1344,16 +1380,16 @@
     "fileName": "20529_森野芭乐_Crop_529_Seed.png"
   },
   {
-    "cropNumber": 307,
-    "seedId": 20307,
-    "name": "红薯",
-    "fileName": "20307_红薯_Crop_307_Seed.png"
-  },
-  {
     "cropNumber": 9005,
     "seedId": 29005,
     "name": "森野黄金芽",
     "fileName": "29005_森野黄金芽_Crop_9005_Seed.png"
+  },
+  {
+    "cropNumber": 307,
+    "seedId": 20307,
+    "name": "红薯",
+    "fileName": "20307_红薯_Crop_307_Seed.png"
   },
   {
     "cropNumber": 435,
@@ -1402,5 +1438,29 @@
     "seedId": 20533,
     "name": "金魔方",
     "fileName": "20533_金魔方_Crop_533_Seed.png"
+  },
+  {
+    "cropNumber": 6086,
+    "seedId": 26086,
+    "name": "鹤望兰",
+    "fileName": "26086_鹤望兰_Crop_6086_Seed.png"
+  },
+  {
+    "cropNumber": 1394,
+    "seedId": 21394,
+    "name": "绿萼梅",
+    "fileName": "21394_绿萼梅_Crop_1394_Seed.png"
+  },
+  {
+    "cropNumber": 441,
+    "seedId": 20441,
+    "name": "红豆",
+    "fileName": "20441_红豆_Crop_441_Seed.png"
+  },
+  {
+    "cropNumber": 1467,
+    "seedId": 21467,
+    "name": "腊梅花",
+    "fileName": "21467_腊梅花_Crop_1467_Seed.png"
   }
 ]

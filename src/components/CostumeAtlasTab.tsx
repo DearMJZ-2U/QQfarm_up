@@ -2,7 +2,7 @@ import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Home, Package, FolderTree, X, ZoomIn } from 'lucide-react';
 import costumeData from '../data/costume_atlas.json';
-import { groupCostumesBySet, buildOrderedSections, type CostumeItem, type CostumeSet } from '../data/costume-sets';
+import { groupCostumesBySet, buildOrderedSections, NEW_CATEGORIES, type CostumeItem, type CostumeSet } from '../data/costume-sets';
 import { RemoteImage, costumeImageUrls, EmptyState, Portal } from './shared';
 import { SegmentedTabs } from './ui';
 
@@ -91,9 +91,17 @@ function ItemGrid({ items }: { items: CostumeItem[] }) {
 
 function FunctionalView() {
   const { categories } = costumeData;
+  // 本次新开的分类（如 v90 的远山）置顶 —— 否则它会按 SkinTypeCfg 的 sort_order 排到最后一个，
+  // 玩家翻到底才知道多了个类目；其余分类保持配置里的原顺序（sort 在 V8 里是稳定的）。
+  const ordered = React.useMemo(
+    () => [...categories].sort(
+      (a, b) => Number(NEW_CATEGORIES.has(b.name)) - Number(NEW_CATEGORIES.has(a.name))
+    ),
+    [categories]
+  );
   return (
     <>
-      {categories.map((cat, i) => {
+      {ordered.map((cat, i) => {
         const accent = catAccents[i % catAccents.length];
         return (
           <motion.section key={cat.name}

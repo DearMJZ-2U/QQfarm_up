@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-01T02:20:51.758Z",
+  "exportedAt": "2026-12-04T17:37:58.849Z",
   "mutationTypes": [
     {
       "name": "藏品",
@@ -450,6 +450,214 @@
       "desc": "卖给商人后，可以获得金豆豆。",
       "rarity": 4,
       "releaseOrder": 10440001
+    },
+    {
+      "name": "黄金·腊梅花",
+      "seedId": 21467,
+      "exp": 1680,
+      "fruit": 10,
+      "price": 0,
+      "prob": 10,
+      "points": 80,
+      "cropId": 1467,
+      "phaseImages": [
+        "plant/model/v4/gold/Crop_1467_6.png",
+        "plant/model/v4/gold/Crop_1467_Seed.png",
+        "plant/model/v4/gold/Crop_1467_2.png",
+        "plant/model/v4/gold/Crop_1467_3.png",
+        "plant/model/v4/gold/Crop_1467_4.png",
+        "plant/model/v4/gold/Crop_1467_5.png",
+        "plant/model/v4/gold/Crop_1467_6.png"
+      ],
+      "growTimeSec": 43200,
+      "growTimeStr": "12小时",
+      "growPhases": [
+        {
+          "name": "种子",
+          "sec": 8640
+        },
+        {
+          "name": "发芽",
+          "sec": 8640
+        },
+        {
+          "name": "小叶子",
+          "sec": 8640
+        },
+        {
+          "name": "大叶子",
+          "sec": 8640
+        },
+        {
+          "name": "初熟",
+          "sec": 8640
+        },
+        {
+          "name": "成熟",
+          "sec": 0
+        }
+      ],
+      "seasons": 1,
+      "hasRenderPhases": false,
+      "desc": "卖给商人后，可以获得金豆豆。",
+      "rarity": 3,
+      "releaseOrder": 10330044
+    },
+    {
+      "name": "黄金·红豆",
+      "seedId": 20441,
+      "exp": 1680,
+      "fruit": 10,
+      "price": 0,
+      "prob": 10,
+      "points": 80,
+      "cropId": 441,
+      "phaseImages": [
+        "plant/model/v4/gold/Crop_441_6.png",
+        "plant/model/v4/gold/Crop_441_Seed.png",
+        "plant/model/v4/gold/Crop_441_2.png",
+        "plant/model/v4/gold/Crop_441_3.png",
+        "plant/model/v4/gold/Crop_441_4.png",
+        "plant/model/v4/gold/Crop_441_5.png",
+        "plant/model/v4/gold/Crop_441_6.png"
+      ],
+      "growTimeSec": 43200,
+      "growTimeStr": "12小时",
+      "growPhases": [
+        {
+          "name": "种子",
+          "sec": 8640
+        },
+        {
+          "name": "发芽",
+          "sec": 8640
+        },
+        {
+          "name": "小叶子",
+          "sec": 8640
+        },
+        {
+          "name": "大叶子",
+          "sec": 8640
+        },
+        {
+          "name": "初熟",
+          "sec": 8640
+        },
+        {
+          "name": "成熟",
+          "sec": 0
+        }
+      ],
+      "seasons": 1,
+      "hasRenderPhases": false,
+      "desc": "卖给商人后，可以获得金豆豆。",
+      "rarity": 3,
+      "releaseOrder": 10330043
+    },
+    {
+      "name": "黄金·绿萼梅",
+      "seedId": 21394,
+      "exp": 1680,
+      "fruit": 10,
+      "price": 0,
+      "prob": 10,
+      "points": 80,
+      "cropId": 1394,
+      "phaseImages": [
+        "plant/model/v4/gold/Crop_1394_6.png",
+        "plant/model/v4/gold/Crop_1394_Seed.png",
+        "plant/model/v4/gold/Crop_1394_2.png",
+        "plant/model/v4/gold/Crop_1394_3.png",
+        "plant/model/v4/gold/Crop_1394_4.png",
+        "plant/model/v4/gold/Crop_1394_5.png",
+        "plant/model/v4/gold/Crop_1394_6.png"
+      ],
+      "growTimeSec": 43200,
+      "growTimeStr": "12小时",
+      "growPhases": [
+        {
+          "name": "种子",
+          "sec": 8640
+        },
+        {
+          "name": "发芽",
+          "sec": 8640
+        },
+        {
+          "name": "小叶子",
+          "sec": 8640
+        },
+        {
+          "name": "大叶子",
+          "sec": 8640
+        },
+        {
+          "name": "初熟",
+          "sec": 8640
+        },
+        {
+          "name": "成熟",
+          "sec": 0
+        }
+      ],
+      "seasons": 1,
+      "hasRenderPhases": false,
+      "desc": "卖给商人后，可以获得金豆豆。",
+      "rarity": 3,
+      "releaseOrder": 10330042
+    },
+    {
+      "name": "黄金·鹤望兰",
+      "seedId": 26086,
+      "exp": 1680,
+      "fruit": 10,
+      "price": 0,
+      "prob": 10,
+      "points": 80,
+      "cropId": 6086,
+      "phaseImages": [
+        "plant/model/v4/gold/Crop_6086_6.png",
+        "plant/model/v4/gold/Crop_6086_Seed.png",
+        "plant/model/v4/gold/Crop_6086_2.png",
+        "plant/model/v4/gold/Crop_6086_3.png",
+        "plant/model/v4/gold/Crop_6086_4.png",
+        "plant/model/v4/gold/Crop_6086_5.png",
+        "plant/model/v4/gold/Crop_6086_6.png"
+      ],
+      "growTimeSec": 43200,
+      "growTimeStr": "12小时",
+      "growPhases": [
+        {
+          "name": "种子",
+          "sec": 8640
+        },
+        {
+          "name": "发芽",
+          "sec": 8640
+        },
+        {
+          "name": "小叶子",
+          "sec": 8640
+        },
+        {
+          "name": "大叶子",
+          "sec": 8640
+        },
+        {
+          "name": "初熟",
+          "sec": 8640
+        },
+        {
+          "name": "成熟",
+          "sec": 0
+        }
+      ],
+      "seasons": 1,
+      "hasRenderPhases": false,
+      "desc": "卖给商人后，可以获得金豆豆。",
+      "rarity": 3,
+      "releaseOrder": 10330041
     },
     {
       "name": "黄金·山茶花",
@@ -2114,6 +2322,318 @@
       "desc": "卖给商人后，可以获得金豆豆。",
       "rarity": 3,
       "releaseOrder": 10330001
+    },
+    {
+      "name": "黄金·儿菜",
+      "seedId": 22990,
+      "exp": 1440,
+      "fruit": 10,
+      "price": 0,
+      "prob": 10,
+      "points": 40,
+      "cropId": 2990,
+      "phaseImages": [
+        "plant/model/v4/gold/Crop_2990_6.png",
+        "plant/model/v4/gold/Crop_2990_Seed.png",
+        "plant/model/v4/gold/Crop_2990_2.png",
+        "plant/model/v4/gold/Crop_2990_3.png",
+        "plant/model/v4/gold/Crop_2990_4.png",
+        "plant/model/v4/gold/Crop_2990_5.png",
+        "plant/model/v4/gold/Crop_2990_6.png"
+      ],
+      "growTimeSec": 43200,
+      "growTimeStr": "12小时",
+      "growPhases": [
+        {
+          "name": "种子",
+          "sec": 8640
+        },
+        {
+          "name": "发芽",
+          "sec": 8640
+        },
+        {
+          "name": "小叶子",
+          "sec": 8640
+        },
+        {
+          "name": "大叶子",
+          "sec": 8640
+        },
+        {
+          "name": "花蕾",
+          "sec": 8640
+        },
+        {
+          "name": "盛开",
+          "sec": 0
+        }
+      ],
+      "seasons": 1,
+      "hasRenderPhases": false,
+      "desc": "卖给商人后，可以获得金豆豆。",
+      "rarity": 2,
+      "releaseOrder": 10220043
+    },
+    {
+      "name": "黄金·川芎",
+      "seedId": 29011,
+      "exp": 1440,
+      "fruit": 10,
+      "price": 0,
+      "prob": 10,
+      "points": 40,
+      "cropId": 9011,
+      "phaseImages": [
+        "plant/model/v4/gold/Crop_9011_6.png",
+        "plant/model/v4/gold/Crop_9011_Seed.png",
+        "plant/model/v4/gold/Crop_9011_2.png",
+        "plant/model/v4/gold/Crop_9011_3.png",
+        "plant/model/v4/gold/Crop_9011_4.png",
+        "plant/model/v4/gold/Crop_9011_5.png",
+        "plant/model/v4/gold/Crop_9011_6.png"
+      ],
+      "growTimeSec": 43200,
+      "growTimeStr": "12小时",
+      "growPhases": [
+        {
+          "name": "种子",
+          "sec": 8640
+        },
+        {
+          "name": "发芽",
+          "sec": 8640
+        },
+        {
+          "name": "小叶子",
+          "sec": 8640
+        },
+        {
+          "name": "大叶子",
+          "sec": 8640
+        },
+        {
+          "name": "花蕾",
+          "sec": 8640
+        },
+        {
+          "name": "盛开",
+          "sec": 0
+        }
+      ],
+      "seasons": 1,
+      "hasRenderPhases": false,
+      "desc": "卖给商人后，可以获得金豆豆。",
+      "rarity": 2,
+      "releaseOrder": 10220042
+    },
+    {
+      "name": "黄金·蒙顶山茶",
+      "seedId": 29010,
+      "exp": 1440,
+      "fruit": 10,
+      "price": 0,
+      "prob": 10,
+      "points": 40,
+      "cropId": 9010,
+      "phaseImages": [
+        "plant/model/v4/gold/Crop_9010_6.png",
+        "plant/model/v4/gold/Crop_9010_Seed.png",
+        "plant/model/v4/gold/Crop_9010_2.png",
+        "plant/model/v4/gold/Crop_9010_3.png",
+        "plant/model/v4/gold/Crop_9010_4.png",
+        "plant/model/v4/gold/Crop_9010_5.png",
+        "plant/model/v4/gold/Crop_9010_6.png"
+      ],
+      "growTimeSec": 43200,
+      "growTimeStr": "12小时",
+      "growPhases": [
+        {
+          "name": "种子",
+          "sec": 8640
+        },
+        {
+          "name": "发芽",
+          "sec": 8640
+        },
+        {
+          "name": "小叶子",
+          "sec": 8640
+        },
+        {
+          "name": "大叶子",
+          "sec": 8640
+        },
+        {
+          "name": "花蕾",
+          "sec": 8640
+        },
+        {
+          "name": "盛开",
+          "sec": 0
+        }
+      ],
+      "seasons": 1,
+      "hasRenderPhases": false,
+      "desc": "卖给商人后，可以获得金豆豆。",
+      "rarity": 2,
+      "releaseOrder": 10220041
+    },
+    {
+      "name": "黄金·花椒",
+      "seedId": 21159,
+      "exp": 1440,
+      "fruit": 10,
+      "price": 0,
+      "prob": 10,
+      "points": 40,
+      "cropId": 1159,
+      "phaseImages": [
+        "plant/model/v4/gold/Crop_1159_6.png",
+        "plant/model/v4/gold/Crop_1159_Seed.png",
+        "plant/model/v4/gold/Crop_1159_2.png",
+        "plant/model/v4/gold/Crop_1159_3.png",
+        "plant/model/v4/gold/Crop_1159_4.png",
+        "plant/model/v4/gold/Crop_1159_5.png",
+        "plant/model/v4/gold/Crop_1159_6.png"
+      ],
+      "growTimeSec": 43200,
+      "growTimeStr": "12小时",
+      "growPhases": [
+        {
+          "name": "种子",
+          "sec": 8640
+        },
+        {
+          "name": "发芽",
+          "sec": 8640
+        },
+        {
+          "name": "小叶子",
+          "sec": 8640
+        },
+        {
+          "name": "大叶子",
+          "sec": 8640
+        },
+        {
+          "name": "花蕾",
+          "sec": 8640
+        },
+        {
+          "name": "盛开",
+          "sec": 0
+        }
+      ],
+      "seasons": 1,
+      "hasRenderPhases": false,
+      "desc": "卖给商人后，可以获得金豆豆。",
+      "rarity": 2,
+      "releaseOrder": 10220040
+    },
+    {
+      "name": "黄金·木芙蓉",
+      "seedId": 26024,
+      "exp": 1440,
+      "fruit": 10,
+      "price": 0,
+      "prob": 10,
+      "points": 40,
+      "cropId": 6024,
+      "phaseImages": [
+        "plant/model/v4/gold/Crop_6024_6.png",
+        "plant/model/v4/gold/Crop_6024_Seed.png",
+        "plant/model/v4/gold/Crop_6024_2.png",
+        "plant/model/v4/gold/Crop_6024_3.png",
+        "plant/model/v4/gold/Crop_6024_4.png",
+        "plant/model/v4/gold/Crop_6024_5.png",
+        "plant/model/v4/gold/Crop_6024_6.png"
+      ],
+      "growTimeSec": 43200,
+      "growTimeStr": "12小时",
+      "growPhases": [
+        {
+          "name": "种子",
+          "sec": 8640
+        },
+        {
+          "name": "发芽",
+          "sec": 8640
+        },
+        {
+          "name": "小叶子",
+          "sec": 8640
+        },
+        {
+          "name": "大叶子",
+          "sec": 8640
+        },
+        {
+          "name": "花蕾",
+          "sec": 8640
+        },
+        {
+          "name": "盛开",
+          "sec": 0
+        }
+      ],
+      "seasons": 1,
+      "hasRenderPhases": false,
+      "desc": "卖给商人后，可以获得金豆豆。",
+      "rarity": 2,
+      "releaseOrder": 10220039
+    },
+    {
+      "name": "黄金·珙桐",
+      "seedId": 29007,
+      "exp": 1440,
+      "fruit": 10,
+      "price": 0,
+      "prob": 10,
+      "points": 40,
+      "cropId": 9007,
+      "phaseImages": [
+        "plant/model/v4/gold/Crop_9007_6.png",
+        "plant/model/v4/gold/Crop_9007_Seed.png",
+        "plant/model/v4/gold/Crop_9007_2.png",
+        "plant/model/v4/gold/Crop_9007_3.png",
+        "plant/model/v4/gold/Crop_9007_4.png",
+        "plant/model/v4/gold/Crop_9007_5.png",
+        "plant/model/v4/gold/Crop_9007_6.png"
+      ],
+      "growTimeSec": 43200,
+      "growTimeStr": "12小时",
+      "growPhases": [
+        {
+          "name": "种子",
+          "sec": 8640
+        },
+        {
+          "name": "发芽",
+          "sec": 8640
+        },
+        {
+          "name": "小叶子",
+          "sec": 8640
+        },
+        {
+          "name": "大叶子",
+          "sec": 8640
+        },
+        {
+          "name": "花蕾",
+          "sec": 8640
+        },
+        {
+          "name": "盛开",
+          "sec": 0
+        }
+      ],
+      "seasons": 1,
+      "hasRenderPhases": false,
+      "desc": "卖给商人后，可以获得金豆豆。",
+      "rarity": 2,
+      "releaseOrder": 10220038
     },
     {
       "name": "黄金·红薯",
@@ -3835,6 +4355,214 @@
         "releaseOrder": 10440001
       },
       {
+        "name": "黄金·腊梅花",
+        "seedId": 21467,
+        "exp": 1680,
+        "fruit": 10,
+        "price": 0,
+        "prob": 10,
+        "points": 80,
+        "cropId": 1467,
+        "phaseImages": [
+          "plant/model/v4/gold/Crop_1467_6.png",
+          "plant/model/v4/gold/Crop_1467_Seed.png",
+          "plant/model/v4/gold/Crop_1467_2.png",
+          "plant/model/v4/gold/Crop_1467_3.png",
+          "plant/model/v4/gold/Crop_1467_4.png",
+          "plant/model/v4/gold/Crop_1467_5.png",
+          "plant/model/v4/gold/Crop_1467_6.png"
+        ],
+        "growTimeSec": 43200,
+        "growTimeStr": "12小时",
+        "growPhases": [
+          {
+            "name": "种子",
+            "sec": 8640
+          },
+          {
+            "name": "发芽",
+            "sec": 8640
+          },
+          {
+            "name": "小叶子",
+            "sec": 8640
+          },
+          {
+            "name": "大叶子",
+            "sec": 8640
+          },
+          {
+            "name": "初熟",
+            "sec": 8640
+          },
+          {
+            "name": "成熟",
+            "sec": 0
+          }
+        ],
+        "seasons": 1,
+        "hasRenderPhases": false,
+        "desc": "卖给商人后，可以获得金豆豆。",
+        "rarity": 3,
+        "releaseOrder": 10330044
+      },
+      {
+        "name": "黄金·红豆",
+        "seedId": 20441,
+        "exp": 1680,
+        "fruit": 10,
+        "price": 0,
+        "prob": 10,
+        "points": 80,
+        "cropId": 441,
+        "phaseImages": [
+          "plant/model/v4/gold/Crop_441_6.png",
+          "plant/model/v4/gold/Crop_441_Seed.png",
+          "plant/model/v4/gold/Crop_441_2.png",
+          "plant/model/v4/gold/Crop_441_3.png",
+          "plant/model/v4/gold/Crop_441_4.png",
+          "plant/model/v4/gold/Crop_441_5.png",
+          "plant/model/v4/gold/Crop_441_6.png"
+        ],
+        "growTimeSec": 43200,
+        "growTimeStr": "12小时",
+        "growPhases": [
+          {
+            "name": "种子",
+            "sec": 8640
+          },
+          {
+            "name": "发芽",
+            "sec": 8640
+          },
+          {
+            "name": "小叶子",
+            "sec": 8640
+          },
+          {
+            "name": "大叶子",
+            "sec": 8640
+          },
+          {
+            "name": "初熟",
+            "sec": 8640
+          },
+          {
+            "name": "成熟",
+            "sec": 0
+          }
+        ],
+        "seasons": 1,
+        "hasRenderPhases": false,
+        "desc": "卖给商人后，可以获得金豆豆。",
+        "rarity": 3,
+        "releaseOrder": 10330043
+      },
+      {
+        "name": "黄金·绿萼梅",
+        "seedId": 21394,
+        "exp": 1680,
+        "fruit": 10,
+        "price": 0,
+        "prob": 10,
+        "points": 80,
+        "cropId": 1394,
+        "phaseImages": [
+          "plant/model/v4/gold/Crop_1394_6.png",
+          "plant/model/v4/gold/Crop_1394_Seed.png",
+          "plant/model/v4/gold/Crop_1394_2.png",
+          "plant/model/v4/gold/Crop_1394_3.png",
+          "plant/model/v4/gold/Crop_1394_4.png",
+          "plant/model/v4/gold/Crop_1394_5.png",
+          "plant/model/v4/gold/Crop_1394_6.png"
+        ],
+        "growTimeSec": 43200,
+        "growTimeStr": "12小时",
+        "growPhases": [
+          {
+            "name": "种子",
+            "sec": 8640
+          },
+          {
+            "name": "发芽",
+            "sec": 8640
+          },
+          {
+            "name": "小叶子",
+            "sec": 8640
+          },
+          {
+            "name": "大叶子",
+            "sec": 8640
+          },
+          {
+            "name": "初熟",
+            "sec": 8640
+          },
+          {
+            "name": "成熟",
+            "sec": 0
+          }
+        ],
+        "seasons": 1,
+        "hasRenderPhases": false,
+        "desc": "卖给商人后，可以获得金豆豆。",
+        "rarity": 3,
+        "releaseOrder": 10330042
+      },
+      {
+        "name": "黄金·鹤望兰",
+        "seedId": 26086,
+        "exp": 1680,
+        "fruit": 10,
+        "price": 0,
+        "prob": 10,
+        "points": 80,
+        "cropId": 6086,
+        "phaseImages": [
+          "plant/model/v4/gold/Crop_6086_6.png",
+          "plant/model/v4/gold/Crop_6086_Seed.png",
+          "plant/model/v4/gold/Crop_6086_2.png",
+          "plant/model/v4/gold/Crop_6086_3.png",
+          "plant/model/v4/gold/Crop_6086_4.png",
+          "plant/model/v4/gold/Crop_6086_5.png",
+          "plant/model/v4/gold/Crop_6086_6.png"
+        ],
+        "growTimeSec": 43200,
+        "growTimeStr": "12小时",
+        "growPhases": [
+          {
+            "name": "种子",
+            "sec": 8640
+          },
+          {
+            "name": "发芽",
+            "sec": 8640
+          },
+          {
+            "name": "小叶子",
+            "sec": 8640
+          },
+          {
+            "name": "大叶子",
+            "sec": 8640
+          },
+          {
+            "name": "初熟",
+            "sec": 8640
+          },
+          {
+            "name": "成熟",
+            "sec": 0
+          }
+        ],
+        "seasons": 1,
+        "hasRenderPhases": false,
+        "desc": "卖给商人后，可以获得金豆豆。",
+        "rarity": 3,
+        "releaseOrder": 10330041
+      },
+      {
         "name": "黄金·山茶花",
         "seedId": 26084,
         "exp": 1680,
@@ -5497,6 +6225,318 @@
         "desc": "卖给商人后，可以获得金豆豆。",
         "rarity": 3,
         "releaseOrder": 10330001
+      },
+      {
+        "name": "黄金·儿菜",
+        "seedId": 22990,
+        "exp": 1440,
+        "fruit": 10,
+        "price": 0,
+        "prob": 10,
+        "points": 40,
+        "cropId": 2990,
+        "phaseImages": [
+          "plant/model/v4/gold/Crop_2990_6.png",
+          "plant/model/v4/gold/Crop_2990_Seed.png",
+          "plant/model/v4/gold/Crop_2990_2.png",
+          "plant/model/v4/gold/Crop_2990_3.png",
+          "plant/model/v4/gold/Crop_2990_4.png",
+          "plant/model/v4/gold/Crop_2990_5.png",
+          "plant/model/v4/gold/Crop_2990_6.png"
+        ],
+        "growTimeSec": 43200,
+        "growTimeStr": "12小时",
+        "growPhases": [
+          {
+            "name": "种子",
+            "sec": 8640
+          },
+          {
+            "name": "发芽",
+            "sec": 8640
+          },
+          {
+            "name": "小叶子",
+            "sec": 8640
+          },
+          {
+            "name": "大叶子",
+            "sec": 8640
+          },
+          {
+            "name": "花蕾",
+            "sec": 8640
+          },
+          {
+            "name": "盛开",
+            "sec": 0
+          }
+        ],
+        "seasons": 1,
+        "hasRenderPhases": false,
+        "desc": "卖给商人后，可以获得金豆豆。",
+        "rarity": 2,
+        "releaseOrder": 10220043
+      },
+      {
+        "name": "黄金·川芎",
+        "seedId": 29011,
+        "exp": 1440,
+        "fruit": 10,
+        "price": 0,
+        "prob": 10,
+        "points": 40,
+        "cropId": 9011,
+        "phaseImages": [
+          "plant/model/v4/gold/Crop_9011_6.png",
+          "plant/model/v4/gold/Crop_9011_Seed.png",
+          "plant/model/v4/gold/Crop_9011_2.png",
+          "plant/model/v4/gold/Crop_9011_3.png",
+          "plant/model/v4/gold/Crop_9011_4.png",
+          "plant/model/v4/gold/Crop_9011_5.png",
+          "plant/model/v4/gold/Crop_9011_6.png"
+        ],
+        "growTimeSec": 43200,
+        "growTimeStr": "12小时",
+        "growPhases": [
+          {
+            "name": "种子",
+            "sec": 8640
+          },
+          {
+            "name": "发芽",
+            "sec": 8640
+          },
+          {
+            "name": "小叶子",
+            "sec": 8640
+          },
+          {
+            "name": "大叶子",
+            "sec": 8640
+          },
+          {
+            "name": "花蕾",
+            "sec": 8640
+          },
+          {
+            "name": "盛开",
+            "sec": 0
+          }
+        ],
+        "seasons": 1,
+        "hasRenderPhases": false,
+        "desc": "卖给商人后，可以获得金豆豆。",
+        "rarity": 2,
+        "releaseOrder": 10220042
+      },
+      {
+        "name": "黄金·蒙顶山茶",
+        "seedId": 29010,
+        "exp": 1440,
+        "fruit": 10,
+        "price": 0,
+        "prob": 10,
+        "points": 40,
+        "cropId": 9010,
+        "phaseImages": [
+          "plant/model/v4/gold/Crop_9010_6.png",
+          "plant/model/v4/gold/Crop_9010_Seed.png",
+          "plant/model/v4/gold/Crop_9010_2.png",
+          "plant/model/v4/gold/Crop_9010_3.png",
+          "plant/model/v4/gold/Crop_9010_4.png",
+          "plant/model/v4/gold/Crop_9010_5.png",
+          "plant/model/v4/gold/Crop_9010_6.png"
+        ],
+        "growTimeSec": 43200,
+        "growTimeStr": "12小时",
+        "growPhases": [
+          {
+            "name": "种子",
+            "sec": 8640
+          },
+          {
+            "name": "发芽",
+            "sec": 8640
+          },
+          {
+            "name": "小叶子",
+            "sec": 8640
+          },
+          {
+            "name": "大叶子",
+            "sec": 8640
+          },
+          {
+            "name": "花蕾",
+            "sec": 8640
+          },
+          {
+            "name": "盛开",
+            "sec": 0
+          }
+        ],
+        "seasons": 1,
+        "hasRenderPhases": false,
+        "desc": "卖给商人后，可以获得金豆豆。",
+        "rarity": 2,
+        "releaseOrder": 10220041
+      },
+      {
+        "name": "黄金·花椒",
+        "seedId": 21159,
+        "exp": 1440,
+        "fruit": 10,
+        "price": 0,
+        "prob": 10,
+        "points": 40,
+        "cropId": 1159,
+        "phaseImages": [
+          "plant/model/v4/gold/Crop_1159_6.png",
+          "plant/model/v4/gold/Crop_1159_Seed.png",
+          "plant/model/v4/gold/Crop_1159_2.png",
+          "plant/model/v4/gold/Crop_1159_3.png",
+          "plant/model/v4/gold/Crop_1159_4.png",
+          "plant/model/v4/gold/Crop_1159_5.png",
+          "plant/model/v4/gold/Crop_1159_6.png"
+        ],
+        "growTimeSec": 43200,
+        "growTimeStr": "12小时",
+        "growPhases": [
+          {
+            "name": "种子",
+            "sec": 8640
+          },
+          {
+            "name": "发芽",
+            "sec": 8640
+          },
+          {
+            "name": "小叶子",
+            "sec": 8640
+          },
+          {
+            "name": "大叶子",
+            "sec": 8640
+          },
+          {
+            "name": "花蕾",
+            "sec": 8640
+          },
+          {
+            "name": "盛开",
+            "sec": 0
+          }
+        ],
+        "seasons": 1,
+        "hasRenderPhases": false,
+        "desc": "卖给商人后，可以获得金豆豆。",
+        "rarity": 2,
+        "releaseOrder": 10220040
+      },
+      {
+        "name": "黄金·木芙蓉",
+        "seedId": 26024,
+        "exp": 1440,
+        "fruit": 10,
+        "price": 0,
+        "prob": 10,
+        "points": 40,
+        "cropId": 6024,
+        "phaseImages": [
+          "plant/model/v4/gold/Crop_6024_6.png",
+          "plant/model/v4/gold/Crop_6024_Seed.png",
+          "plant/model/v4/gold/Crop_6024_2.png",
+          "plant/model/v4/gold/Crop_6024_3.png",
+          "plant/model/v4/gold/Crop_6024_4.png",
+          "plant/model/v4/gold/Crop_6024_5.png",
+          "plant/model/v4/gold/Crop_6024_6.png"
+        ],
+        "growTimeSec": 43200,
+        "growTimeStr": "12小时",
+        "growPhases": [
+          {
+            "name": "种子",
+            "sec": 8640
+          },
+          {
+            "name": "发芽",
+            "sec": 8640
+          },
+          {
+            "name": "小叶子",
+            "sec": 8640
+          },
+          {
+            "name": "大叶子",
+            "sec": 8640
+          },
+          {
+            "name": "花蕾",
+            "sec": 8640
+          },
+          {
+            "name": "盛开",
+            "sec": 0
+          }
+        ],
+        "seasons": 1,
+        "hasRenderPhases": false,
+        "desc": "卖给商人后，可以获得金豆豆。",
+        "rarity": 2,
+        "releaseOrder": 10220039
+      },
+      {
+        "name": "黄金·珙桐",
+        "seedId": 29007,
+        "exp": 1440,
+        "fruit": 10,
+        "price": 0,
+        "prob": 10,
+        "points": 40,
+        "cropId": 9007,
+        "phaseImages": [
+          "plant/model/v4/gold/Crop_9007_6.png",
+          "plant/model/v4/gold/Crop_9007_Seed.png",
+          "plant/model/v4/gold/Crop_9007_2.png",
+          "plant/model/v4/gold/Crop_9007_3.png",
+          "plant/model/v4/gold/Crop_9007_4.png",
+          "plant/model/v4/gold/Crop_9007_5.png",
+          "plant/model/v4/gold/Crop_9007_6.png"
+        ],
+        "growTimeSec": 43200,
+        "growTimeStr": "12小时",
+        "growPhases": [
+          {
+            "name": "种子",
+            "sec": 8640
+          },
+          {
+            "name": "发芽",
+            "sec": 8640
+          },
+          {
+            "name": "小叶子",
+            "sec": 8640
+          },
+          {
+            "name": "大叶子",
+            "sec": 8640
+          },
+          {
+            "name": "花蕾",
+            "sec": 8640
+          },
+          {
+            "name": "盛开",
+            "sec": 0
+          }
+        ],
+        "seasons": 1,
+        "hasRenderPhases": false,
+        "desc": "卖给商人后，可以获得金豆豆。",
+        "rarity": 2,
+        "releaseOrder": 10220038
       },
       {
         "name": "黄金·红薯",

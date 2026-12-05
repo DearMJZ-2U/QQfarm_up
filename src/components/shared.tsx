@@ -84,15 +84,14 @@ function MultiImage({ urls, alt, size, className = '', rounded = false, pixel = 
 }
 
 // ── 种子图片 ──────────────────────────────────────────────
-// 默认显示成熟阶段图（phase 6 / Crop_X_6.png），更易识别
-// 像 哈哈南瓜、琉璃宝荷 这种 seed 阶段几乎不可见的作物会优先展示成熟形态
-
-// 白名单：seed 阶段几乎不可见、必须展示成熟图的作物
-// 注意：琉璃宝荷(21032) 曾在此列，但其 Seed 图本身清晰可辨，
-//       卡片上应展示种子图（与其余作物一致），已移出。
-const MATURE_FORCE_SEED_IDS = new Set<number>([
-  20416, // 哈哈南瓜 —— Seed 阶段几乎不可见
-]);
+// 统一展示 **Seed 图（种子 / 单品图标）**：居中、留白一致、不带土壤，
+// 卡片网格里尺寸整齐；成熟阶段图（phase 6）是整株带土的大构图，只作兜底。
+//
+// ⚠️ 白名单只用来兜「Seed 图缺失/不可见」的例外，默认必须为空。
+//    琉璃宝荷(21032)、哈哈南瓜(20416) 曾因 Seed 图几乎不可见进过这里，
+//    现在 CDN 的 Seed 图都清晰可辨（哈哈南瓜的 Seed 档就是完整南瓜），均已移出。
+//    要往这里加东西前，先打开 public/seed_images_named/<id>_..._Seed.png 看一眼。
+const MATURE_FORCE_SEED_IDS = new Set<number>([]);
 
 // 尺寸约定：
 //   - 传 size={n}  → 固定 n×n 像素（CropImage 传 boxSize，尺寸恒生效）

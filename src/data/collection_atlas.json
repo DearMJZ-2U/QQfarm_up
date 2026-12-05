@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-01T02:20:51.758Z",
+  "exportedAt": "2026-12-04T17:37:58.849Z",
   "series": [
     {
       "seriesId": 1001,
@@ -13,7 +13,7 @@
       "isDisplay": false,
       "displayOrder": 0,
       "wishBonus": 10000,
-      "wishCooldown": 86400,
+      "wishCooldown": 172800,
       "groups": [
         {
           "groupName": "4小时·普通",
@@ -70,13 +70,13 @@
         },
         {
           "starLevel": 4,
-          "needItems": 8,
-          "gold": 8000000
+          "needItems": 5,
+          "gold": 10000000
         },
         {
           "starLevel": 5,
-          "needItems": 16,
-          "gold": 16000000
+          "needItems": 6,
+          "gold": 15000000
         }
       ],
       "items": [
@@ -298,7 +298,7 @@
       "isDisplay": true,
       "displayOrder": 1,
       "wishBonus": 10000,
-      "wishCooldown": 86400,
+      "wishCooldown": 172800,
       "groups": [],
       "starLevels": [
         {
@@ -318,13 +318,13 @@
         },
         {
           "starLevel": 4,
-          "needItems": 8,
-          "gold": 12000000
+          "needItems": 5,
+          "gold": 15000000
         },
         {
           "starLevel": 5,
-          "needItems": 16,
-          "gold": 24000000
+          "needItems": 6,
+          "gold": 22500000
         }
       ],
       "items": [
@@ -546,7 +546,7 @@
       "isDisplay": false,
       "displayOrder": 2,
       "wishBonus": 10000,
-      "wishCooldown": 86400,
+      "wishCooldown": 172800,
       "groups": [
         {
           "groupName": "稀有",
@@ -576,13 +576,13 @@
         },
         {
           "starLevel": 4,
-          "needItems": 8,
-          "gold": 12000000
+          "needItems": 5,
+          "gold": 15000000
         },
         {
           "starLevel": 5,
-          "needItems": 16,
-          "gold": 24000000
+          "needItems": 6,
+          "gold": 22500000
         }
       ],
       "items": [
@@ -804,7 +804,7 @@
       "isDisplay": false,
       "displayOrder": 3,
       "wishBonus": 10000,
-      "wishCooldown": 86400,
+      "wishCooldown": 172800,
       "groups": [
         {
           "groupName": "珍品",
@@ -834,13 +834,13 @@
         },
         {
           "starLevel": 4,
-          "needItems": 8,
-          "gold": 20000000
+          "needItems": 5,
+          "gold": 25000000
         },
         {
           "starLevel": 5,
-          "needItems": 16,
-          "gold": 40000000
+          "needItems": 6,
+          "gold": 37500000
         }
       ],
       "items": [
@@ -1062,7 +1062,7 @@
       "isDisplay": false,
       "displayOrder": 4,
       "wishBonus": 10000,
-      "wishCooldown": 86400,
+      "wishCooldown": 172800,
       "groups": [
         {
           "groupName": "天工",
@@ -1092,13 +1092,13 @@
         },
         {
           "starLevel": 4,
-          "needItems": 8,
-          "gold": 100000000
+          "needItems": 5,
+          "gold": 125000000
         },
         {
           "starLevel": 5,
-          "needItems": 16,
-          "gold": 200000000
+          "needItems": 6,
+          "gold": 187500000
         }
       ],
       "items": [
@@ -1323,6 +1323,32 @@
       "score": 0
     },
     {
+      "pedestalId": 610211,
+      "name": "甜心彩碟",
+      "desc": "粉心托底，甜意满满的藏品展台；",
+      "rarity": 2,
+      "rarityName": "稀有",
+      "isDefault": false,
+      "iconFile": "gui/texture/collectDisplayIcon/icon_collect_display_610211.png",
+      "localFile": "34_610211_甜心彩碟.png",
+      "spineRes": "spine/v2/collection_stand/xiyou/610211/610211",
+      "score": 300
+    },
+    {
+      "pedestalId": 610312,
+      "name": "熊有成竹",
+      "desc": "竹筒围台探出熊耳，爪印留痕，竹笋荷花相伴的陈列展台；",
+      "rarity": 3,
+      "rarityName": "珍品",
+      "isDefault": false,
+      "iconFile": "gui/texture/collectDisplayIcon/icon_collect_display_610312.png",
+      "localFile": "34_610312_熊有成竹.png",
+      "spineRes": "spine/v2/collection_stand/zhenpin/610312/610312",
+      "score": 1800
+    }
+  ],
+  "retiredPedestals": [
+    {
       "pedestalId": 610201,
       "name": "旋苔石径",
       "desc": "苔石螺旋，野花漫生的藏品展台；",
@@ -1332,7 +1358,9 @@
       "iconFile": "gui/texture/collectDisplayIcon/icon_collect_display_2.png",
       "localFile": "34_610201_旋苔石径.png",
       "spineRes": "spine/v2/collection_stand/xiyou/610201/610201",
-      "score": 300
+      "score": 300,
+      "retired": true,
+      "retiredNote": "配置表已移除，已获得的仍可正常使用"
     },
     {
       "pedestalId": 610202,
@@ -1344,7 +1372,9 @@
       "iconFile": "gui/texture/collectDisplayIcon/icon_collect_display_3.png",
       "localFile": "34_610202_幸运四叶.png",
       "spineRes": "spine/v2/collection_stand/xiyou/610202/610202",
-      "score": 300
+      "score": 300,
+      "retired": true,
+      "retiredNote": "配置表已移除，已获得的仍可正常使用"
     },
     {
       "pedestalId": 610203,
@@ -1356,7 +1386,9 @@
       "iconFile": "gui/texture/collectDisplayIcon/icon_collect_display_4.png",
       "localFile": "34_610203_蜜酪甜台.png",
       "spineRes": "spine/v2/collection_stand/xiyou/610203/610203",
-      "score": 300
+      "score": 300,
+      "retired": true,
+      "retiredNote": "配置表已移除，已获得的仍可正常使用"
     },
     {
       "pedestalId": 610204,
@@ -1368,7 +1400,9 @@
       "iconFile": "gui/texture/collectDisplayIcon/icon_collect_display_5.png",
       "localFile": "34_610204_花绣绒毯.png",
       "spineRes": "spine/v2/collection_stand/xiyou/610204/610204",
-      "score": 300
+      "score": 300,
+      "retired": true,
+      "retiredNote": "配置表已移除，已获得的仍可正常使用"
     },
     {
       "pedestalId": 610301,
@@ -1380,7 +1414,9 @@
       "iconFile": "gui/texture/collectDisplayIcon/icon_collect_display_8.png",
       "localFile": "34_610301_清荷水榭.png",
       "spineRes": "spine/v2/collection_stand/zhenpin/610301/610301",
-      "score": 1800
+      "score": 1800,
+      "retired": true,
+      "retiredNote": "配置表已移除，已获得的仍可正常使用"
     },
     {
       "pedestalId": 610302,
@@ -1392,7 +1428,9 @@
       "iconFile": "gui/texture/collectDisplayIcon/icon_collect_display_9.png",
       "localFile": "34_610302_星砂浅滩.png",
       "spineRes": "spine/v2/collection_stand/zhenpin/610302/610302",
-      "score": 1800
+      "score": 1800,
+      "retired": true,
+      "retiredNote": "配置表已移除，已获得的仍可正常使用"
     },
     {
       "pedestalId": 610303,
@@ -1404,31 +1442,12 @@
       "iconFile": "gui/texture/collectDisplayIcon/icon_collect_display_10.png",
       "localFile": "34_610303_星絮云团.png",
       "spineRes": "spine/v2/collection_stand/zhenpin/610303/610303",
-      "score": 1800
+      "score": 1800,
+      "retired": true,
+      "retiredNote": "配置表已移除，已获得的仍可正常使用"
     }
   ],
-  "orphanPedestals": [
-    {
-      "pedestalId": 610205,
-      "name": "野趣红砖",
-      "desc": "红砖小台，野花生香的藏品展台；",
-      "rarity": 2,
-      "rarityName": "稀有",
-      "iconFile": "gui/texture/collectDisplayIcon/icon_collect_display_6.png",
-      "localFile": "34_610205_野趣红砖.png",
-      "note": "有道具但展台表未配置（待活动放出）"
-    },
-    {
-      "pedestalId": 610206,
-      "name": "茸爪树墩",
-      "desc": "萌爪留印，树墩小卧榻的藏品展台；",
-      "rarity": 2,
-      "rarityName": "稀有",
-      "iconFile": "gui/texture/collectDisplayIcon/icon_collect_display_7.png",
-      "localFile": "34_610206_茸爪树墩.png",
-      "note": "有道具但展台表未配置（待活动放出）"
-    }
-  ],
+  "orphanPedestals": [],
   "score": {
     "starScores": [
       {
@@ -1593,6 +1612,11 @@
         "level": 22,
         "score": 373800,
         "rewards": null
+      },
+      {
+        "level": 23,
+        "score": 448900,
+        "rewards": null
       }
     ]
   },
@@ -1722,15 +1746,21 @@
       "level": 22,
       "attrId": "蓝晶土地藏品额外产出概率提升",
       "value": 350
+    },
+    {
+      "id": 10023,
+      "level": 23,
+      "attrId": "蓝晶土地经验提升",
+      "value": 250
     }
   ],
   "rule": "{\n  \"uid\": \"ActivityRule\",\n  \"tips\": {\n    \"title\": \"玩法详情\",\n    \"txt\": [\n      {\n        \"img\": \"gui/texture/collect/bigImg/img_collect_rule/spriteFrame\",\n        \"height\": 1065\n      },\n      \"<b>【小贴士】</b><br/>\",\n      \"1、<b>藏品变异：</b>\",\n      \"仅蓝晶土地作物可触发藏品变异，藏品品质随作物品质而定。<br/>\",\n      \"2、<b>藏品展示：</b>\",\n      \"藏品激活后，可放置在场景中展示。<br/>\",\n      \"3、<b>藏品药水：</b>\",\n      \"催化剂作用于未成熟作物，立刻触发藏品变异；催化剂分 4 种品质，需和作物品质匹配才能使用。<br/>\"\n    ]\n  }\n}",
   "summary": {
     "seriesCount": 5,
     "itemCount": 30,
-    "pedestalCount": 8,
-    "scoreLevels": 22,
-    "scoreMax": 373800,
+    "pedestalCount": 3,
+    "scoreLevels": 23,
+    "scoreMax": 448900,
     "rarityNames": [
       "普通",
       "稀有",

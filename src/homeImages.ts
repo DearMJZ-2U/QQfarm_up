@@ -24,14 +24,18 @@ export interface HomeImage {
 
 /** 手动固定（留空 = 完全由数据决定） */
 const PINNED: Record<string, HomeImage> = {
-  // crops: { src: 'seed_images_named/20416_哈哈南瓜_Crop_416_6.png' },
+  // crops: { src: 'seed_images_named/20441_红豆_Crop_441_Seed.png' },
 };
 
 function pick(id: string, resolved: HomeImage | undefined, fallback: HomeImage): HomeImage {
   return PINNED[id] ?? resolved ?? fallback;
 }
 
-/* ── 1. 作物：最新发布批次里第一件有成熟图的作物 ── */
+/* ── 1. 作物：最新发布批次里第一件有种子图的作物 ── */
+// 首页一律用 **Seed 图（种子/单品图标）**，不用成熟阶段图（_6.png）。
+// 种子图是一套统一样式的图标：居中、留白一致、不带土壤，和装扮/藏品/展台的磁贴放在一起才成比例；
+// 成熟图是整株带土的大构图，塞进方形磁贴会顶到边、跟别的小图标明显不搭。
+// seed_mapping.fileName 本身恒为 `_Seed.png`（extract 里保证），这里直接用，别再替换后缀。
 function resolveCrop(): HomeImage | undefined {
   const latest = (releaseBatches as any).latest;
   const batch = ((releaseBatches as any).batches || []).find((b: any) => b.date === latest);
@@ -40,9 +44,7 @@ function resolveCrop(): HomeImage | undefined {
   for (const id of ids) {
     const m = (seedMapping as any[]).find((x) => Number(x.seedId) === id);
     if (!m?.fileName) continue;
-    // 和 CropImage 内部同样的规则：Seed 图换成成熟图（phase 6）
-    const mature = String(m.fileName).replace(/_Seed\.png$/, '_6.png');
-    return { src: `seed_images_named/${mature}` };
+    return { src: `seed_images_named/${m.fileName}` };
   }
   return undefined;
 }
@@ -130,7 +132,8 @@ function resolveRanch(): HomeImage | undefined {
 
 /** 图鉴磁贴配图（key 与 ATLAS_TABS 的 id 对应） */
 export const ATLAS_TILE_IMAGES: Record<string, HomeImage> = {
-  crops: pick('crops', resolveCrop(), { src: 'seed_images_named/20416_哈哈南瓜_Crop_416_6.png' }),
+  // crops 的兜底也用 Seed 图（哈哈南瓜的 Seed 档是完整南瓜，视觉上等于成品，不至于空图）
+  crops: pick('crops', resolveCrop(), { src: 'seed_images_named/20416_哈哈南瓜_Crop_416_Seed.png' }),
   costume: pick('costume', resolveCostume(), { src: 'item_images/17_201011_桂月华庭小屋.png' }),
   collection: pick('collection', resolveCollection(), { src: 'item_images/35_740004_樱舞春歌.png' }),
   pedestal: pick('pedestal', resolvePedestal(), { src: 'item_images/34_610100_默认.png' }),

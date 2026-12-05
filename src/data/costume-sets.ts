@@ -24,7 +24,17 @@ const SET_ALIASES: Record<string, string> = {
   '金穗御景': '金穗至尊',
   '哈哈南瓜塔': '哈哈南瓜',
   '月华宝荷': '枕水听荷',
+  // 远山是 v90（川蜀纪行）新开的装扮大类，默认件与活动件合到同一套展示
+  '默认远山': '远山',
+  '四川远山': '远山',
 };
+
+// 少数「默认件」因为所属大类是本次新开的，抽出来跟活动件并成一套排在前面，
+// 而不是沉到最底下的「默认系列」里（否则玩家根本注意不到多了远山这个类目）。
+const DEFAULT_PROMOTED = new Set(['默认远山']);
+
+// 本次新开的装扮大类 —— 功能分类视图里置顶（无标记的按 SkinTypeCfg 原顺序）
+export const NEW_CATEGORIES = new Set(['远山']);
 
 function canonicalSetName(name: string): string {
   return SET_ALIASES[name] || name;
@@ -49,6 +59,9 @@ function eventOf(item: CostumeItem): string | null {
 
 // 顶级 section 排序键：YYYY-MM(-DD)。仅在「发布序号」相同时作为次级依据。
 const EVENT_DATES: Record<string, string> = {
+  // v90 上线的远山类目放在最前：7 件熊猫汤泉占满首屏，远山若按 release 排会沉到中段看不见
+  '远山': '2026-12-04',
+  '熊猫汤泉': '2026-12',
   '以薯换福': '2026-12',
   '荷风十里蝉初鸣': '2026-06',
   '夏野农家': '2026-05-30',
@@ -154,7 +167,7 @@ export function groupCostumesBySet(
   // Pass 1: 先按 desc 中的【活动名】建立 event -> set 索引。
   // 这让 pass 2 中 desc 缺活动名、但 alias 后能合并到已有活动套的 item 自动归位。
   for (const item of allItems) {
-    if (item.tag === '默认') continue;
+    if (item.tag === '默认' && !DEFAULT_PROMOTED.has(item.name)) continue;
     const event = eventOf(item);
     if (!event) continue;
     const prefix = canonicalSetName(parseBasePrefix(item.name));
@@ -174,7 +187,7 @@ export function groupCostumesBySet(
   };
 
   for (const item of allItems) {
-    if (item.tag === '默认') {
+    if (item.tag === '默认' && !DEFAULT_PROMOTED.has(item.name)) {
       defaultItems.push(item);
       continue;
     }

@@ -4,7 +4,9 @@ import { Box, X, ZoomIn } from 'lucide-react';
 import collectionData from '../data/collection_atlas.json';
 import { RemoteImage, EmptyState, Portal, StatTile, publicUrl } from './shared';
 
-// 藏品展台 —— CollectionPedestal 8 个已配置 + ItemInfo 里 2 个「有道具无配置」（610205/610206）
+// 藏品展台 —— CollectionPedestal 现役 3 个（v90 起）
+// + ItemInfo 里 2 个「有道具无配置」（610205/610206）
+// + 7 个 v90 被配置表移除、但已获得的玩家仍可用的「已下架」展台
 // 展台通过「展台惊喜礼包」抽奖获得（101614，抽出后不放回）
 
 interface Pedestal {
@@ -19,9 +21,13 @@ interface Pedestal {
   spineRes: string;
   score: number;
   note?: string;
+  /** 配置表已移除，但玩家已获得的仍可显示 */
+  retired?: boolean;
+  retiredNote?: string;
 }
 
 const PEDESTALS = (collectionData as any).pedestals as Pedestal[];
+const RETIRED = ((collectionData as any).retiredPedestals || []) as Pedestal[];
 const ORPHANS = (collectionData as any).orphanPedestals as Pedestal[];
 const PEDESTAL_SCORE = (collectionData as any).score?.pedestalScore as number[];
 
@@ -40,11 +46,17 @@ function Card({ p, onOpen }: { p: Pedestal; onOpen: (p: Pedestal) => void; key?:
       <div className="w-full aspect-square rounded-2xl flex items-center justify-center relative overflow-hidden"
         style={{ background: accent.bg }}>
         <RemoteImage urls={[publicUrl(`item_images/${p.localFile}`)]} name={p.name}
-          className="w-[82%] h-[82%]" rounded />
+          className={`w-[82%] h-[82%] ${p.retired ? 'opacity-55 saturate-50' : ''}`} rounded />
         {p.isDefault && (
           <span className="chip absolute top-1.5 left-1.5"
             style={{ fontSize: '0.55rem', padding: '0.05rem 0.4rem', background: 'rgba(255,255,255,.9)', color: 'var(--ink-soft)' }}>
             默认
+          </span>
+        )}
+        {p.retired && (
+          <span className="chip absolute top-1.5 left-1.5"
+            style={{ fontSize: '0.55rem', padding: '0.05rem 0.4rem', background: 'rgba(255,255,255,.92)', color: 'var(--ink-mute)' }}>
+            已下架
           </span>
         )}
         <span className="absolute bottom-1.5 right-1.5 w-5 h-5 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity"
@@ -53,9 +65,9 @@ function Card({ p, onOpen }: { p: Pedestal; onOpen: (p: Pedestal) => void; key?:
         </span>
       </div>
       <div className="px-0.5">
-        <div className="font-bold text-[11px] sm:text-xs text-[var(--ink)] leading-snug line-clamp-1">{p.name}</div>
+        <div className={`font-bold text-[11px] sm:text-xs leading-snug line-clamp-1 ${p.retired ? 'text-[var(--ink-mute)]' : 'text-[var(--ink)]'}`}>{p.name}</div>
         <div className="flex items-center gap-1 mt-0.5">
-          <span className="text-[11px]" style={{ color: accent.deep }}>{p.rarityName}</span>
+          <span className="text-[11px]" style={{ color: p.retired ? 'var(--ink-mute)' : accent.deep }}>{p.rarityName}</span>
           {p.score > 0 && <span className="text-[11px] text-[var(--ink-mute)]">· 评分 {p.score}</span>}
         </div>
       </div>
@@ -70,22 +82,42 @@ export default function PedestalAtlasTab() {
   return (
     <div className="space-y-5 pt-3">
       <header className="page-header">
-        <h2 className="page-header-title">藏品展台 · {all.length} 个</h2>
-        <p className="page-header-subtitle">已配置 {PEDESTALS.length} 个 · 待放出 {ORPHANS.length} 个</p>
+        <h2 className="page-header-title">藏品展台 · {all.length + RETIRED.length} 个</h2>
+        <p className="page-header-subtitle">
+          现役 {PEDESTALS.length} 个
+          {RETIRED.length > 0 && ` · 已下架仍可见 ${RETIRED.length} 个`}
+          {ORPHANS.length > 0 && ` · 待放出 ${ORPHANS.length} 个`}
+        </p>
       </header>
 
       <div className="grid grid-cols-3 gap-2">
-        <StatTile label="可用展台" value={PEDESTALS.length} color="sun" />
-        <StatTile label="待放出" value={ORPHANS.length} color="sky" />
+        <StatTile label="现役展台" value={PEDESTALS.length} color="sun" />
+        <StatTile label="已下架" value={RETIRED.length} color="plum" />
         <StatTile label="默认" value={PEDESTALS.filter(p => p.isDefault).length} color="leaf" />
       </div>
 
       <section>
-        <div className="section-eyebrow mb-3">已配置展台</div>
+        <div className="section-eyebrow mb-3">现役展台</div>
         <div className="grid grid-cols-3 gap-2">
           {PEDESTALS.map(p => <Card key={p.pedestalId} p={p} onOpen={setDetail} />)}
         </div>
       </section>
+
+      {RETIRED.length > 0 && (
+        <section>
+          <div className="flex items-center gap-2 mb-3">
+            <span className="section-eyebrow">已下架 · 仍可见</span>
+            <span className="chip chip-ink" style={{ fontSize: '0.6rem' }}>{RETIRED.length} 个</span>
+          </div>
+          <div className="grid grid-cols-3 gap-2">
+            {RETIRED.map(p => <Card key={p.pedestalId} p={p} onOpen={setDetail} />)}
+          </div>
+          <p className="text-[11px] text-[var(--ink-mute)] mt-2 px-1 leading-relaxed">
+            v90（川蜀纪行）起《CollectionPedestal》配置表只保留 3 个展台，这 {RETIRED.length} 个不再新发；
+            但展台一旦获得即永久可用，<b className="text-[var(--ink-soft)]">仓库里已有的照常显示、评分照常计入</b>。
+          </p>
+        </section>
+      )}
 
       {ORPHANS.length > 0 && (
         <section>
@@ -146,9 +178,16 @@ export default function PedestalAtlasTab() {
                       className="w-32 h-32" rounded />
                   </div>
                   <p className="text-[11px] text-[var(--ink-soft)] leading-relaxed">{detail.desc || '—'}</p>
+                  {detail.retired && (
+                    <p className="text-[11px] leading-relaxed rounded-xl px-2.5 py-2"
+                      style={{ background: 'var(--plum-bg)', color: 'var(--plum-deep)' }}>
+                      已下架：v90 起配置表不再列入，新玩家抽不到；已获得的玩家仍可正常使用与计分。
+                    </p>
+                  )}
                   <div className="flex items-center gap-2 text-[11px]">
                     <span className="chip chip-sun" style={{ fontSize: '0.6rem' }}>评分 +{detail.score}</span>
                     {detail.isDefault && <span className="chip" style={{ fontSize: '0.6rem' }}>默认展台</span>}
+                    {detail.retired && <span className="chip" style={{ fontSize: '0.6rem' }}>已下架</span>}
                     {detail.note && <span className="chip chip-berry" style={{ fontSize: '0.6rem' }}>{detail.note}</span>}
                   </div>
                   {detail.spineRes && (
