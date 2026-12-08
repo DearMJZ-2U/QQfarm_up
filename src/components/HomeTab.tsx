@@ -15,7 +15,7 @@ import collectionData from '../data/collection_atlas.json';
 
 import {
   CropImage, plantAllPhasesMap, plantLastPhaseMap, formatSec,
-  LAND_BUFFS, NO_FERT_PLANT_SPEED, NORMAL_FERT_PLANT_SPEED, calcBestLands,
+  LAND_BUFFS, MAX_LANDS, clampLands, compareSeedNewest, NO_FERT_PLANT_SPEED, NORMAL_FERT_PLANT_SPEED, calcBestLands,
   RemoteImage, goldenAtlasImageUrls, publicUrl, expPerHarvest,
 } from './shared';
 import {
@@ -59,6 +59,8 @@ interface QuickCalcResult {
 }
 
 function runQuickCalc(level: number, totalLands: number): QuickCalcResult | null {
+  // 土地总数只可能是 1–24（农场就 24 块地），超出会虚增种植耗时口径，结果全错
+  totalLands = clampLands(totalLands);
   if (level < 1 || totalLands < 1) return null;
   const seedsList = Array.isArray(seedsData) ? seedsData : (seedsData.rows || []);
   const best = calcBestLands(level, totalLands);
@@ -96,7 +98,11 @@ function runQuickCalc(level: number, totalLands: number): QuickCalcResult | null
       const cycleFert = landGrowTimeFert + plantSecFert;
       expPerHourFert += (count * totalExp * buff.exp / cycleFert) * 3600;
     }
-    if (expPerHourFert > bestExp) {
+    // 数值相同时取发布更新的种子（老内测种子不当代表）
+    const better = !bestRow
+      || expPerHourFert > bestExp + 1e-9
+      || (Math.abs(expPerHourFert - bestExp) <= 1e-9 && compareSeedNewest(bestRow, s) > 0);
+    if (better) {
       bestExp = expPerHourFert;
       const landGrowTimeSec = growTimeSec + (seasons - 1) * lastPhaseSec;
       let expPerHourNoFert = 0;
@@ -311,13 +317,18 @@ export default function HomeTab({ onNavigate }: Props) {
                     />
                   </label>
                   <label className="block">
-                    <span className="block text-[12px] font-medium text-[var(--text-tertiary)] mb-1">土地总数</span>
+                    <span className="block text-[12px] font-medium text-[var(--text-tertiary)] mb-1">
+                      土地总数
+                      <span className="ml-1 text-[10px] font-normal text-[var(--ink-mute)]">最多 {MAX_LANDS}</span>
+                    </span>
                     <input
                       type="number"
                       value={lands}
                       min={1}
-                      max={24}
-                      onChange={(e) => setLands(Number(e.target.value) || 0)}
+                      max={MAX_LANDS}
+                      step={1}
+                      onChange={(e) => setLands(clampLands(Number(e.target.value) || 0))}
+                      onBlur={() => setLands(v => (v >= 1 ? clampLands(v) : MAX_LANDS))}
                       className="h-10 w-full rounded-[8px] px-2.5 text-center bg-[var(--surface)] border border-[var(--border)] font-mono text-[15px] font-semibold tabular-nums outline-none focus:border-[var(--primary)]"
                     />
                   </label>

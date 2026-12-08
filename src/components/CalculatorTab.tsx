@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, Trophy, Zap, Coins, Clock, TrendingUp, EyeOff } from 'lucide-react';
 import seedsData from '../data/seeds.json';
 import fruitPricesData from '../data/fruit_prices.json';
-import { CropImage, plantAllPhasesMap, plantSeason2SecMap, plantSeason2PhasesMap, formatSec, LAND_BUFFS, NO_FERT_PLANT_SPEED, NORMAL_FERT_PLANT_SPEED, calcBestLands, EmptyState, ToggleCard, Portal, expPerHarvest, fruitPerHarvest } from './shared';
+import { CropImage, plantAllPhasesMap, plantSeason2SecMap, plantSeason2PhasesMap, formatSec, LAND_BUFFS, MAX_LANDS, clampLands, compareSeedNewest, LATEST_SEED_IDS, NO_FERT_PLANT_SPEED, NORMAL_FERT_PLANT_SPEED, calcBestLands, EmptyState, ToggleCard, Portal, expPerHarvest, fruitPerHarvest } from './shared';
 import { SegmentedTabs } from './ui';
 
 // 果实商人收购单价（金币），来自 scripts/patch_seed_revenue.mjs。
@@ -34,7 +34,7 @@ const FERT_LABEL: Record<string, string> = { none: '不施肥', normal: '常规�
 
 export default function CalculatorTab() {
   const [level, setLevel] = useState<number | ''>(70);
-  const [totalLands, setTotalLands] = useState<number | ''>(24);
+  const [totalLands, setTotalLands] = useState<number | ''>(MAX_LANDS);
   const [redLands, setRedLands] = useState<number | ''>(0);
   const [blackLands, setBlackLands] = useState<number | ''>(0);
   const [goldLands, setGoldLands] = useState<number | ''>(0);
@@ -53,12 +53,16 @@ export default function CalculatorTab() {
   const [groupSame, setGroupSame] = useState(true);
   const [groupModal, setGroupModal] = useState<{ title: string; value: number; rows: any[] } | null>(null);
 
+  // 土地总数只可能是 1–24（农场就 24 块地）。输入层已经 clamp，这里再兜一层，
+  // 避免历史 state / 手动赋值绕过，导致产出按 12399 块地算。
+  const totalLandsSafe = typeof totalLands === 'number' ? clampLands(totalLands) : 0;
+
   // 按当前等级自动配置土地（红 Lv28+/黑 Lv40+/金 Lv58+/紫 Lv90+）
   // 仅在非理想模式下生效；用户仍可手动调整
   React.useEffect(() => {
     if (idealMode) return;
     const lv = typeof level === 'number' ? level : 0;
-    const tot = typeof totalLands === 'number' ? totalLands : 0;
+    const tot = totalLandsSafe;
     if (tot <= 0) return;
     const best = calcBestLands(lv, tot);
     setRedLands(best.red);
@@ -70,7 +74,7 @@ export default function CalculatorTab() {
 
   const calculatedRows = useMemo(() => {
     const currentLevel = typeof level === 'number' ? level : 1;
-    const curTotal = typeof totalLands === 'number' ? totalLands : 0;
+    const curTotal = totalLandsSafe;
 
     let actualNormal: number, actualRed: number, actualBlack: number, actualGold: number, actualPurple: number, actualBlue: number;
     if (idealMode) {
@@ -180,7 +184,11 @@ export default function CalculatorTab() {
     return rows;
   }, [level, totalLands, redLands, blackLands, goldLands, purpleLands, blueLands, fertMode, idealMode, hideSpecial, countSeedCost]);
 
-  const sortedFert = [...calculatedRows].sort((a, b) => target === 'exp' ? b.expPerHourFert - a.expPerHourFert : b.goldPerHourFert - a.goldPerHourFert);
+  const sortedFert = [...calculatedRows].sort((a, b) => {
+    const d = target === 'exp' ? b.expPerHourFert - a.expPerHourFert : b.goldPerHourFert - a.goldPerHourFert;
+    // 数值相同时让发布更新的种子排前面（老的内测/已下架种子不再占榜首）
+    return d !== 0 ? d : compareSeedNewest(a, b);
+  });
   const bestFert = sortedFert[0];
 
   // 按「每小时收益 + 周期 + 季数」把完全同数值的作物并成一组（组内保持排序）
@@ -199,11 +207,13 @@ export default function CalculatorTab() {
       }
       g.rows.push(r);
     }
+    // 组内按「发布新→旧」重排，rows[0] 就是榜单上显示的那个代表
+    for (const g of out) g.rows.sort(compareSeedNewest);
     return out;
   }, [sortedFert, target, groupSame]);
 
   const getRemaining = (type: string) => {
-    const total = typeof totalLands === 'number' ? totalLands : 0;
+    const total = totalLandsSafe;
     const used = (typeof redLands === 'number' ? redLands : 0) + (typeof blackLands === 'number' ? blackLands : 0) + (typeof goldLands === 'number' ? goldLands : 0) + (typeof purpleLands === 'number' ? purpleLands : 0) + (typeof blueLands === 'number' ? blueLands : 0);
     if (type === 'normal') return Math.max(0, total - used);
     const vals: Record<string, number | ''> = { red: redLands, black: blackLands, gold: goldLands, purple: purpleLands, blue: blueLands };
@@ -290,11 +300,18 @@ export default function CalculatorTab() {
           <div>
             <label className="block text-[12px] font-medium text-[var(--text-tertiary)] mb-1">
               土地总数
+              <span className="ml-1 text-[10px] font-normal text-[var(--ink-mute)]">最多 {MAX_LANDS}</span>
             </label>
             <input type="number" value={totalLands}
-              onChange={e => setTotalLands(e.target.value === '' ? '' : Number(e.target.value))}
+              onChange={e => {
+                const raw = e.target.value;
+                if (raw === '') { setTotalLands(''); return; }
+                // 硬上限：农场只有 24 块地，超出直接夹回 24，不让虚高数字进计算
+                setTotalLands(clampLands(Number(raw)));
+              }}
+              onBlur={() => { if (totalLands === '') setTotalLands(MAX_LANDS); }}
               className="input-pop text-center"
-              min={1} max={24} />
+              min={1} max={MAX_LANDS} step={1} />
           </div>
 
           {/* Target */}
@@ -365,7 +382,7 @@ export default function CalculatorTab() {
             <div className="flex items-center justify-between mb-3 px-1">
               <div className="section-eyebrow">土地配置</div>
               <div className="text-[11px] font-mono text-[var(--ink-mute)] tnum">
-                已分配 {(typeof redLands === 'number' ? redLands : 0) + (typeof blackLands === 'number' ? blackLands : 0) + (typeof goldLands === 'number' ? goldLands : 0) + (typeof purpleLands === 'number' ? purpleLands : 0) + (typeof blueLands === 'number' ? blueLands : 0)} / {typeof totalLands === 'number' ? totalLands : 0}
+                已分配 {(typeof redLands === 'number' ? redLands : 0) + (typeof blackLands === 'number' ? blackLands : 0) + (typeof goldLands === 'number' ? goldLands : 0) + (typeof purpleLands === 'number' ? purpleLands : 0) + (typeof blueLands === 'number' ? blueLands : 0)} / {totalLandsSafe}
               </div>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-2.5">
@@ -396,7 +413,7 @@ export default function CalculatorTab() {
                         className="w-full bg-transparent font-mono tnum text-2xl sm:text-3xl font-bold text-[var(--ink)] outline-none placeholder:text-[var(--ink-mute)]/40 mt-1"
                         onChange={e => {
                           const val = e.target.value === '' ? '' : Number(e.target.value);
-                          const curTotal = typeof totalLands === 'number' ? totalLands : 0;
+                          const curTotal = totalLandsSafe;
                           const others = { red: redLands, black: blackLands, gold: goldLands, purple: purpleLands, blue: blueLands };
                           const otherSum = Object.entries(others).filter(([k]) => k !== li.key).reduce((a: number, [_, v]) => a + (typeof v === 'number' ? v : 0), 0);
                           const max = Math.max(0, curTotal - otherSum);
@@ -580,6 +597,13 @@ export default function CalculatorTab() {
                                   )}
                                 </div>
                                 <div className="flex items-center gap-1.5 min-w-0 overflow-hidden whitespace-nowrap">
+                                  {LATEST_SEED_IDS.has(Number(row.seedId)) && (
+                                    <span className="text-[11px] font-bold px-1.5 py-px rounded-full flex-shrink-0"
+                                      title="本次更新（最新一批）新增的种子"
+                                      style={{ background: 'var(--leaf-bg)', color: 'var(--leaf-deep)' }}>
+                                      新
+                                    </span>
+                                  )}
                                   {(row as any).isSpecial && (
                                     <span className="text-[11px] font-bold px-1.5 py-px rounded-full"
                                       style={{ background: 'var(--berry-bg)', color: 'var(--berry-deep)' }}>
@@ -658,7 +682,13 @@ export default function CalculatorTab() {
                   style={{ background: 'var(--bg-2)' }}>
                   <CropImage seedId={r.seedId} name={r.name} size={26} />
                   <div className="min-w-0">
-                    <div className="text-[11px] font-bold text-[var(--ink)] truncate">{r.name}</div>
+                    <div className="text-[11px] font-bold text-[var(--ink)] truncate">
+                      {r.name}
+                      {LATEST_SEED_IDS.has(Number(r.seedId)) && (
+                        <span className="ml-1 text-[9px] font-bold px-1 rounded-full align-middle"
+                          style={{ background: 'var(--leaf-bg)', color: 'var(--leaf-deep)' }}>新</span>
+                      )}
+                    </div>
                     <div className="text-[10px] text-[var(--ink-mute)]">
                       {r.isSpecial ? '活动' : `Lv${r.requiredLevel}`}{r.seasons > 1 ? ` · ${r.seasons} 季` : ''}
                     </div>

@@ -4,6 +4,7 @@ import { Leaf, ArrowRight } from 'lucide-react';
 import seedMapping from '../data/seed_mapping.json';
 import plantData from '../data/Plant.json';
 import itemsData from '../data/items.json';
+import releaseBatches from '../data/release_batches.json';
 import costumeData from '../data/costume_atlas.json';
 import landsData from '../data/lands_atlas.json';
 import mutationData from '../data/mutation_atlas.json';
@@ -48,6 +49,42 @@ function getCropNum(seedId: number): number {
 function getSeedName(seedId: number): string {
   return seedNameMap[seedId] || '';
 }
+
+// ── 种子「新旧」排序 ───────────────────────────────────
+// items.json 种子分类的 releaseOrder 是发布日期（YYYYMMDD），0 = 最早那批（没有日期）。
+// 排行榜「同值合并」选代表行、清单排序都按这个走：新的在前，避免一屏全是内测/已下架的老种子。
+const SEED_RELEASE_ORDER: Record<number, number> = (() => {
+  const out: Record<number, number> = {};
+  const cat = ((itemsData as any).categories || []).find((c: any) => c.name === '种子');
+  for (const it of cat?.items || []) out[Number(it.id)] = Number(it.releaseOrder) || 0;
+  return out;
+})();
+
+/** 发布期数：YYYYMMDD；0 表示无发布记录（最早） */
+export function seedReleaseOrder(seedId: number): number {
+  return SEED_RELEASE_ORDER[Number(seedId)] || 0;
+}
+
+/**
+ * 「更新的种子优先」比较器（返回值 >0 表示 a 该排后面）：
+ *   1) 有发布日期的新的在前
+ *   2) 同期发布时，常驻（可在商店买）排在活动限定前，避免过期活动种子占位
+ *   3) 最后 seedId 大的在前（新 id 一般是后加的）
+ */
+export function compareSeedNewest(a: any, b: any): number {
+  const oa = seedReleaseOrder(a.seedId), ob = seedReleaseOrder(b.seedId);
+  if (oa !== ob) return ob - oa;
+  const ea = a.specialReason === '活动限定' ? 1 : 0;
+  const eb = b.specialReason === '活动限定' ? 1 : 0;
+  if (ea !== eb) return ea - eb;
+  return Number(b.seedId) - Number(a.seedId);
+}
+
+/** 最新一批发布（release_batches.latest）的种子 id，用于榜单打「新」标 */
+export const LATEST_SEED_IDS: Set<number> = new Set(
+  (((releaseBatches as any).batches || [])
+    .find((b: any) => b.date === (releaseBatches as any).latest)?.seedIds || []).map(Number)
+);
 
 // ── 通用多级图片组件 ────────────────────────────────────
 
@@ -494,6 +531,15 @@ export function saveExpLevel(v: number) {
   try { localStorage.setItem(EXP_LV_KEY, String(v)); } catch { /* ignore */ }
 }
 
+// ── 土地总数硬上限 ─────────────────────────────────────────
+// 农场一共只有 24 块地（Land.json 1-24），任何超过 24 的输入都没有配置依据，
+// 会直接把产出/经验按倍率放大，算出来的数全是错的。所有入口统一用这个常量。
+export const MAX_LANDS = 24;
+export function clampLands(v: number): number {
+  if (!Number.isFinite(v)) return 0;
+  return Math.min(Math.max(Math.floor(v), 0), MAX_LANDS);
+}
+
 // ── 按等级算出该等级下应配置的土地数量 ─────────────────────
 // 基于 lands_atlas.json 中每块地的实际升级等级表（plot 1-24）：
 //   红 Lv28-57 · 黑 Lv40-69 · 金 Lv58-87 · 紫 Lv90-159
@@ -510,7 +556,7 @@ export function calcBestLands(level: number, total: number) {
     { key: 'red',    type: '红土地' },
   ];
   const counts = { normal: 0, red: 0, black: 0, gold: 0, purple: 0, blue: 0 };
-  const max = Math.min(total, 24);
+  const max = Math.min(clampLands(total), MAX_LANDS);
   for (let i = 0; i < max; i++) {
     const plot = upgrades[i];
     if (!plot) { counts.normal++; continue; }
