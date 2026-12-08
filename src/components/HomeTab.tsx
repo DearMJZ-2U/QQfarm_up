@@ -16,7 +16,7 @@ import collectionData from '../data/collection_atlas.json';
 import {
   CropImage, plantAllPhasesMap, plantLastPhaseMap, formatSec,
   LAND_BUFFS, NO_FERT_PLANT_SPEED, NORMAL_FERT_PLANT_SPEED, calcBestLands,
-  RemoteImage, goldenAtlasImageUrls, publicUrl,
+  RemoteImage, goldenAtlasImageUrls, publicUrl, expPerHarvest,
 } from './shared';
 import {
   Card, Chip, FitImage, Icon, RowCard, SectionHeader, SegmentedTabs, StatTile, Tile,
@@ -77,6 +77,9 @@ function runQuickCalc(level: number, totalLands: number): QuickCalcResult | null
   let bestRow: any = null;
   let bestExp = -1;
   for (const s of seedsList) {
+    // 首页速算只推「常驻可买」作物：活动限定/无购买入口的特殊种子跳过，
+    // 否则修好经验曲线后榜单会被活动种子占据（口径与计算器「屏蔽特殊作物」一致）。
+    if ((s as any).isSpecial) continue;
     if (s.requiredLevel > level) continue;
     const seedId = s.seedId;
     const growTimeSec = s.growTimeSec;
@@ -85,7 +88,7 @@ function runQuickCalc(level: number, totalLands: number): QuickCalcResult | null
     const reduceSecFirst = longestPhase(seedId);
     const reduceSecSecond = seasons >= 2 ? longestPhase(seedId) : 0;
     const totalGrowTimeFert = Math.max(1, growTimeSec - reduceSecFirst) + (seasons - 1) * Math.max(1, lastPhaseSec - reduceSecSecond);
-    const totalExp = s.exp * seasons;
+    const totalExp = expPerHarvest(s, level) * seasons;
     let expPerHourFert = 0;
     for (const { count, buff } of landCounts) {
       if (count <= 0) continue;

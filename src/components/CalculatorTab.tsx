@@ -1,9 +1,9 @@
 import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sparkles, Trophy, Zap, Coins, Clock, TrendingUp, Wand2, FlaskConical, Repeat2, EyeOff } from 'lucide-react';
+import { Sparkles, Trophy, Zap, Coins, Clock, TrendingUp, EyeOff } from 'lucide-react';
 import seedsData from '../data/seeds.json';
 import fruitPricesData from '../data/fruit_prices.json';
-import { CropImage, plantAllPhasesMap, plantSeason2SecMap, plantSeason2PhasesMap, formatSec, LAND_BUFFS, NO_FERT_PLANT_SPEED, NORMAL_FERT_PLANT_SPEED, calcBestLands, EmptyState, ToggleCard } from './shared';
+import { CropImage, plantAllPhasesMap, plantSeason2SecMap, plantSeason2PhasesMap, formatSec, LAND_BUFFS, NO_FERT_PLANT_SPEED, NORMAL_FERT_PLANT_SPEED, calcBestLands, EmptyState, ToggleCard, Portal, expPerHarvest, fruitPerHarvest } from './shared';
 import { SegmentedTabs } from './ui';
 
 // 果实商人收购单价（金币），来自 scripts/patch_seed_revenue.mjs。
@@ -25,12 +25,12 @@ const RANK_COLORS = [
 
 // 开关卡的图标：与 emoji 一一对应，换成线性图标保持全站一致
 const TOGGLE_ICONS: Record<string, any> = {
-  smartFert: FlaskConical,
   idealMode: Sparkles,
-  secondSeasonFert: Repeat2,
   hideSpecial: EyeOff,
   countSeedCost: Coins,
 };
+
+const FERT_LABEL: Record<string, string> = { none: '不施肥', normal: '常规施肥', smart: '智能施肥' };
 
 export default function CalculatorTab() {
   const [level, setLevel] = useState<number | ''>(70);
@@ -41,13 +41,17 @@ export default function CalculatorTab() {
   const [purpleLands, setPurpleLands] = useState<number | ''>(0);
   // 2026-10-31：蓝晶土地（Lv125 起可升，产出 +400% / 经验 +30% / 变异 +125%）
   const [blueLands, setBlueLands] = useState<number | ''>(0);
-  const [smartFert, setSmartFert] = useState(true);
+  // 施肥方式三档：不施肥 / 常规施肥 / 智能施肥（智能 = 跳过长阶段，收益最高但耗肥）
+  const [fertMode, setFertMode] = useState<'none' | 'normal' | 'smart'>('smart');
   const [idealMode, setIdealMode] = useState(false);
-  const [secondSeasonFert, setSecondSeasonFert] = useState(true);
   const [hideSpecial, setHideSpecial] = useState(false);
   const [target, setTarget] = useState<'exp' | 'gold'>('exp');
   // 金币口径：扣掉买种子的成本 = 净收益；关掉 = 毛收益（种子为活动赠送/自留时适用）
   const [countSeedCost, setCountSeedCost] = useState(true);
+  // 同数值合并：珍品/稀有一大批作物参数完全相同（同样的经验/产量/周期），
+  // 不合并的话榜单前 20 会被 30 个一模一样的「孔雀草/萱草/紫薇…」占满。
+  const [groupSame, setGroupSame] = useState(true);
+  const [groupModal, setGroupModal] = useState<{ title: string; value: number; rows: any[] } | null>(null);
 
   // 按当前等级自动配置土地（红 Lv28+/黑 Lv40+/金 Lv58+/紫 Lv90+）
   // 仅在非理想模式下生效；用户仍可手动调整
@@ -97,6 +101,9 @@ export default function CalculatorTab() {
 
     const plantSecNoFert = idealMode ? 0 : currentLands / NO_FERT_PLANT_SPEED;
     const plantSecFert = idealMode ? 0 : currentLands / NORMAL_FERT_PLANT_SPEED;
+    // 三档施肥：不施肥（周期全量 + 种植慢）/ 常规施肥（每季减一个阶段）/ 智能施肥（减最长阶段）
+    const fertilizing = fertMode !== 'none';
+    const plantSec = fertilizing ? plantSecFert : plantSecNoFert;
     const seedsList = Array.isArray(seedsData) ? seedsData : (seedsData.rows || []);
 
     const landCounts = [
@@ -126,20 +133,27 @@ export default function CalculatorTab() {
       const season2Sec = hasSeasons ? (plantSeason2SecMap[seedId] || 0) : 0;
       const season2Phases = plantSeason2PhasesMap[seedId] || [0];
 
-      // 智能施肥：第一季跳过耗时最长的阶段；第二季只有两段，跳过其中较长的一段。
-      const reduceSecFirst = smartFert ? longestPhase(seedId) : (plantAllPhasesMap[seedId]?.[0] || 0);
-      const reduceSecSecond = (hasSeasons && secondSeasonFert && smartFert)
-        ? Math.max(...season2Phases)
+      // 施肥口径：
+      //   不施肥   → 不减任何阶段，种植/收获操作按「不施肥」速度
+      //   常规施肥 → 每季减掉第一个阶段（第二季两段里减第一段）
+      //   智能施肥 → 第一季减耗时最长的阶段；第二季只有两段，减较长的那段
+      const reduceSecFirst = fertMode === 'none'
+        ? 0
+        : fertMode === 'smart' ? longestPhase(seedId) : (plantAllPhasesMap[seedId]?.[0] || 0);
+      const reduceSecSecond = (hasSeasons && fertilizing && (typeof level === 'number' ? level >= 60 : true))
+        ? (fertMode === 'smart' ? Math.max(...season2Phases) : (season2Phases[0] || 0))
         : 0;
 
       const totalGrowTimeSec = growTimeSec + (seasons - 1) * season2Sec;
+
       const totalGrowTimeFert = Math.max(1, growTimeSec - reduceSecFirst)
         + (seasons - 1) * Math.max(1, season2Sec - reduceSecSecond);
-      const totalExp = s.exp * seasons;              // 每季经验相同
+      const totalExp = expPerHarvest(s, currentLevel) * seasons;  // 每季经验相同；特殊种子按 exp_root 曲线还原
       // 金币：果实商人收购价 × 每季产量 × 季数；再按开关扣一次种子成本。
       const fruitPrice = FRUIT_PRICES[String((s as any).fruitId)] || 0;
       // 活动果实（奶茶季、红包等）不可售卖或非金币结算，其金币收益按 0 计，不能回退到种子价。
-      const revenuePerSeason = fruitPrice * ((s as any).fruitCount || 0);
+      // 产量同样随等级成长（fruit_root，红薯 Lv177 = 611 个而非配置里的 48）。
+      const revenuePerSeason = fruitPrice * fruitPerHarvest(s, currentLevel);
       const totalGoldGross = revenuePerSeason * seasons;   // 毛收入（未扣成本）
       // 种子成本每块地每周期各扣一次，不能跟着土地的产出加成一起放大。
       const seedCost = countSeedCost ? s.price : 0;
@@ -150,7 +164,8 @@ export default function CalculatorTab() {
         const landGrowTimeSec = totalGrowTimeSec * buff.time;
         const landGrowTimeFert = totalGrowTimeFert * buff.time;
         const cycleNoFert = landGrowTimeSec + plantSecNoFert;
-        const cycleFert = landGrowTimeFert + plantSecFert;
+        // 当前施肥方式下的周期（不施肥时与 cycleNoFert 相同）
+        const cycleFert = landGrowTimeFert + plantSec;
         expPerHourNoFert += (count * totalExp * buff.exp / cycleNoFert) * 3600;
         expPerHourFert += (count * totalExp * buff.exp / cycleFert) * 3600;
         // 土地产出加成只作用于果实收入；种子成本按每块地原价扣一次。
@@ -163,10 +178,29 @@ export default function CalculatorTab() {
       rows.push({ ...s, growTimeFert: totalGrowTimeFert, growTimeFertStr: seasons > 1 ? `${formatSec(totalGrowTimeFert)} (共${seasons}季)` : formatSec(totalGrowTimeFert), growTimeStr: totalGrowTimeStr, expPerHourNoFert, expPerHourFert, goldPerHourNoFert, goldPerHourFert, gainPercent });
     }
     return rows;
-  }, [level, totalLands, redLands, blackLands, goldLands, purpleLands, blueLands, smartFert, idealMode, secondSeasonFert, hideSpecial, countSeedCost]);
+  }, [level, totalLands, redLands, blackLands, goldLands, purpleLands, blueLands, fertMode, idealMode, hideSpecial, countSeedCost]);
 
   const sortedFert = [...calculatedRows].sort((a, b) => target === 'exp' ? b.expPerHourFert - a.expPerHourFert : b.goldPerHourFert - a.goldPerHourFert);
   const bestFert = sortedFert[0];
+
+  // 按「每小时收益 + 周期 + 季数」把完全同数值的作物并成一组（组内保持排序）
+  const rankRows = useMemo(() => {
+    const field = target === 'exp' ? 'expPerHourFert' : 'goldPerHourFert';
+    if (!groupSame) return sortedFert.map(r => ({ sig: `s${r.seedId}`, value: Number(r[field]) || 0, rows: [r] }));
+    const out: Array<{ sig: string; value: number; rows: any[] }> = [];
+    const bySig = new Map<string, { sig: string; value: number; rows: any[] }>();
+    for (const r of sortedFert) {
+      const sig = `${Math.round(r[field])}|${Math.round(r.growTimeFert)}|${r.seasons}`;
+      let g = bySig.get(sig);
+      if (!g) {
+        g = { sig, value: Number(r[field]) || 0, rows: [] };
+        bySig.set(sig, g);
+        out.push(g);
+      }
+      g.rows.push(r);
+    }
+    return out;
+  }, [sortedFert, target, groupSame]);
 
   const getRemaining = (type: string) => {
     const total = typeof totalLands === 'number' ? totalLands : 0;
@@ -195,18 +229,6 @@ export default function CalculatorTab() {
 
   const toggles = [
     {
-      id: 'smartFert',
-      checked: smartFert,
-      onChange: (v: boolean) => setSmartFert(v),
-      disabled: false,
-      emoji: '🧪',
-      label: '智能施肥',
-      hint: smartFert
-        ? '自动选择耗时最长的生长阶段施肥，最大化缩短周期'
-        : '关闭后固定施肥第一阶段',
-      color: 'leaf' as const,
-    },
-    {
       id: 'idealMode',
       checked: idealMode,
       onChange: (v: boolean) => setIdealMode(v),
@@ -217,22 +239,6 @@ export default function CalculatorTab() {
         ? '忽略种植与施肥操作耗时，仅计算纯生长时间'
         : '计算包含种植和施肥的操作耗时',
       color: 'sun' as const,
-    },
-    {
-      id: 'secondSeasonFert',
-      checked: secondSeasonFert && smartFert && typeof level === 'number' && level >= 60,
-      onChange: (v: boolean) => setSecondSeasonFert(v),
-      disabled: !smartFert || (typeof level === 'number' && level < 60),
-      emoji: '🔄',
-      label: '第二季施肥',
-      hint: secondSeasonFert && smartFert && typeof level === 'number' && level >= 60
-        ? '第二季共两阶段，跳过其中较长的一段'
-        : typeof level === 'number' && level < 60
-          ? '需 Lv60+ 解锁双季作物'
-          : !smartFert
-            ? '需先开启智能施肥'
-            : '第二季两阶段中跳过较长的一段',
-      color: 'sky' as const,
     },
     {
       id: 'hideSpecial',
@@ -308,8 +314,32 @@ export default function CalculatorTab() {
           </div>
         </div>
 
+        {/* 施肥方式：三档 */}
+        <div>
+          <label className="block text-[12px] font-medium text-[var(--text-tertiary)] mb-1">
+            施肥方式
+          </label>
+          <SegmentedTabs
+            items={[
+              { id: 'none', label: '不施肥' },
+              { id: 'normal', label: '常规施肥' },
+              { id: 'smart', label: '智能施肥' },
+            ]}
+            value={fertMode}
+            onChange={(id) => setFertMode(id as 'none' | 'normal' | 'smart')}
+            full
+          />
+          <p className="text-[11px] text-[var(--ink-mute)] mt-1.5 leading-relaxed">
+            {fertMode === 'none'
+              ? '不施肥：周期全量，种植/收获操作按不施肥速度（最慢但零化肥）'
+              : fertMode === 'normal'
+                ? '常规施肥：每季减掉第一个生长阶段（双季作物的第二季同理）'
+                : '智能施肥：第一季减耗时最长的阶段；第二季减两段里较长的那段（化肥消耗最大）'}
+          </p>
+        </div>
+
         {/* Toggles */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 sm:gap-2.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-2.5">
           {toggles.map(t => (
             <ToggleCard
               key={t.id}
@@ -396,7 +426,7 @@ export default function CalculatorTab() {
                 <Trophy size={13} strokeWidth={1.5} />
               </span>
               <span className="text-[12px] font-semibold text-[var(--text-tertiary)]">
-                最佳推荐 · {smartFert ? '智能施肥' : '自然生长'}
+                最佳推荐 · {FERT_LABEL[fertMode]}
               </span>
             </div>
 
@@ -454,9 +484,9 @@ export default function CalculatorTab() {
             transition={{ duration: 0.35, delay: 0.15 }}
             className="sticker-lg overflow-hidden">
 
-            <div className="flex items-center justify-between px-5 py-3.5"
+            <div className="flex items-center justify-between gap-2 flex-wrap px-5 py-3.5"
               style={{ background: 'var(--bg-2)', borderBottom: '1.5px solid var(--line)' }}>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <span className="text-base">🏆</span>
                 <span className="font-display text-base font-bold text-[var(--ink)]">
                   {target === 'exp' ? '经验天梯榜' : '金币天梯榜'}
@@ -473,17 +503,31 @@ export default function CalculatorTab() {
                   </span>
                 )}
               </div>
-              <span className="text-[11px] font-mono text-[var(--ink-mute)]">共 {sortedFert.length}</span>
+              <span className="flex items-center gap-2 ml-auto">
+                <button type="button"
+                  onClick={() => { setGroupSame(v => !v); setGroupModal(null); }}
+                  className="text-[11px] px-2 py-0.5 rounded-full"
+                  style={{
+                    background: groupSame ? 'var(--leaf-bg)' : 'var(--surface)',
+                    color: groupSame ? 'var(--leaf-deep)' : 'var(--ink-mute)',
+                    border: `1px solid ${groupSame ? 'var(--leaf)' : 'var(--line)'}`,
+                  }}>
+                  {groupSame ? '同值合并' : '按种展开'}
+                </button>
+                <span className="text-[11px] font-mono text-[var(--ink-mute)] whitespace-nowrap">
+                  共 {sortedFert.length} 种{groupSame ? ` · ${rankRows.length} 组` : ''}
+                </span>
+              </span>
             </div>
 
             <div className="overflow-x-auto">
               <table className="table-clean table-fixed">
                 <colgroup>
-                  <col className="w-14" />
+                  <col className="w-11" />
                   <col />
-                  <col className="w-20" />
-                  <col className="w-28 hidden sm:table-column" />
-                  <col className="w-28" />
+                  <col className="w-14" />
+                  <col className="w-24 hidden sm:table-column" />
+                  <col className="w-24" />
                 </colgroup>
                 <thead>
                   <tr>
@@ -495,54 +539,77 @@ export default function CalculatorTab() {
                   </tr>
                 </thead>
                 <tbody>
-                  {sortedFert.slice(0, 20).map((row, i) => {
+                  {rankRows.slice(0, 20).map((g, i) => {
+                    const row = g.rows[0];
+                    const multi = g.rows.length > 1;
                     const rank = RANK_COLORS[i];
+                    const lvOf = (r: any) => (r.isSpecial ? '活动' : `Lv${r.requiredLevel}`);
+                    const lvText = multi
+                      ? (row.isSpecial ? '活动' : (() => {
+                          const lvs = g.rows.map((r: any) => Number(r.requiredLevel) || 0).filter((x: number) => x > 0);
+                          return lvs.length ? `Lv${Math.min(...lvs)}~${Math.max(...lvs)}` : '活动';
+                        })())
+                      : lvOf(row);
                     return (
-                      <tr key={row.seedId} className="group">
-                        <td className="text-center">
-                          {rank ? (
-                            <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs mx-auto"
-                              style={{ background: rank.bg }}>
-                              <span>{rank.medal}</span>
-                            </div>
-                          ) : (
-                            <div className="w-7 h-7 rounded-full flex items-center justify-center font-mono font-bold text-xs text-[var(--ink-mute)] mx-auto"
-                              style={{ background: 'var(--bg-2)' }}>
-                              {i + 1}
-                            </div>
-                          )}
-                        </td>
-                        <td>
-                          <div className="flex items-center gap-2.5 min-w-0">
-                            <CropImage seedId={row.seedId} name={row.name} size={44} />
-                            <div className="min-w-0">
-                              <div className="font-bold text-sm text-[var(--ink)] leading-tight truncate">{row.name}</div>
-                              <div className="flex items-center gap-1.5">
-                                {(row as any).isSpecial && (
-                                  <span className="text-[11px] font-bold px-1.5 py-px rounded-full"
-                                    style={{ background: 'var(--berry-bg)', color: 'var(--berry-deep)' }}>
-                                    特殊
+                      <tr key={g.sig} className={multi ? 'group cursor-pointer' : 'group'}
+                        onClick={multi ? () => setGroupModal({ title: row.name, value: g.value, rows: g.rows }) : undefined}>
+                          <td className="text-center">
+                            {rank ? (
+                              <div className="w-7 h-7 rounded-full flex items-center justify-center text-xs mx-auto"
+                                style={{ background: rank.bg }}>
+                                <span>{rank.medal}</span>
+                              </div>
+                            ) : (
+                              <div className="w-7 h-7 rounded-full flex items-center justify-center font-mono font-bold text-xs text-[var(--ink-mute)] mx-auto"
+                                style={{ background: 'var(--bg-2)' }}>
+                                {i + 1}
+                              </div>
+                            )}
+                          </td>
+                          <td>
+                            <div className="flex items-center gap-2 min-w-0">
+                              <CropImage seedId={row.seedId} name={row.name} size={40} />
+                              <div className="min-w-0 flex-1">
+                                <div className="flex items-center gap-1 min-w-0">
+                                  <span className="font-bold text-sm text-[var(--ink)] leading-tight truncate flex-1 min-w-0"
+                                    title={multi ? g.rows.map((r: any) => r.name).join(' / ') : row.name}>
+                                    {row.name}
                                   </span>
-                                )}
-                                {row.seasons > 1 && <div className="text-[11px] text-[var(--berry-deep)] font-bold">{row.seasons} 季</div>}
+                                  {multi && (
+                                    <span className="flex-shrink-0 text-[10px] text-[var(--ink-mute)]">›</span>
+                                  )}
+                                </div>
+                                <div className="flex items-center gap-1.5 min-w-0 overflow-hidden whitespace-nowrap">
+                                  {(row as any).isSpecial && (
+                                    <span className="text-[11px] font-bold px-1.5 py-px rounded-full"
+                                      style={{ background: 'var(--berry-bg)', color: 'var(--berry-deep)' }}>
+                                      特殊
+                                    </span>
+                                  )}
+                                  {row.seasons > 1 && <div className="text-[11px] text-[var(--berry-deep)] font-bold">{row.seasons} 季</div>}
+                                  {multi && (
+                                    <span className="text-[10px] font-bold px-1 rounded-full flex-shrink-0"
+                                      title={`另有 ${g.rows.length - 1} 种作物数值完全相同，点行展开`}
+                                      style={{ background: 'var(--bg-2)', color: 'var(--ink-soft)' }}>
+                                      +{g.rows.length - 1} 种
+                                    </span>
+                                  )}
+                                </div>
                               </div>
                             </div>
-                          </div>
-                        </td>
-                        <td className="text-center">
-                          <span className="font-mono tnum text-xs font-bold text-[var(--ink-soft)]">
-                            {(row as any).isSpecial ? '活动' : `Lv${row.requiredLevel}`}
-                          </span>
-                        </td>
-                        <td className="text-center text-[11px] font-mono text-[var(--ink-mute)] hidden sm:table-cell whitespace-nowrap">
-                          {row.growTimeFertStr}
-                        </td>
-                        <td className="text-right">
-                          <span className="font-mono tnum text-sm font-bold whitespace-nowrap"
-                            style={{ color: target === 'exp' ? 'var(--leaf-deep)' : 'var(--orange-deep)' }}>
-                            {(target === 'exp' ? row.expPerHourFert : row.goldPerHourFert).toFixed(0)}
-                          </span>
-                        </td>
+                          </td>
+                          <td className="text-center">
+                            <span className="font-mono tnum text-xs font-bold text-[var(--ink-soft)]">{lvText}</span>
+                          </td>
+                          <td className="text-center text-[11px] font-mono text-[var(--ink-mute)] hidden sm:table-cell whitespace-nowrap">
+                            {row.growTimeFertStr}
+                          </td>
+                          <td className="text-right">
+                            <span className="font-mono tnum text-sm font-bold whitespace-nowrap"
+                              style={{ color: target === 'exp' ? 'var(--leaf-deep)' : 'var(--orange-deep)' }}>
+                              {(target === 'exp' ? row.expPerHourFert : row.goldPerHourFert).toFixed(0)}
+                            </span>
+                          </td>
                       </tr>
                     );
                   })}
@@ -559,6 +626,49 @@ export default function CalculatorTab() {
           title="配置土地后开始计算"
           hint="设置等级、土地数与各类土地分配，结果会出现在这里"
         />
+      )}
+
+      {/* 同数值作物清单：点榜单里带 +N 的行打开 */}
+      {groupModal && (
+        <Portal>
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4"
+          style={{ background: 'rgba(15,23,42,.55)' }}
+          onClick={() => setGroupModal(null)}>
+          <div className="sticker-lg w-full max-w-sm max-h-[80vh] overflow-y-auto"
+            onClick={e => e.stopPropagation()}>
+            <div className="flex items-start justify-between gap-2 px-4 pt-3.5 pb-2.5 sticky top-0"
+              style={{ background: 'var(--bg-paper)', borderBottom: '1.5px solid var(--line)' }}>
+              <div className="min-w-0">
+                <div className="font-display font-bold text-sm text-[var(--ink)] truncate">
+                  {groupModal.title} 等 {groupModal.rows.length} 种
+                </div>
+                <div className="text-[11px] text-[var(--ink-mute)] mt-0.5">
+                  {target === 'exp' ? '经验' : '净金币'} {Math.round(groupModal.value).toLocaleString()}/小时 · 参数完全相同
+                </div>
+              </div>
+              <button onClick={() => setGroupModal(null)}
+                className="text-[11px] px-2 py-0.5 rounded-full flex-shrink-0"
+                style={{ background: 'var(--bg-2)', color: 'var(--ink-soft)' }}>
+                关闭
+              </button>
+            </div>
+            <div className="p-3 grid grid-cols-2 gap-1.5">
+              {groupModal.rows.map((r: any) => (
+                <div key={r.seedId} className="flex items-center gap-1.5 rounded-lg px-2 py-1.5 min-w-0"
+                  style={{ background: 'var(--bg-2)' }}>
+                  <CropImage seedId={r.seedId} name={r.name} size={26} />
+                  <div className="min-w-0">
+                    <div className="text-[11px] font-bold text-[var(--ink)] truncate">{r.name}</div>
+                    <div className="text-[10px] text-[var(--ink-mute)]">
+                      {r.isSpecial ? '活动' : `Lv${r.requiredLevel}`}{r.seasons > 1 ? ` · ${r.seasons} 季` : ''}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+        </Portal>
       )}
     </div>
   );

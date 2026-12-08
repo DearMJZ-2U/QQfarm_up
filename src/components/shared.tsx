@@ -427,6 +427,73 @@ export const LAND_BUFFS = {
 export const NO_FERT_PLANT_SPEED = 9;
 export const NORMAL_FERT_PLANT_SPEED = 6;
 
+/* ══════════════════════════════════════════════════════════════
+   作物经验：Plant.exp 不等于「每次收获的经验」
+
+   Plant 表里 exp_root 有两种取值：
+     · 0    → exp 就是每次收获的固定经验（宋梅、夏枯草等常规作物）
+     · 1.6  → exp 只是「经验系数 C」，实际经验随农场等级成长
+   公式（2026-11-30 用 167 级鹭草实测 6495 反推并命中，误差 0.01%）：
+     XP = ( A + floor( C/100 × (t/4)^1.6 ) ) × ( 1 + Σ加成 )
+     A  = exp_alter = round(0.59C)
+     t  = 等级≤100 ? 等级 : 100 + (等级-100)/2
+   例：Lv177 → t=138.5 → 等级因子 290.42 → 实际经验 ≈ 3.49 × C
+
+   之前计算器直接把 exp 当经验用，导致 89 个 exp_root=1.6 的活动/特殊种子
+   在高等级少算 3.5 倍，经验天梯榜整体失真。
+   ══════════════════════════════════════════════════════════════ */
+export const EXP_ROOT_GROW = 1.6;
+
+/** 有效等级 t：100 级后每 2 级 +1 */
+export function expLevelT(level: number): number {
+  const lv = Math.max(1, Number(level) || 1);
+  return lv <= 100 ? lv : 100 + (lv - 100) / 2;
+}
+
+/** 等级因子 (t/4)^1.6，t 为有效等级（100 级后每 2 级 +1） */
+export function expLevelFactor(level: number): number {
+  return Math.pow(expLevelT(level) / 4, 1.6);
+}
+
+/** 单次收获经验（不含土地/图鉴等加成）；seed 需要 exp + expRoot(+expAlter) */
+export function expPerHarvest(seed: any, level: number): number {
+  const C = Number(seed?.exp) || 0;
+  if (C <= 0) return 0;
+  if (Number(seed?.expRoot) !== EXP_ROOT_GROW) return C;
+  const alter = Number(seed?.expAlter);
+  const A = alter > 0 ? alter : Math.round(0.59 * C);
+  // exp_alter 在配置里可能是小数（如 4531.2），游戏飘字只显示整数 → 整体取整
+  return Math.floor(A + (C / 100) * expLevelFactor(level) + 1e-9);
+}
+
+/* ══════════════════════════════════════════════════════════════
+   产量：同一套曲线，指数换成 fruit_root
+     产量 = fruit_alter + floor(count/100 × (t/4)^fruit_root)
+   验证：红薯（count=48 / alter=36 / root=2）Lv169 → 36 + floor(0.48×1130.6) = 578，
+        与游戏图鉴截图的「季产 578 个」完全一致；Lv177 → 611。
+   fruit_root=0 的作物（宋梅/夏枯草/蓝铃花等常规作物）产量恒为配置值。
+   ══════════════════════════════════════════════════════════════ */
+export function fruitPerHarvest(seed: any, level: number): number {
+  const count = Number(seed?.fruitCount) || 0;
+  const root = Number(seed?.fruitRoot) || 0;
+  if (count <= 0) return 0;
+  if (root === 0) return count;
+  const alter = Number(seed?.fruitAlter) || 0;
+  return Math.floor(alter + (count / 100) * Math.pow(expLevelT(level) / 4, root) + 1e-9);
+}
+
+/** 图鉴/道具页用的「估算等级」——两处共用一份，默认 100 级 */
+const EXP_LV_KEY = 'qqfarm_exp_level';
+export function getExpLevel(): number {
+  try {
+    const v = Number(localStorage.getItem(EXP_LV_KEY));
+    return Number.isFinite(v) && v >= 1 && v <= 300 ? v : 100;
+  } catch { return 100; }
+}
+export function saveExpLevel(v: number) {
+  try { localStorage.setItem(EXP_LV_KEY, String(v)); } catch { /* ignore */ }
+}
+
 // ── 按等级算出该等级下应配置的土地数量 ─────────────────────
 // 基于 lands_atlas.json 中每块地的实际升级等级表（plot 1-24）：
 //   红 Lv28-57 · 黑 Lv40-69 · 金 Lv58-87 · 紫 Lv90-159
@@ -621,6 +688,7 @@ export function StatTile({
   color,
   muted,
   icon,
+  dense,
 }: {
   label: string;
   value: string | number;
@@ -629,6 +697,8 @@ export function StatTile({
   color?: 'leaf' | 'orange' | 'sun' | 'berry' | 'sky' | 'plum' | 'ink';
   muted?: boolean;
   icon?: React.ReactNode;
+  /** 三列窄卡里放「286.7亿」这种长数字时用：字号缩小且不换行 */
+  dense?: boolean;
 }) {
   const colorCls = color ? `stat-tile-${color}` : '';
   const cls = ['stat-tile', colorCls, muted ? 'stat-tile-muted' : ''].filter(Boolean).join(' ');
@@ -638,7 +708,7 @@ export function StatTile({
         <div className="stat-tile-label">{label}</div>
         {icon}
       </div>
-      <div className="stat-tile-value">{value}</div>
+      <div className={dense ? 'stat-tile-value stat-tile-value-dense' : 'stat-tile-value'}>{value}</div>
       {hint && <div className="stat-tile-hint">{hint}</div>}
     </div>
   );
