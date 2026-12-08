@@ -32,6 +32,8 @@ interface UpgradeEvent {
 }
 
 function formatGold(g: number): string {
+  // 百亿以上只留 1 位小数（286.7亿），否则三列窄卡里会换行
+  if (g >= 10000000000) return `${(g / 100000000).toFixed(1)}亿`;
   if (g >= 100000000) return `${(g / 100000000).toFixed(2)}亿`;
   if (g >= 10000) return `${(g / 10000).toFixed(1)}w`;
   return g.toLocaleString();
@@ -43,12 +45,19 @@ function formatExp(e: number): string {
   return e.toLocaleString();
 }
 
+// 土地升级链的最高等级由 lands_atlas.json 决定（当前数据：蓝晶土地满级 240）。
+// 以前这里写死 200，导致 200→240 段直接消失、经验也只算到 200。
+const MAX_LAND_LEVEL = (() => {
+  let mx = 1;
+  for (const pu of landsData.upgrades) for (const u of pu.upgrades) if (u.level > mx) mx = u.level;
+  return mx;
+})();
 export default function LandUpgradeCalcTab() {
   const [currentLevel, setCurrentLevel] = React.useState<number>(50);
   const [targetLevel, setTargetLevel] = React.useState<number>(90);
 
-  const safeCurrent = Math.max(1, Math.min(200, currentLevel || 1));
-  const safeTarget = Math.max(safeCurrent, Math.min(200, targetLevel || safeCurrent));
+  const safeCurrent = Math.max(1, Math.min(MAX_LAND_LEVEL, currentLevel || 1));
+  const safeTarget = Math.max(safeCurrent, Math.min(MAX_LAND_LEVEL, targetLevel || safeCurrent));
   const rangeInvalid = (targetLevel || 0) < safeCurrent;
 
   const levelExpMap = React.useMemo(() => {
@@ -129,7 +138,7 @@ export default function LandUpgradeCalcTab() {
               onChange={e => setCurrentLevel(Number(e.target.value) || 1)}
               className="w-full input-pop text-center font-mono font-bold"
               style={{ padding: '0.7rem 0.5rem', fontSize: '1.1rem' }}
-              min={1} max={240} />
+              min={1} max={MAX_LAND_LEVEL} />
           </div>
           <div className="flex items-end pb-3">
             <div className="w-9 h-9 rounded-full flex items-center justify-center"
@@ -147,7 +156,7 @@ export default function LandUpgradeCalcTab() {
                 fontSize: '1.1rem',
                 borderColor: rangeInvalid ? 'var(--berry)' : 'var(--plum-soft)',
               }}
-              min={1} max={240} />
+              min={1} max={MAX_LAND_LEVEL} />
           </div>
         </div>
 
@@ -178,6 +187,7 @@ export default function LandUpgradeCalcTab() {
           hint={`Lv${safeCurrent} → Lv${safeTarget}`}
           color="leaf"
           muted={rangeInvalid}
+          dense
           icon={<Sparkles size={12} strokeWidth={2.5} style={{ color: 'var(--leaf-deep)' }} />}
         />
         <StatTile
@@ -186,6 +196,7 @@ export default function LandUpgradeCalcTab() {
           hint={`共 ${events.length} 次升级`}
           color="sun"
           muted={rangeInvalid}
+          dense
           icon={<Coins size={12} strokeWidth={2.5} style={{ color: 'var(--sun-deep)' }} />}
         />
         <StatTile
@@ -194,6 +205,7 @@ export default function LandUpgradeCalcTab() {
           hint={totalBeans > 0 ? `含紫晶 ${byType['紫晶土地'].count} 次` : '当前区间无需金豆'}
           color="plum"
           muted={rangeInvalid}
+          dense
         />
       </div>
 

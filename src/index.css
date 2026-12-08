@@ -825,6 +825,18 @@ html, body {
   line-height: 1.2;
 }
 
+/* 窄三列卡片里的长数字（如「286.7亿」「757,060」）：缩字号 + 不换行，避免竖排折断 */
+.stat-tile-value.stat-tile-value-dense {
+  font-size: 17px;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 640px) {
+  .stat-tile-value.stat-tile-value-dense {
+    font-size: 20px;
+  }
+}
+
 .stat-tile-hint {
   font-size: var(--text-2xs);
   color: var(--text-tertiary);

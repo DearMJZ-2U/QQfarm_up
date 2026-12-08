@@ -47,14 +47,14 @@ export default function LevelSearchTab() {
       {/* Hero */}
       <header className="page-header">
         <h2 className="page-header-title">Lv 1 → Lv {maxLevel}</h2>
-        <p className="page-header-subtitle">完整 {maxLevel} 级经验表 · 累计与升级所需</p>
+        <p className="page-header-subtitle">完整 {maxLevel} 级经验表 · 表中数值全部是经验值（EXP），不是金币/金豆</p>
       </header>
 
       {/* Stats */}
       <div className="grid grid-cols-3 gap-2 sm:gap-3">
         <StatTile label="总等级数" value={maxLevel} color="leaf" />
-        <StatTile label="最高累计" value={`${(maxCumulative / 1_000_000).toFixed(1)}m`} color="sun" />
-        <StatTile label="平均每级" value={`${(avgExp / 1_000_000).toFixed(2)}m`} color="sky" />
+        <StatTile label="满级累计经验" value={`${(maxCumulative / 1_000_000).toFixed(1)}m`} color="sun" />
+        <StatTile label="平均每级经验" value={`${(avgExp / 1_000_000).toFixed(2)}m`} color="sky" />
       </div>
 
       {/* Search + Range */}
@@ -115,7 +115,7 @@ export default function LevelSearchTab() {
           style={{ background: 'var(--bg-2)', borderBottom: '1.5px solid var(--line)' }}>
           <span>等级</span>
           <span className="text-right">累计经验</span>
-          <span className="text-right">升级所需</span>
+          <span className="text-right">升级所需经验</span>
         </div>
         <div className="max-h-[60vh] overflow-y-auto">
           {visibleRows.map(l => {
