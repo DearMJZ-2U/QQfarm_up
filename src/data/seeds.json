@@ -22,11 +22,15 @@
       "expPerCycle": 7681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 640,
+      "expPerHour": 1017.6,
       "expPerGold": 0.64,
       "seasons": 1,
       "fruitId": 49004,
-      "fruitCount": 192
+      "fruitCount": 192,
+      "expRoot": 1.6,
+      "expAlter": 4531.2,
+      "fruitRoot": 2,
+      "fruitAlter": 144
     },
     {
       "seedId": 20046,
@@ -48,11 +52,15 @@
       "expPerCycle": 3841,
       "growTimeSec": 28800,
       "growTimeStr": "8小时",
-      "expPerHour": 480,
+      "expPerHour": 763.25,
       "expPerGold": 0.32,
       "seasons": 2,
       "fruitId": 40046,
-      "fruitCount": 96
+      "fruitCount": 96,
+      "expRoot": 1.6,
+      "expAlter": 2266,
+      "fruitRoot": 2,
+      "fruitAlter": 72
     },
     {
       "seedId": 20416,
@@ -74,11 +82,15 @@
       "expPerCycle": 15361,
       "growTimeSec": 86400,
       "growTimeStr": "24小时",
-      "expPerHour": 640,
+      "expPerHour": 1017.58,
       "expPerGold": 1.28,
       "seasons": 1,
       "fruitId": 49002,
-      "fruitCount": 10
+      "fruitCount": 10,
+      "expRoot": 1.6,
+      "expAlter": 9062,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 21032,
@@ -100,11 +112,15 @@
       "expPerCycle": 7681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 640,
+      "expPerHour": 1017.6,
       "expPerGold": 0.64,
       "seasons": 1,
       "fruitId": 41032,
-      "fruitCount": 192
+      "fruitCount": 192,
+      "expRoot": 1.6,
+      "expAlter": 4531.2,
+      "fruitRoot": 2,
+      "fruitAlter": 144
     },
     {
       "seedId": 29003,
@@ -126,11 +142,15 @@
       "expPerCycle": 7681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 640,
+      "expPerHour": 1017.6,
       "expPerGold": 0.64,
       "seasons": 1,
       "fruitId": 49003,
-      "fruitCount": 192
+      "fruitCount": 192,
+      "expRoot": 1.6,
+      "expAlter": 4531.2,
+      "fruitRoot": 2,
+      "fruitAlter": 144
     },
     {
       "seedId": 29005,
@@ -152,11 +172,15 @@
       "expPerCycle": 7681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 640,
+      "expPerHour": 1017.6,
       "expPerGold": 0,
       "seasons": 1,
       "fruitId": 49005,
-      "fruitCount": 10
+      "fruitCount": 10,
+      "expRoot": 1.6,
+      "expAlter": 4531.2,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20257,
@@ -178,11 +202,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 40257,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20258,
@@ -204,11 +232,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 40258,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20199,
@@ -230,11 +262,15 @@
       "expPerCycle": 421,
       "growTimeSec": 14400,
       "growTimeStr": "4小时",
-      "expPerHour": 105,
+      "expPerHour": 167,
       "expPerGold": 0.21,
       "seasons": 2,
       "fruitId": 40199,
-      "fruitCount": 12
+      "fruitCount": 12,
+      "expRoot": 1.6,
+      "expAlter": 248,
+      "fruitRoot": 2,
+      "fruitAlter": 9
     },
     {
       "seedId": 20262,
@@ -256,11 +292,15 @@
       "expPerCycle": 841,
       "growTimeSec": 28800,
       "growTimeStr": "8小时",
-      "expPerHour": 105,
+      "expPerHour": 167,
       "expPerGold": 0.42,
       "seasons": 2,
       "fruitId": 40262,
-      "fruitCount": 24
+      "fruitCount": 24,
+      "expRoot": 1.6,
+      "expAlter": 496,
+      "fruitRoot": 2,
+      "fruitAlter": 18
     },
     {
       "seedId": 20223,
@@ -282,11 +322,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 40223,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20267,
@@ -308,11 +352,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 40267,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 21044,
@@ -334,11 +382,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 41044,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 21038,
@@ -360,11 +412,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 41038,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 21474,
@@ -386,11 +442,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 41474,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20243,
@@ -412,11 +472,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 40243,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 21134,
@@ -438,11 +502,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 41134,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 26127,
@@ -464,11 +532,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 46127,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 21050,
@@ -490,11 +562,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 41050,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 21404,
@@ -516,11 +592,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 41404,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 21037,
@@ -542,11 +622,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 41037,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 21353,
@@ -568,11 +652,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 41353,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 21380,
@@ -594,11 +682,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 41380,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20129,
@@ -620,11 +712,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 40129,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20375,
@@ -646,11 +742,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 40375,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 25995,
@@ -672,11 +772,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 45995,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 21625,
@@ -698,11 +802,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 41625,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20154,
@@ -724,11 +832,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 40154,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 21072,
@@ -750,11 +862,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 41072,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20522,
@@ -776,11 +892,15 @@
       "expPerCycle": 337,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 28,
+      "expPerHour": 44.5,
       "expPerGold": 0.168,
       "seasons": 1,
       "fruitId": 40522,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 198,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20523,
@@ -802,11 +922,15 @@
       "expPerCycle": 3025,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 252,
+      "expPerHour": 400.67,
       "expPerGold": 1.512,
       "seasons": 1,
       "fruitId": 40523,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 1784,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 21435,
@@ -828,11 +952,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0,
       "seasons": 1,
       "fruitId": 41435,
-      "fruitCount": 10
+      "fruitCount": 10,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20529,
@@ -854,11 +982,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0,
       "seasons": 1,
       "fruitId": 40529,
-      "fruitCount": 10
+      "fruitCount": 10,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20435,
@@ -880,11 +1012,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 40435,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 26030,
@@ -906,11 +1042,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 46030,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20165,
@@ -932,11 +1072,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 40165,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 22254,
@@ -958,11 +1102,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 42254,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20530,
@@ -984,11 +1132,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 40530,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 26038,
@@ -1010,11 +1162,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 46038,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 26084,
@@ -1036,11 +1192,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 46084,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20533,
@@ -1062,11 +1222,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 40533,
-      "fruitCount": 10
+      "fruitCount": 10,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 26086,
@@ -1088,11 +1252,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 46086,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 21394,
@@ -1114,11 +1282,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 41394,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20441,
@@ -1140,11 +1312,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 40441,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 21467,
@@ -1166,11 +1342,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 41467,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20304,
@@ -1192,11 +1372,15 @@
       "expPerCycle": 1681,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 140,
+      "expPerHour": 222.58,
       "expPerGold": 0.84,
       "seasons": 1,
       "fruitId": 40304,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 991,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20224,
@@ -1218,11 +1402,15 @@
       "expPerCycle": 841,
       "growTimeSec": 28800,
       "growTimeStr": "8小时",
-      "expPerHour": 105,
+      "expPerHour": 167,
       "expPerGold": 0.42,
       "seasons": 2,
       "fruitId": 40224,
-      "fruitCount": 24
+      "fruitCount": 24,
+      "expRoot": 1.6,
+      "expAlter": 496,
+      "fruitRoot": 2,
+      "fruitAlter": 18
     },
     {
       "seedId": 20249,
@@ -1244,11 +1432,15 @@
       "expPerCycle": 841,
       "growTimeSec": 28800,
       "growTimeStr": "8小时",
-      "expPerHour": 105,
+      "expPerHour": 167,
       "expPerGold": 0.42,
       "seasons": 2,
       "fruitId": 40249,
-      "fruitCount": 24
+      "fruitCount": 24,
+      "expRoot": 1.6,
+      "expAlter": 496,
+      "fruitRoot": 2,
+      "fruitAlter": 18
     },
     {
       "seedId": 20307,
@@ -1270,11 +1462,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 0,
       "seasons": 1,
       "fruitId": 40307,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20184,
@@ -1296,11 +1492,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 40184,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20193,
@@ -1322,11 +1522,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 40193,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20256,
@@ -1348,11 +1552,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 40256,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20261,
@@ -1374,11 +1582,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 40261,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20122,
@@ -1400,11 +1612,15 @@
       "expPerCycle": 961,
       "growTimeSec": 28800,
       "growTimeStr": "8小时",
-      "expPerHour": 120,
+      "expPerHour": 190.75,
       "expPerGold": 0.96,
       "seasons": 1,
       "fruitId": 40122,
-      "fruitCount": 32
+      "fruitCount": 32,
+      "expRoot": 1.6,
+      "expAlter": 566,
+      "fruitRoot": 2,
+      "fruitAlter": 24
     },
     {
       "seedId": 20134,
@@ -1426,11 +1642,15 @@
       "expPerCycle": 961,
       "growTimeSec": 28800,
       "growTimeStr": "8小时",
-      "expPerHour": 120,
+      "expPerHour": 190.75,
       "expPerGold": 0.96,
       "seasons": 1,
       "fruitId": 40134,
-      "fruitCount": 32
+      "fruitCount": 32,
+      "expRoot": 1.6,
+      "expAlter": 566,
+      "fruitRoot": 2,
+      "fruitAlter": 24
     },
     {
       "seedId": 20139,
@@ -1452,11 +1672,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 191,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 40139,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 852,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20140,
@@ -1478,11 +1702,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 191,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 40140,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 852,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20144,
@@ -1504,11 +1732,15 @@
       "expPerCycle": 361,
       "growTimeSec": 14400,
       "growTimeStr": "4小时",
-      "expPerHour": 90,
+      "expPerHour": 143,
       "expPerGold": 0.36,
       "seasons": 2,
       "fruitId": 40144,
-      "fruitCount": 12
+      "fruitCount": 12,
+      "expRoot": 1.6,
+      "expAlter": 212,
+      "fruitRoot": 2,
+      "fruitAlter": 9
     },
     {
       "seedId": 20263,
@@ -1530,11 +1762,15 @@
       "expPerCycle": 721,
       "growTimeSec": 28800,
       "growTimeStr": "8小时",
-      "expPerHour": 90,
+      "expPerHour": 143.13,
       "expPerGold": 0.72,
       "seasons": 2,
       "fruitId": 40263,
-      "fruitCount": 24
+      "fruitCount": 24,
+      "expRoot": 1.6,
+      "expAlter": 425,
+      "fruitRoot": 2,
+      "fruitAlter": 18
     },
     {
       "seedId": 20269,
@@ -1556,11 +1792,15 @@
       "expPerCycle": 721,
       "growTimeSec": 28800,
       "growTimeStr": "8小时",
-      "expPerHour": 90,
+      "expPerHour": 143.13,
       "expPerGold": 0.72,
       "seasons": 2,
       "fruitId": 40269,
-      "fruitCount": 24
+      "fruitCount": 24,
+      "expRoot": 1.6,
+      "expAlter": 425,
+      "fruitRoot": 2,
+      "fruitAlter": 18
     },
     {
       "seedId": 20185,
@@ -1582,11 +1822,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 40185,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20133,
@@ -1608,11 +1852,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 40133,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20176,
@@ -1634,11 +1882,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 40176,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20186,
@@ -1660,11 +1912,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 40186,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20251,
@@ -1686,11 +1942,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 40251,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20167,
@@ -1712,11 +1972,15 @@
       "expPerCycle": 961,
       "growTimeSec": 28800,
       "growTimeStr": "8小时",
-      "expPerHour": 120,
+      "expPerHour": 190.75,
       "expPerGold": 0.331263,
       "seasons": 1,
       "fruitId": 40167,
-      "fruitCount": 32
+      "fruitCount": 32,
+      "expRoot": 1.6,
+      "expAlter": 566,
+      "fruitRoot": 2,
+      "fruitAlter": 24
     },
     {
       "seedId": 21221,
@@ -1738,11 +2002,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 0,
       "seasons": 1,
       "fruitId": 41221,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20264,
@@ -1764,11 +2032,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 40264,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20108,
@@ -1790,11 +2062,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 40108,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 26032,
@@ -1816,11 +2092,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 46032,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 21251,
@@ -1842,11 +2122,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 41251,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20883,
@@ -1868,11 +2152,15 @@
       "expPerCycle": 961,
       "growTimeSec": 28800,
       "growTimeStr": "8小时",
-      "expPerHour": 120,
+      "expPerHour": 190.75,
       "expPerGold": 0.96,
       "seasons": 1,
       "fruitId": 40883,
-      "fruitCount": 32
+      "fruitCount": 32,
+      "expRoot": 1.6,
+      "expAlter": 566,
+      "fruitRoot": 2,
+      "fruitAlter": 24
     },
     {
       "seedId": 20516,
@@ -1894,11 +2182,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 40516,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20525,
@@ -1920,11 +2212,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 0,
       "seasons": 1,
       "fruitId": 40525,
-      "fruitCount": 10
+      "fruitCount": 10,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20526,
@@ -1946,11 +2242,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 0,
       "seasons": 1,
       "fruitId": 40526,
-      "fruitCount": 10
+      "fruitCount": 10,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20527,
@@ -1972,11 +2272,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 0,
       "seasons": 1,
       "fruitId": 40527,
-      "fruitCount": 10
+      "fruitCount": 10,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20528,
@@ -1998,11 +2302,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 0,
       "seasons": 1,
       "fruitId": 40528,
-      "fruitCount": 10
+      "fruitCount": 10,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20021,
@@ -2024,11 +2332,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 0,
       "seasons": 1,
       "fruitId": 40021,
-      "fruitCount": 10
+      "fruitCount": 10,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 29007,
@@ -2050,11 +2362,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 49007,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 26024,
@@ -2076,11 +2392,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 46024,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 21159,
@@ -2102,11 +2422,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 41159,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 29010,
@@ -2128,11 +2452,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 49010,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 29011,
@@ -2154,11 +2482,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 49011,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 22990,
@@ -2180,11 +2512,15 @@
       "expPerCycle": 1441,
       "growTimeSec": 43200,
       "growTimeStr": "12小时",
-      "expPerHour": 120,
+      "expPerHour": 190.83,
       "expPerGold": 1.44,
       "seasons": 1,
       "fruitId": 42990,
-      "fruitCount": 48
+      "fruitCount": 48,
+      "expRoot": 1.6,
+      "expAlter": 850,
+      "fruitRoot": 2,
+      "fruitAlter": 36
     },
     {
       "seedId": 20112,
@@ -2206,11 +2542,15 @@
       "expPerCycle": 721,
       "growTimeSec": 28800,
       "growTimeStr": "8小时",
-      "expPerHour": 90,
+      "expPerHour": 143.13,
       "expPerGold": 0.72,
       "seasons": 2,
       "fruitId": 40112,
-      "fruitCount": 24
+      "fruitCount": 24,
+      "expRoot": 1.6,
+      "expAlter": 425,
+      "fruitRoot": 2,
+      "fruitAlter": 18
     },
     {
       "seedId": 20025,
@@ -2232,11 +2572,15 @@
       "expPerCycle": 721,
       "growTimeSec": 28800,
       "growTimeStr": "8小时",
-      "expPerHour": 90,
+      "expPerHour": 143.13,
       "expPerGold": 0.72,
       "seasons": 2,
       "fruitId": 40025,
-      "fruitCount": 24
+      "fruitCount": 24,
+      "expRoot": 1.6,
+      "expAlter": 425,
+      "fruitRoot": 2,
+      "fruitAlter": 18
     },
     {
       "seedId": 20121,
@@ -2258,11 +2602,15 @@
       "expPerCycle": 721,
       "growTimeSec": 28800,
       "growTimeStr": "8小时",
-      "expPerHour": 90,
+      "expPerHour": 143.13,
       "expPerGold": 0.72,
       "seasons": 2,
       "fruitId": 40121,
-      "fruitCount": 24
+      "fruitCount": 24,
+      "expRoot": 1.6,
+      "expAlter": 425,
+      "fruitRoot": 2,
+      "fruitAlter": 18
     },
     {
       "seedId": 20109,
@@ -2284,11 +2632,15 @@
       "expPerCycle": 721,
       "growTimeSec": 28800,
       "growTimeStr": "8小时",
-      "expPerHour": 90,
+      "expPerHour": 143.13,
       "expPerGold": 0.72,
       "seasons": 2,
       "fruitId": 40109,
-      "fruitCount": 24
+      "fruitCount": 24,
+      "expRoot": 1.6,
+      "expAlter": 425,
+      "fruitRoot": 2,
+      "fruitAlter": 18
     },
     {
       "seedId": 21135,
@@ -2310,11 +2662,15 @@
       "expPerCycle": 721,
       "growTimeSec": 28800,
       "growTimeStr": "8小时",
-      "expPerHour": 90,
+      "expPerHour": 143.13,
       "expPerGold": 0.72,
       "seasons": 2,
       "fruitId": 41135,
-      "fruitCount": 24
+      "fruitCount": 24,
+      "expRoot": 1.6,
+      "expAlter": 425,
+      "fruitRoot": 2,
+      "fruitAlter": 18
     },
     {
       "seedId": 20040,
@@ -2340,7 +2696,11 @@
       "expPerGold": 1,
       "seasons": 1,
       "fruitId": 7001,
-      "fruitCount": 20
+      "fruitCount": 20,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20002,
@@ -2366,7 +2726,11 @@
       "expPerGold": 1,
       "seasons": 1,
       "fruitId": 40002,
-      "fruitCount": 5
+      "fruitCount": 5,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20003,
@@ -2392,7 +2756,11 @@
       "expPerGold": 1,
       "seasons": 1,
       "fruitId": 40003,
-      "fruitCount": 10
+      "fruitCount": 10,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20059,
@@ -2418,7 +2786,11 @@
       "expPerGold": 1,
       "seasons": 1,
       "fruitId": 40059,
-      "fruitCount": 20
+      "fruitCount": 20,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20065,
@@ -2444,7 +2816,11 @@
       "expPerGold": 1,
       "seasons": 1,
       "fruitId": 40065,
-      "fruitCount": 20
+      "fruitCount": 20,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20064,
@@ -2470,7 +2846,11 @@
       "expPerGold": 0.952381,
       "seasons": 1,
       "fruitId": 40064,
-      "fruitCount": 30
+      "fruitCount": 30,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20060,
@@ -2496,7 +2876,11 @@
       "expPerGold": 0.97619,
       "seasons": 1,
       "fruitId": 40060,
-      "fruitCount": 30
+      "fruitCount": 30,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20061,
@@ -2522,7 +2906,11 @@
       "expPerGold": 0.984127,
       "seasons": 1,
       "fruitId": 40061,
-      "fruitCount": 40
+      "fruitCount": 40,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20004,
@@ -2548,7 +2936,11 @@
       "expPerGold": 0.97619,
       "seasons": 1,
       "fruitId": 40004,
-      "fruitCount": 40
+      "fruitCount": 40,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20066,
@@ -2574,7 +2966,11 @@
       "expPerGold": 0.954955,
       "seasons": 1,
       "fruitId": 40066,
-      "fruitCount": 60
+      "fruitCount": 60,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20005,
@@ -2600,7 +2996,11 @@
       "expPerGold": 0.955224,
       "seasons": 1,
       "fruitId": 40005,
-      "fruitCount": 60
+      "fruitCount": 60,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20071,
@@ -2626,7 +3026,11 @@
       "expPerGold": 0.958084,
       "seasons": 1,
       "fruitId": 40071,
-      "fruitCount": 80
+      "fruitCount": 80,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20096,
@@ -2652,7 +3056,11 @@
       "expPerGold": 0.955224,
       "seasons": 1,
       "fruitId": 40096,
-      "fruitCount": 80
+      "fruitCount": 80,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20099,
@@ -2678,7 +3086,11 @@
       "expPerGold": 0.944444,
       "seasons": 1,
       "fruitId": 40099,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20006,
@@ -2704,7 +3116,11 @@
       "expPerGold": 0.944444,
       "seasons": 1,
       "fruitId": 40006,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20051,
@@ -2730,7 +3146,11 @@
       "expPerGold": 0.944444,
       "seasons": 1,
       "fruitId": 40051,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20120,
@@ -2756,7 +3176,11 @@
       "expPerGold": 0.944444,
       "seasons": 1,
       "fruitId": 40120,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20259,
@@ -2782,7 +3206,11 @@
       "expPerGold": 0.9,
       "seasons": 1,
       "fruitId": 40259,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20007,
@@ -2808,7 +3236,11 @@
       "expPerGold": 0.9,
       "seasons": 1,
       "fruitId": 40007,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20098,
@@ -2834,7 +3266,11 @@
       "expPerGold": 0.9,
       "seasons": 1,
       "fruitId": 40098,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20305,
@@ -2860,7 +3296,11 @@
       "expPerGold": 0.9,
       "seasons": 1,
       "fruitId": 40305,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20105,
@@ -2886,7 +3326,11 @@
       "expPerGold": 0.863636,
       "seasons": 1,
       "fruitId": 40105,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20008,
@@ -2912,7 +3356,11 @@
       "expPerGold": 0.863636,
       "seasons": 1,
       "fruitId": 40008,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20037,
@@ -2938,7 +3386,11 @@
       "expPerGold": 0.863636,
       "seasons": 1,
       "fruitId": 40037,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20041,
@@ -2964,7 +3416,11 @@
       "expPerGold": 0.863636,
       "seasons": 1,
       "fruitId": 40041,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20161,
@@ -2990,7 +3446,11 @@
       "expPerGold": 0.818182,
       "seasons": 1,
       "fruitId": 40161,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20110,
@@ -3016,7 +3476,11 @@
       "expPerGold": 0.818182,
       "seasons": 1,
       "fruitId": 40110,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20143,
@@ -3042,7 +3506,11 @@
       "expPerGold": 0.818182,
       "seasons": 1,
       "fruitId": 40143,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20147,
@@ -3068,7 +3536,11 @@
       "expPerGold": 0.818182,
       "seasons": 1,
       "fruitId": 40147,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20162,
@@ -3094,7 +3566,11 @@
       "expPerGold": 0.774775,
       "seasons": 1,
       "fruitId": 40162,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20009,
@@ -3120,7 +3596,11 @@
       "expPerGold": 0.774775,
       "seasons": 1,
       "fruitId": 40009,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 21542,
@@ -3146,7 +3626,11 @@
       "expPerGold": 1.72,
       "seasons": 1,
       "fruitId": 41542,
-      "fruitCount": 20
+      "fruitCount": 20,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20329,
@@ -3172,7 +3656,11 @@
       "expPerGold": 1.72,
       "seasons": 1,
       "fruitId": 40329,
-      "fruitCount": 1
+      "fruitCount": 1,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20097,
@@ -3198,7 +3686,11 @@
       "expPerGold": 0.774775,
       "seasons": 1,
       "fruitId": 40097,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20306,
@@ -3224,7 +3716,11 @@
       "expPerGold": 0.774775,
       "seasons": 1,
       "fruitId": 40306,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20103,
@@ -3250,7 +3746,11 @@
       "expPerGold": 0.741935,
       "seasons": 1,
       "fruitId": 40103,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20010,
@@ -3276,7 +3776,11 @@
       "expPerGold": 0.741935,
       "seasons": 1,
       "fruitId": 40010,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20308,
@@ -3302,7 +3806,11 @@
       "expPerGold": 0.741935,
       "seasons": 1,
       "fruitId": 40308,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20091,
@@ -3328,7 +3836,11 @@
       "expPerGold": 0.741935,
       "seasons": 1,
       "fruitId": 40091,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20073,
@@ -3354,7 +3866,11 @@
       "expPerGold": 0.7,
       "seasons": 1,
       "fruitId": 40073,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20001,
@@ -3380,7 +3896,11 @@
       "expPerGold": 0.7,
       "seasons": 1,
       "fruitId": 40001,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20011,
@@ -3406,7 +3926,11 @@
       "expPerGold": 0.7,
       "seasons": 1,
       "fruitId": 40011,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20062,
@@ -3432,7 +3956,11 @@
       "expPerGold": 0.7,
       "seasons": 1,
       "fruitId": 40062,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20104,
@@ -3458,7 +3986,11 @@
       "expPerGold": 0.673077,
       "seasons": 1,
       "fruitId": 40104,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20135,
@@ -3484,7 +4016,11 @@
       "expPerGold": 0.673077,
       "seasons": 1,
       "fruitId": 40135,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20141,
@@ -3510,7 +4046,11 @@
       "expPerGold": 0.673077,
       "seasons": 1,
       "fruitId": 40141,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20142,
@@ -3536,7 +4076,11 @@
       "expPerGold": 0.673077,
       "seasons": 1,
       "fruitId": 40142,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20145,
@@ -3562,7 +4106,11 @@
       "expPerGold": 0.64,
       "seasons": 1,
       "fruitId": 40145,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20014,
@@ -3588,7 +4136,11 @@
       "expPerGold": 0.64,
       "seasons": 1,
       "fruitId": 40014,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20070,
@@ -3614,7 +4166,11 @@
       "expPerGold": 0.64,
       "seasons": 1,
       "fruitId": 40070,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20015,
@@ -3640,7 +4196,11 @@
       "expPerGold": 0.64,
       "seasons": 1,
       "fruitId": 40015,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20100,
@@ -3666,7 +4226,11 @@
       "expPerGold": 0.610256,
       "seasons": 1,
       "fruitId": 40100,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20018,
@@ -3692,7 +4256,11 @@
       "expPerGold": 0.610256,
       "seasons": 1,
       "fruitId": 40018,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20047,
@@ -3718,7 +4286,11 @@
       "expPerGold": 0.610256,
       "seasons": 1,
       "fruitId": 40047,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20019,
@@ -3744,7 +4316,11 @@
       "expPerGold": 0.610256,
       "seasons": 1,
       "fruitId": 40019,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20128,
@@ -3770,7 +4346,11 @@
       "expPerGold": 0.587963,
       "seasons": 1,
       "fruitId": 40128,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20013,
@@ -3796,7 +4376,11 @@
       "expPerGold": 0.587963,
       "seasons": 1,
       "fruitId": 40013,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20044,
@@ -3822,7 +4406,11 @@
       "expPerGold": 0.587963,
       "seasons": 1,
       "fruitId": 40044,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20072,
@@ -3848,7 +4436,11 @@
       "expPerGold": 0.587963,
       "seasons": 1,
       "fruitId": 40072,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20396,
@@ -3874,7 +4466,11 @@
       "expPerGold": 0.5625,
       "seasons": 1,
       "fruitId": 40396,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20023,
@@ -3900,7 +4496,11 @@
       "expPerGold": 0.5625,
       "seasons": 1,
       "fruitId": 40023,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20095,
@@ -3926,7 +4526,11 @@
       "expPerGold": 0.5625,
       "seasons": 1,
       "fruitId": 40095,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20026,
@@ -3952,7 +4556,11 @@
       "expPerGold": 0.5625,
       "seasons": 1,
       "fruitId": 40026,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20050,
@@ -3978,7 +4586,11 @@
       "expPerGold": 0.270833,
       "seasons": 2,
       "fruitId": 40050,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20027,
@@ -4004,7 +4616,11 @@
       "expPerGold": 0.270833,
       "seasons": 2,
       "fruitId": 40027,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20036,
@@ -4030,7 +4646,11 @@
       "expPerGold": 0.270833,
       "seasons": 2,
       "fruitId": 40036,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20043,
@@ -4056,7 +4676,11 @@
       "expPerGold": 0.270833,
       "seasons": 2,
       "fruitId": 40043,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20029,
@@ -4082,7 +4706,11 @@
       "expPerGold": 0.261168,
       "seasons": 2,
       "fruitId": 40029,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20049,
@@ -4108,7 +4736,11 @@
       "expPerGold": 0.261168,
       "seasons": 2,
       "fruitId": 40049,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20052,
@@ -4134,7 +4766,11 @@
       "expPerGold": 0.261168,
       "seasons": 2,
       "fruitId": 40052,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20031,
@@ -4160,7 +4796,11 @@
       "expPerGold": 0.261168,
       "seasons": 2,
       "fruitId": 40031,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20045,
@@ -4186,7 +4826,11 @@
       "expPerGold": 0.250784,
       "seasons": 2,
       "fruitId": 40045,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20054,
@@ -4212,7 +4856,11 @@
       "expPerGold": 0.250784,
       "seasons": 2,
       "fruitId": 40054,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20442,
@@ -4238,7 +4886,11 @@
       "expPerGold": 0.250784,
       "seasons": 2,
       "fruitId": 40442,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20033,
@@ -4264,7 +4916,11 @@
       "expPerGold": 0.250784,
       "seasons": 2,
       "fruitId": 40033,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20055,
@@ -4290,7 +4946,11 @@
       "expPerGold": 0.244253,
       "seasons": 2,
       "fruitId": 40055,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20034,
@@ -4316,7 +4976,11 @@
       "expPerGold": 0.244253,
       "seasons": 2,
       "fruitId": 40034,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20413,
@@ -4342,7 +5006,11 @@
       "expPerGold": 0.244253,
       "seasons": 2,
       "fruitId": 40413,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20035,
@@ -4368,7 +5036,11 @@
       "expPerGold": 0.244253,
       "seasons": 2,
       "fruitId": 40035,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20067,
@@ -4394,7 +5066,11 @@
       "expPerGold": 0.235526,
       "seasons": 2,
       "fruitId": 40067,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20038,
@@ -4420,7 +5096,11 @@
       "expPerGold": 0.235526,
       "seasons": 2,
       "fruitId": 40038,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20053,
@@ -4446,7 +5126,11 @@
       "expPerGold": 0.235526,
       "seasons": 2,
       "fruitId": 40053,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20080,
@@ -4472,7 +5156,11 @@
       "expPerGold": 0.235526,
       "seasons": 2,
       "fruitId": 40080,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20039,
@@ -4498,7 +5186,11 @@
       "expPerGold": 0.229369,
       "seasons": 2,
       "fruitId": 40039,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20056,
@@ -4524,7 +5216,11 @@
       "expPerGold": 0.229369,
       "seasons": 2,
       "fruitId": 40056,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20075,
@@ -4550,7 +5246,11 @@
       "expPerGold": 0.229369,
       "seasons": 2,
       "fruitId": 40075,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20042,
@@ -4576,7 +5276,11 @@
       "expPerGold": 0.229369,
       "seasons": 2,
       "fruitId": 40042,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20057,
@@ -4602,7 +5306,11 @@
       "expPerGold": 0.222595,
       "seasons": 2,
       "fruitId": 40057,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20048,
@@ -4628,7 +5336,11 @@
       "expPerGold": 0.222595,
       "seasons": 2,
       "fruitId": 40048,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20058,
@@ -4654,7 +5366,11 @@
       "expPerGold": 0.222595,
       "seasons": 2,
       "fruitId": 40058,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20079,
@@ -4680,7 +5396,11 @@
       "expPerGold": 0.222595,
       "seasons": 2,
       "fruitId": 40079,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20218,
@@ -4706,7 +5426,11 @@
       "expPerGold": 0.216356,
       "seasons": 2,
       "fruitId": 40218,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20077,
@@ -4732,7 +5456,11 @@
       "expPerGold": 0.216356,
       "seasons": 2,
       "fruitId": 40077,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20220,
@@ -4758,7 +5486,11 @@
       "expPerGold": 0.216356,
       "seasons": 2,
       "fruitId": 40220,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20076,
@@ -4784,7 +5516,11 @@
       "expPerGold": 0.216356,
       "seasons": 2,
       "fruitId": 40076,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20116,
@@ -4810,7 +5546,11 @@
       "expPerGold": 0.211538,
       "seasons": 2,
       "fruitId": 40116,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20126,
@@ -4836,7 +5576,11 @@
       "expPerGold": 0.211538,
       "seasons": 2,
       "fruitId": 40126,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20063,
@@ -4862,7 +5606,11 @@
       "expPerGold": 0.211538,
       "seasons": 2,
       "fruitId": 40063,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20221,
@@ -4888,7 +5636,11 @@
       "expPerGold": 0.211538,
       "seasons": 2,
       "fruitId": 40221,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20068,
@@ -4914,7 +5666,11 @@
       "expPerGold": 0.20625,
       "seasons": 2,
       "fruitId": 40068,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20222,
@@ -4940,7 +5696,11 @@
       "expPerGold": 0.20625,
       "seasons": 2,
       "fruitId": 40222,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20078,
@@ -4966,7 +5726,11 @@
       "expPerGold": 0.20625,
       "seasons": 2,
       "fruitId": 40078,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20074,
@@ -4992,7 +5756,11 @@
       "expPerGold": 0.20625,
       "seasons": 2,
       "fruitId": 40074,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20083,
@@ -5018,7 +5786,11 @@
       "expPerGold": 0.201667,
       "seasons": 2,
       "fruitId": 40083,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20069,
@@ -5044,7 +5816,11 @@
       "expPerGold": 0.201667,
       "seasons": 2,
       "fruitId": 40069,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20084,
@@ -5070,7 +5846,11 @@
       "expPerGold": 0.201667,
       "seasons": 2,
       "fruitId": 40084,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20226,
@@ -5096,7 +5876,11 @@
       "expPerGold": 0.201667,
       "seasons": 2,
       "fruitId": 40226,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20085,
@@ -5122,7 +5906,11 @@
       "expPerGold": 0.197512,
       "seasons": 2,
       "fruitId": 40085,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20227,
@@ -5148,7 +5936,11 @@
       "expPerGold": 0.197512,
       "seasons": 2,
       "fruitId": 40227,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20086,
@@ -5174,7 +5966,11 @@
       "expPerGold": 0.197512,
       "seasons": 2,
       "fruitId": 40086,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20228,
@@ -5200,7 +5996,11 @@
       "expPerGold": 0.197512,
       "seasons": 2,
       "fruitId": 40228,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20087,
@@ -5226,7 +6026,11 @@
       "expPerGold": 0.192868,
       "seasons": 2,
       "fruitId": 40087,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20235,
@@ -5252,7 +6056,11 @@
       "expPerGold": 0.192868,
       "seasons": 2,
       "fruitId": 40235,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20088,
@@ -5278,7 +6086,11 @@
       "expPerGold": 0.192868,
       "seasons": 2,
       "fruitId": 40088,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20201,
@@ -5304,7 +6116,11 @@
       "expPerGold": 0.192868,
       "seasons": 2,
       "fruitId": 40201,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20089,
@@ -5330,7 +6146,11 @@
       "expPerGold": 0.189208,
       "seasons": 2,
       "fruitId": 40089,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20202,
@@ -5356,7 +6176,11 @@
       "expPerGold": 0.189208,
       "seasons": 2,
       "fruitId": 40202,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20090,
@@ -5382,7 +6206,11 @@
       "expPerGold": 0.189208,
       "seasons": 2,
       "fruitId": 40090,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20229,
@@ -5408,7 +6236,11 @@
       "expPerGold": 0.189208,
       "seasons": 2,
       "fruitId": 40229,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20174,
@@ -5434,7 +6266,11 @@
       "expPerGold": 0.185256,
       "seasons": 2,
       "fruitId": 40174,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20204,
@@ -5460,7 +6296,11 @@
       "expPerGold": 0.185256,
       "seasons": 2,
       "fruitId": 40204,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20022,
@@ -5486,7 +6326,11 @@
       "expPerGold": 0.185256,
       "seasons": 2,
       "fruitId": 40022,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20242,
@@ -5512,7 +6356,11 @@
       "expPerGold": 0.185256,
       "seasons": 2,
       "fruitId": 40242,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20188,
@@ -5538,7 +6386,11 @@
       "expPerGold": 0.182367,
       "seasons": 2,
       "fruitId": 40188,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20106,
@@ -5564,7 +6416,11 @@
       "expPerGold": 0.182367,
       "seasons": 2,
       "fruitId": 40106,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20101,
@@ -5590,7 +6446,11 @@
       "expPerGold": 0.182367,
       "seasons": 2,
       "fruitId": 40101,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20102,
@@ -5616,7 +6476,11 @@
       "expPerGold": 0.182367,
       "seasons": 2,
       "fruitId": 40102,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20182,
@@ -5642,7 +6506,11 @@
       "expPerGold": 0.179181,
       "seasons": 2,
       "fruitId": 40182,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20225,
@@ -5668,7 +6536,11 @@
       "expPerGold": 0.179181,
       "seasons": 2,
       "fruitId": 40225,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20124,
@@ -5694,7 +6566,11 @@
       "expPerGold": 0.179181,
       "seasons": 2,
       "fruitId": 40124,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20115,
@@ -5720,7 +6596,11 @@
       "expPerGold": 0.179181,
       "seasons": 2,
       "fruitId": 40115,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20187,
@@ -5746,7 +6626,11 @@
       "expPerGold": 0.175618,
       "seasons": 2,
       "fruitId": 40187,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20131,
@@ -5772,7 +6656,11 @@
       "expPerGold": 0.175618,
       "seasons": 2,
       "fruitId": 40131,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20132,
@@ -5798,7 +6686,11 @@
       "expPerGold": 0.175618,
       "seasons": 2,
       "fruitId": 40132,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20172,
@@ -5824,7 +6716,11 @@
       "expPerGold": 0.175618,
       "seasons": 2,
       "fruitId": 40172,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20381,
@@ -5850,7 +6746,11 @@
       "expPerGold": 0.346545,
       "seasons": 1,
       "fruitId": 40381,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20397,
@@ -5876,7 +6776,11 @@
       "expPerGold": 0.346545,
       "seasons": 1,
       "fruitId": 40397,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20399,
@@ -5902,7 +6806,11 @@
       "expPerGold": 0.346545,
       "seasons": 1,
       "fruitId": 40399,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 21080,
@@ -5928,7 +6836,11 @@
       "expPerGold": 0.346545,
       "seasons": 1,
       "fruitId": 41080,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 21082,
@@ -5954,7 +6866,11 @@
       "expPerGold": 0.340385,
       "seasons": 1,
       "fruitId": 41082,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 21096,
@@ -5980,7 +6896,11 @@
       "expPerGold": 0.340385,
       "seasons": 1,
       "fruitId": 41096,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 21097,
@@ -6006,7 +6926,11 @@
       "expPerGold": 0.340385,
       "seasons": 1,
       "fruitId": 41097,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 21099,
@@ -6032,7 +6956,11 @@
       "expPerGold": 0.340385,
       "seasons": 1,
       "fruitId": 41099,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 21100,
@@ -6058,7 +6986,11 @@
       "expPerGold": 0.335766,
       "seasons": 1,
       "fruitId": 41100,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20374,
@@ -6084,7 +7016,11 @@
       "expPerGold": 0.335766,
       "seasons": 1,
       "fruitId": 40374,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20398,
@@ -6110,7 +7046,11 @@
       "expPerGold": 0.335766,
       "seasons": 1,
       "fruitId": 40398,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20457,
@@ -6136,7 +7076,11 @@
       "expPerGold": 0.335766,
       "seasons": 1,
       "fruitId": 40457,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20107,
@@ -6162,7 +7106,11 @@
       "expPerGold": 0.32987,
       "seasons": 1,
       "fruitId": 40107,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 21084,
@@ -6188,7 +7136,11 @@
       "expPerGold": 0.32987,
       "seasons": 1,
       "fruitId": 41084,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 21111,
@@ -6214,7 +7166,11 @@
       "expPerGold": 0.32987,
       "seasons": 1,
       "fruitId": 41111,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20117,
@@ -6240,7 +7196,11 @@
       "expPerGold": 0.32987,
       "seasons": 1,
       "fruitId": 40117,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20119,
@@ -6266,7 +7226,11 @@
       "expPerGold": 0.325926,
       "seasons": 1,
       "fruitId": 40119,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20173,
@@ -6292,7 +7256,11 @@
       "expPerGold": 0.325926,
       "seasons": 1,
       "fruitId": 40173,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20125,
@@ -6318,7 +7286,11 @@
       "expPerGold": 0.325926,
       "seasons": 1,
       "fruitId": 40125,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     },
     {
       "seedId": 20189,
@@ -6344,7 +7316,11 @@
       "expPerGold": 0.325926,
       "seasons": 1,
       "fruitId": 40189,
-      "fruitCount": 200
+      "fruitCount": 200,
+      "expRoot": 0,
+      "expAlter": 0,
+      "fruitRoot": 0,
+      "fruitAlter": 0
     }
   ]
 }
