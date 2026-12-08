@@ -22,6 +22,8 @@ interface CollectionItem {
   localFile: string;
   displayOrder: number;
   starScores: StarScore[];
+  /** 1~5 星形态图（public/collect_stars/<itemId>_<star>.png），缺省时退回 localFile */
+  starImages?: string[];
 }
 interface Group {
   groupName: string;
@@ -93,7 +95,9 @@ function ItemCard({ item, onOpen }: { item: CollectionItem; onOpen: (i: Collecti
       </div>
       <div className="px-0.5">
         <div className="font-bold text-[11px] sm:text-xs text-[var(--ink)] leading-snug line-clamp-1">{item.name}</div>
-        <div className="text-[11px] text-[var(--ink-mute)] mt-0.5">基础 {item.starScores[0]?.score || 0} 分</div>
+        <div className="text-[11px] text-[var(--ink-mute)] mt-0.5 whitespace-nowrap">
+          {item.starScores[0]?.score || 0} → {item.starScores[4]?.score || 0} 分
+        </div>
       </div>
     </button>
   );
@@ -182,6 +186,128 @@ function SeriesCard({ s, onOpen }: { s: Series; onOpen: (i: CollectionItem) => v
         )}
       </AnimatePresence>
     </div>
+  );
+}
+
+/**
+ * 藏品详情：同一件藏品升星后美术形态会变（蘑菇变多、配色改变），
+ * 所以这里做成类似「作物成长阶段」的形态切换：上面大图，下面 1~5 星缩略图。
+ */
+function CollectDetailCard({ item, series, onClose }: { item: CollectionItem; series?: Series; onClose: () => void }) {
+  const [star, setStar] = React.useState(1);
+  const accent = RARITY_ACCENT[item.rarity] || RARITY_ACCENT[1];
+  const score = item.starScores.find(s => s.star === star)?.score || 0;
+  const baseScore = item.starScores[0]?.score || 0;
+  const need = series?.starLevels.find(l => l.starLevel === star);
+  const forms = item.starImages?.length ? item.starImages : null;
+  const img = publicUrl(forms?.[star - 1] || `item_images/${item.localFile}`);
+
+  return (
+    <motion.div initial={{ scale: 0.94, y: 12 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.94, y: 12 }}
+      className="sticker-lg w-full max-w-sm sm:max-w-2xl overflow-hidden max-h-[90vh] overflow-y-auto"
+      onClick={e => e.stopPropagation()}>
+
+      {/* 标题 */}
+      <div className="flex items-start gap-2 px-4 pt-4">
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-1.5 flex-wrap">
+            <h3 className="font-display font-bold text-base text-[var(--ink)]">{item.name}</h3>
+            <span className="chip" style={{ fontSize: '0.55rem', padding: '0.05rem 0.4rem', background: accent.bg, color: accent.deep }}>
+              {item.rarityName}
+            </span>
+          </div>
+          <div className="text-[11px] text-[var(--ink-mute)] mt-0.5">{series?.name}</div>
+        </div>
+        <button onClick={onClose} className="w-6 h-6 rounded-full flex items-center justify-center hover:bg-[var(--bg-2)] flex-shrink-0" aria-label="关闭">
+          <X size={13} className="text-[var(--ink-mute)]" />
+        </button>
+      </div>
+
+      {/* 手机：竖排；PC：左图右信息（大图 248px，缩略图 56px） */}
+      <div className="px-4 pb-4 mt-3 sm:flex sm:gap-5 sm:items-start">
+
+        <div className="sm:w-[300px] sm:flex-shrink-0">
+          <div className="relative rounded-2xl flex items-center justify-center py-3 sm:py-4"
+            style={{ background: accent.bg }}>
+            <RemoteImage urls={[img]} name={`${item.name} ★${star}`} className="w-40 h-40 sm:w-[248px] sm:h-[248px]" />
+            <span className="absolute bottom-2 right-2 chip" style={{ fontSize: '0.6rem', background: 'rgba(255,255,255,.92)', color: 'var(--sun-deep)' }}>
+              {'★'.repeat(star)}
+            </span>
+          </div>
+
+          {/* 形态切换 */}
+          <div className="grid grid-cols-5 gap-1.5 mt-2">
+            {[1, 2, 3, 4, 5].map(n => {
+              const active = n === star;
+              const disabled = !forms && n > 1;
+              return (
+                <button key={n} type="button" disabled={disabled}
+                  onClick={() => setStar(n)}
+                  className="rounded-xl pt-1 pb-1 transition-all"
+                  style={{
+                    background: active ? accent.bg : 'var(--bg-2)',
+                    border: active ? `1.5px solid ${accent.deep}` : '1.5px solid transparent',
+                    opacity: disabled ? 0.35 : 1,
+                    cursor: disabled ? 'default' : 'pointer',
+                  }}
+                  aria-label={`${n} 星形态`}>
+                  <div className="h-10 sm:h-16 flex items-center justify-center">
+                    <img src={publicUrl(forms?.[n - 1] || `item_images/${item.localFile}`)} alt=""
+                      className="w-9 h-9 sm:w-14 sm:h-14 object-contain" loading="lazy" />
+                  </div>
+                  <div className="text-[10px] sm:text-[11px] font-mono text-center"
+                    style={{ color: active ? accent.deep : 'var(--ink-mute)' }}>{n}★</div>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="mt-3 sm:mt-0 sm:flex-1 sm:min-w-0 sm:flex sm:flex-col space-y-2.5">
+          <div className="grid grid-cols-2 gap-2">
+            <div className="rounded-xl p-2 sm:p-2.5" style={{ background: 'var(--bg-2)' }}>
+              <div className="text-[10px] sm:text-[11px] text-[var(--ink-mute)]">当前评分</div>
+              <div className="font-mono font-bold text-sm sm:text-lg text-[var(--ink)]">
+                {score}
+                {star > 1 && baseScore > 0 && (
+                  <span className="text-[10px] sm:text-[11px] font-normal ml-1" style={{ color: 'var(--success-fg)' }}>
+                    +{Math.round(((score - baseScore) / baseScore) * 100)}%
+                  </span>
+                )}
+              </div>
+            </div>
+            <div className="rounded-xl p-2 sm:p-2.5" style={{ background: 'var(--bg-2)' }}>
+              <div className="text-[10px] sm:text-[11px] text-[var(--ink-mute)]">升星消耗</div>
+              <div className="text-[11px] sm:text-xs font-bold text-[var(--ink)] leading-tight mt-0.5">
+                {!need || star === 1
+                  ? '获得即 1 星'
+                  : `需同名 ${need.needItems} 件${need.gold > 0 ? ` + ${fmtGold(need.gold)}` : ''}`}
+              </div>
+            </div>
+          </div>
+
+          {/* PC 端补一张全星级评分表，填满右栏 */}
+          <div className="hidden sm:block rounded-xl p-2.5" style={{ background: 'var(--bg-2)' }}>
+            <div className="text-[11px] font-bold text-[var(--ink-mute)] mb-1.5">各星评分</div>
+            <div className="flex gap-1.5">
+              {item.starScores.map(s2 => (
+                <div key={s2.star} className="flex-1 rounded-lg py-1 text-center"
+                  style={{ background: s2.star === star ? accent.bg : 'var(--surface)' }}>
+                  <div className="text-[11px] font-bold" style={{ color: 'var(--sun-deep)' }}>{s2.star}★</div>
+                  <div className="font-mono text-[11px] font-bold text-[var(--ink)]">{s2.score}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <p className="text-[11px] sm:text-xs text-[var(--ink-soft)] leading-relaxed">{item.desc}</p>
+
+          <div className="text-[11px] text-[var(--ink-mute)] flex items-center gap-1 sm:mt-auto sm:pt-1">
+            <Lock size={9} /> 仅在蓝晶土地上触发藏品变异后获得，不可被好友偷取
+          </div>
+        </div>
+      </div>
+    </motion.div>
   );
 }
 
@@ -281,48 +407,10 @@ export default function CollectionAtlasTab() {
               className="fixed inset-0 z-50 flex items-center justify-center p-4"
               style={{ background: 'rgba(15,23,42,.55)' }}
               onClick={() => setDetail(null)}>
-              <motion.div initial={{ scale: 0.94, y: 12 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.94, y: 12 }}
-                className="sticker-lg w-full max-w-sm overflow-hidden"
-                onClick={e => e.stopPropagation()}>
-                <div className="flex items-start gap-3 p-4">
-                  <div className="w-20 h-20 rounded-2xl flex items-center justify-center flex-shrink-0"
-                    style={{ background: 'var(--surface-soft)' }}>
-                    <RemoteImage urls={[publicUrl(`item_images/${detail.localFile}`)]} name={detail.name}
-                      className="w-16 h-16" rounded />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <h3 className="font-display font-bold text-base text-[var(--ink)]">{detail.name}</h3>
-                      <span className="chip" style={{
-                        fontSize: '0.55rem', padding: '0.05rem 0.4rem',
-                        background: (RARITY_ACCENT[detail.rarity] || RARITY_ACCENT[1]).bg,
-                        color: (RARITY_ACCENT[detail.rarity] || RARITY_ACCENT[1]).deep,
-                      }}>{detail.rarityName}</span>
-                    </div>
-                    <p className="text-[11px] text-[var(--ink-soft)] mt-1 leading-relaxed">{detail.desc}</p>
-                  </div>
-                  <button onClick={() => setDetail(null)} className="w-6 h-6 rounded-full flex items-center justify-center hover:bg-[var(--bg-2)] flex-shrink-0">
-                    <X size={13} className="text-[var(--ink-mute)]" />
-                  </button>
-                </div>
-                <div className="px-4 pb-4">
-                  <div className="rounded-xl p-2.5" style={{ background: 'var(--bg-2)' }}>
-                    <div className="text-[11px] font-bold text-[var(--ink-mute)] mb-1.5">各星级单件评分</div>
-                    <div className="flex gap-1.5">
-                      {detail.starScores.map(s => (
-                        <div key={s.star} className="flex-1 rounded-lg py-1 text-center"
-                          style={{ background: 'var(--surface)' }}>
-                          <div className="text-[11px] font-bold" style={{ color: 'var(--sun-deep)' }}>{'★'.repeat(s.star)}</div>
-                          <div className="font-mono text-[11px] font-bold text-[var(--ink)]">{s.score}</div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="text-[11px] text-[var(--ink-mute)] mt-2 flex items-center gap-1">
-                    <Lock size={9} /> 仅在蓝晶土地上触发藏品变异后获得，不可被好友偷取
-                  </div>
-                </div>
-              </motion.div>
+              <CollectDetailCard
+                item={detail}
+                series={SERIES.find(x => x.seriesId === detail.seriesId)}
+                onClose={() => setDetail(null)} />
             </motion.div>
           )}
         </AnimatePresence>

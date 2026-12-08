@@ -4,11 +4,13 @@ import { Search, X, Sprout, Coins, Star, Package, Clock, Repeat } from 'lucide-r
 import seedsData from '../data/seeds.json';
 import plantData from '../data/Plant.json';
 import itemsData from '../data/items.json';
+import fruitPricesData from '../data/fruit_prices.json';
 import releaseBatches from '../data/release_batches.json';
-import { CropImage, GrowthPhases, Portal, EmptyState, StatTile as StatTileBase } from './shared';
+import { CropImage, GrowthPhases, Portal, EmptyState, StatTile as StatTileBase, expPerHarvest, fruitPerHarvest, getExpLevel, saveExpLevel } from './shared';
 import { SegmentedTabs } from './ui';
 
 const seedsList = Array.isArray(seedsData) ? seedsData : (seedsData.rows || []);
+const FRUIT_PRICES: Record<string, number> = (fruitPricesData as any).prices || {};
 
 // ── 图鉴作物分组规则（用户约定，勿改顺序）──────────────────────
 //   1 最新发布 → 2 天工(4) → 3 珍品(3) → 4 稀有(2) → 5 普通(1)
@@ -58,6 +60,14 @@ export default function CropAtlasTab() {
   const [search, setSearch] = React.useState('');
   const [seasonFilter, setSeasonFilter] = React.useState<'all' | '1' | '2'>('all');
   const [detail, setDetail] = React.useState<any>(null);
+  // 特殊种子的经验随等级成长（exp_root=1.6），图鉴没有「当前等级」概念，
+  // 用一个可保存的估算等级代替，默认 100 级。
+  const [expLevel, setExpLevel] = React.useState<number>(() => (typeof window === 'undefined' ? 100 : getExpLevel()));
+  const onExpLevelChange = (v: number) => {
+    const n = Math.max(1, Math.min(300, Math.round(v) || 100));
+    setExpLevel(n);
+    saveExpLevel(n);
+  };
 
   const filtered = seedsList
     .filter((s: any) => {
@@ -119,6 +129,17 @@ export default function CropAtlasTab() {
           />
           <span className="ml-auto text-[11px] font-mono text-[var(--ink-mute)] tnum">显示 {filtered.length}</span>
         </div>
+        <div className="flex items-center gap-2 px-2 text-[11px] text-[var(--ink-mute)]">
+          <Star size={12} strokeWidth={2.5} className="text-[var(--plum)] flex-shrink-0" />
+          <span className="flex-shrink-0">经验按</span>
+          <input
+            type="number" min={1} max={300} value={expLevel}
+            onChange={e => onExpLevelChange(Number(e.target.value))}
+            className="input-line w-16 text-center font-mono tnum py-0.5 text-[12px]"
+            aria-label="经验估算等级" />
+          <span className="flex-shrink-0">级估算</span>
+          <span className="ml-auto text-[var(--ink-mute)]/80 hidden sm:inline">特殊种子经验随等级成长</span>
+        </div>
       </div>
 
       {/* Grouped Grid：最新发布 → 天工 → 珍品 → 稀有 → 普通 */}
@@ -154,7 +175,7 @@ export default function CropAtlasTab() {
                 <div className="text-center">
                   <div className="font-bold text-sm sm:text-base text-[var(--ink)] truncate">{s.name}</div>
                   <div className="text-[11px] sm:text-[11px] text-[var(--ink-mute)] mt-1 flex items-center justify-center gap-1.5">
-                    <span className="flex items-center gap-0.5"><Star size={9} className="text-[var(--plum)]" />{s.exp}</span>
+                    <span className="flex items-center gap-0.5"><Star size={9} className="text-[var(--plum)]" />{expPerHarvest(s, expLevel)}</span>
                     <span className="text-[var(--line-strong)]">·</span>
                     <span className="flex items-center gap-0.5"><Coins size={9} className="text-[var(--sun-deep)]" />{s.price}</span>
                   </div>
@@ -232,11 +253,20 @@ export default function CropAtlasTab() {
                   <div className="section-eyebrow mb-2">作物属性</div>
                   <div className="grid grid-cols-2 gap-2 sm:gap-3">
                     <StatTileBase label="购买价格" value={detail.price} color="sun" icon={<Coins size={12} strokeWidth={2.5} style={{ color: 'var(--sun-deep)' }} />} />
-                    <StatTileBase label="生长经验" value={detail.exp} color="plum" icon={<Star size={12} strokeWidth={2.5} style={{ color: 'var(--plum-deep)' }} />} />
-                    <StatTileBase label="果实产量" value={`${detail.fruitCount} 个`} color="leaf" icon={<Package size={12} strokeWidth={2.5} style={{ color: 'var(--leaf-deep)' }} />} />
+                    <StatTileBase label={`生长经验 · Lv${expLevel}`} value={expPerHarvest(detail, expLevel)} color="plum" icon={<Star size={12} strokeWidth={2.5} style={{ color: 'var(--plum-deep)' }} />} />
+                    <StatTileBase label={`果实产量 · Lv${expLevel}`} value={`${fruitPerHarvest(detail, expLevel)} 个`} color="leaf" icon={<Package size={12} strokeWidth={2.5} style={{ color: 'var(--leaf-deep)' }} />} />
+                    <StatTileBase label="收入/季" value={(() => {
+                      const p = FRUIT_PRICES[String(detail.fruitId)] || 0;
+                      const v = p * fruitPerHarvest(detail, expLevel);
+                      if (!v) return '—';
+                      if (v < 10000) return `${v}`;
+                      // 与游戏一致：截断到 2 位有效数字（83,600 → 8.3万；138,720 → 13万）
+                      const wan = v / 10000;
+                      return `${wan >= 10 ? Math.floor(wan) : (Math.floor(wan * 10) / 10).toFixed(1)}万`;
+                    })()} color="sun" icon={<Coins size={12} strokeWidth={2.5} style={{ color: 'var(--sun-deep)' }} />} />
                     <StatTileBase label="种植周期" value={detail.growTimeStr} color="sky" icon={<Clock size={12} strokeWidth={2.5} style={{ color: 'var(--sky-deep)' }} />} />
                     <StatTileBase label="季数" value={`${detail.seasons} 季`} color="orange" icon={<Repeat size={12} strokeWidth={2.5} style={{ color: 'var(--orange-deep)' }} />} />
-                    <StatTileBase label="经验/小时" value={detail.expPerHour?.toFixed(0) || '-'} color="berry" icon={<Sprout size={12} strokeWidth={2.5} style={{ color: 'var(--berry-deep)' }} />} />
+                    <StatTileBase label="经验/小时" value={detail.growTimeSec > 0 ? Math.round(expPerHarvest(detail, expLevel) / (detail.growTimeSec / 3600)).toString() : '-'} color="berry" icon={<Sprout size={12} strokeWidth={2.5} style={{ color: 'var(--berry-deep)' }} />} />
                   </div>
                 </div>
 

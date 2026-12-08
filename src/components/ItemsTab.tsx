@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ShoppingBag, X, Search, ZoomIn, Coins } from 'lucide-react';
 import itemsData from '../data/items.json';
 import releaseBatches from '../data/release_batches.json';
-import { CropImage, RemoteImage, itemImageUrls, atlasSeedImageUrl, goldSeedIds, Portal, RowCard, EmptyState, GrowthPhases, getGrade, StatTile, parseGrowPhasesStr } from './shared';
+import { CropImage, RemoteImage, itemImageUrls, atlasSeedImageUrl, goldSeedIds, Portal, RowCard, EmptyState, GrowthPhases, getGrade, StatTile, parseGrowPhasesStr, expPerHarvest, getExpLevel } from './shared';
 import { CategoryRail } from './ui';
 import { itemCategoryIcon } from './itemCategoryIcons';
 
@@ -213,10 +213,13 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
   }, [onCategoryChange]);
   const [goldDetail, setGoldDetail] = React.useState<GoldDetail | null>(null);
   const [query, setQuery] = React.useState('');
+
   // 活动玩法(32) 多级导航：玩法 → 子分类 → 内容
   const [playMode, setPlayMode] = React.useState<'wish' | 'treasure'>('wish');
   const [wishDirId, setWishDirId] = React.useState(1);
   const [charmTypeId, setCharmTypeId] = React.useState('进攻类');
+  // 种子经验随等级成长（exp_root=1.6），与图鉴共用同一个估算等级
+  const expLevel = React.useMemo(() => getExpLevel(), []);
 
   // 非受控模式下，父组件传入新的 initialCategoryId 时切换分类
   React.useEffect(() => {
@@ -586,7 +589,7 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
                           {item.name}
                         </div>
                         <div className="text-[11px] text-[var(--ink-mute)] font-mono mt-0.5 sm:mt-1">
-                          Lv{item.level} · 经验 {item.exp}
+                          Lv{item.level} · 经验 {expPerHarvest(item, expLevel)}
                           {item.seasons > 1 && <span className="ml-1.5 text-[var(--danger-fg)] font-semibold">· {item.seasons}季</span>}
                         </div>
                       </div>
