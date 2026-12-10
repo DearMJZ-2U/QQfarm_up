@@ -18,6 +18,7 @@ import HomeTab from './components/HomeTab';
 import BackToTop from './components/BackToTop';
 import WeChatGroupModal, { WeChatGroupIcon } from './components/WeChatGroupModal';
 import DonateModal from './components/DonateModal';
+import { shouldShowWechatGroupPopup, markWechatGroupPopupShown } from './wechat-group';
 
 import { Icon, IconButton, SegmentedTabs, Sheet, TabBar, SideNav, CategoryRail } from './components/ui';
 import { SKINS, DEFAULT_SKIN, SKIN_STORAGE_KEY, type SkinId } from './skins';
@@ -36,9 +37,6 @@ import costumeData from './data/costume_atlas.json';
 import mutationData from './data/mutation_atlas.json';
 import ranchData from './data/ranch_atlas.json';
 import collectionData from './data/collection_atlas.json';
-
-// 加微信群弹窗：开屏自动弹过就算「已提示」，避免每次刷新/跳转都糊在脸上
-const WECHAT_GROUP_SHOWN_KEY = 'qqfarm_wechatgroup_shown';
 
 // 蜜薯结论条配色：与计算器内部语义一致
 const QUOTE_TONE: Record<string, { bg: string; fg: string }> = {
@@ -110,17 +108,18 @@ export default function App() {
     localStorage.setItem('qqfarm_theme', next);
   };
 
-  // 开屏自动弹「加微信群」：整个浏览器只弹一次
+  // 开屏弹「加微信群」：换码后必弹，同一张码满 7 天再提醒一次
   useEffect(() => {
-    if (localStorage.getItem(WECHAT_GROUP_SHOWN_KEY)) return;
-    const t = window.setTimeout(() => setWechatGroupOpen(true), 600);
+    if (!shouldShowWechatGroupPopup()) return;
+    const t = window.setTimeout(() => {
+      setWechatGroupOpen(true);
+      // 弹出即记账：用户开着弹窗刷新、或关得太快都不影响，7 天后再提醒
+      markWechatGroupPopupShown();
+    }, 600);
     return () => window.clearTimeout(t);
   }, []);
 
-  const closeWechatGroup = () => {
-    setWechatGroupOpen(false);
-    try { localStorage.setItem(WECHAT_GROUP_SHOWN_KEY, '1'); } catch { /* 隐私模式写不进去就算了 */ }
-  };
+  const closeWechatGroup = () => setWechatGroupOpen(false);
 
   const atlasNav = useMemo(
     () => ATLAS_TABS.map((t) => ({ ...t, count: atlasSubTabCount(t.id) })),

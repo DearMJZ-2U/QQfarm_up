@@ -18,7 +18,8 @@ export function WeChatGroupIcon({ size = 16, className = '', style }: { size?: n
   );
 }
 
-// 微信群二维码是 7 天临时码：过期后换掉 public/wechat-group-qr.png 并同步改 expiresOn
+// 微信群二维码是 7 天临时码：换掉 public/wechat-group-qr.png 并同步改 wechat-group.ts 的 EXPIRES_ON
+// （改完会自动重新弹一次：EXPIRES_ON 同时是二维码版本指纹）
 function isQrExpired(iso?: string) {
   if (!iso) return false;
   const end = new Date(`${iso}T23:59:59`);
@@ -72,11 +73,11 @@ export default function WeChatGroupModal({ open, onClose }: { open: boolean; onC
           <span className="ml-auto text-[13px] font-semibold text-[var(--text)] truncate">{WECHAT_GROUP.name}</span>
         </div>
 
-        {/* 二维码是 7 天临时码，提前说明免得扫了才发现失效 */}
+        {/* 二维码是 7 天临时码，提前说明免得扫了才发现失效；顺带说明「每周弹一次」不是 bug */}
         <div className="rounded-[8px] px-3 py-2 text-[11px] leading-relaxed text-[var(--text-tertiary)] bg-[var(--bg-subtle)]">
           {expired
             ? '本期二维码已过期，作者更新后即可重新扫码进群。'
-            : `有效期至 ${expiresLabel || '更新后'}，过期请稍后再来扫。`}
+            : `有效期至 ${expiresLabel || '更新后'} · 每周换一张，过期请稍后再来扫。`}
         </div>
       </div>
     </Dialog>
