@@ -28,7 +28,12 @@ export function Card({ padding = 'md', interactive, onClick, className = '', chi
       <button
         type="button"
         onClick={onClick}
-        className={`${base} text-left w-full transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] active:bg-[var(--bg-subtle)]`}
+        className={[
+          base,
+          'text-left w-full press',
+          'hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:shadow-[var(--shadow-sm)] hover:-translate-y-px',
+          'active:bg-[var(--bg-subtle)]',
+        ].join(' ')}
       >
         {children}
       </button>

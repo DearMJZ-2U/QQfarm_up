@@ -7,14 +7,18 @@ type Size = 'sm' | 'md' | 'lg';
 
 const VARIANT: Record<Variant, string> = {
   primary:
-    'bg-[var(--primary)] text-[var(--on-primary)] hover:bg-[var(--primary-hover)] active:translate-y-px',
+    'bg-[var(--primary)] text-[var(--on-primary)] hover:bg-[var(--primary-hover)] shadow-[var(--shadow-xs)] hover:shadow-[var(--shadow-sm)]',
   secondary:
-    'bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:bg-[var(--bg-subtle)] active:bg-[var(--bg-subtle)]',
+    'bg-[var(--surface)] text-[var(--text)] border border-[var(--border)] hover:bg-[var(--bg-subtle)] hover:border-[var(--border-strong)]',
   ghost:
     'bg-transparent text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text)]',
   danger:
-    'bg-[var(--danger-fg)] text-white hover:brightness-110 active:translate-y-px',
+    'bg-[var(--danger-fg)] text-white hover:brightness-110',
 };
+
+/** 所有按钮共用的按压反馈：按下微缩、松手回弹 */
+const PRESS =
+  'transition-[transform,background,border-color,box-shadow,color,filter] duration-150 ease-out active:scale-[0.97]';
 
 const SIZE: Record<Size, string> = {
   sm: 'h-8 px-3 gap-1 text-[12px] rounded-[6px]',
@@ -52,7 +56,8 @@ export function Button({
       disabled={disabled || loading}
       className={[
         'inline-flex items-center justify-center font-semibold whitespace-nowrap select-none',
-        'transition-colors disabled:opacity-45 disabled:pointer-events-none',
+        PRESS,
+        'disabled:opacity-45 disabled:pointer-events-none',
         VARIANT[variant],
         SIZE[size],
         block ? 'w-full' : '',
@@ -89,7 +94,8 @@ export function IconButton({
       title={label}
       className={[
         'inline-flex items-center justify-center w-11 h-11 rounded-[8px]',
-        'transition-colors disabled:opacity-45 disabled:pointer-events-none',
+        PRESS,
+        'disabled:opacity-45 disabled:pointer-events-none',
         VARIANT[variant],
         className,
       ].filter(Boolean).join(' ')}

@@ -1,4 +1,4 @@
-export type SkinId = 'farm' | 'fresh' | 'harvest';
+export type SkinId = 'qinghe' | 'haiyan' | 'mitao' | 'farm' | 'fresh' | 'harvest';
 
 export interface SkinDef {
   id: SkinId;
@@ -12,8 +12,29 @@ export interface SkinDef {
  * 皮肤清单。
  * 实际配色在 src/index.css 的 [data-skin="..."] 区块里定义；
  * 这里只放选择器需要的元信息，避免 UI 与样式表各写一份色值。
+ *
+ * 前三套是新设计（青禾 / 海盐 / 蜜桃），默认皮肤是「青禾」；
+ * 后三套是旧皮肤（田园 / 清新 / 丰收），保留以便老用户继续使用。
  */
 export const SKINS: SkinDef[] = [
+  {
+    id: 'qinghe',
+    name: '青禾',
+    desc: '雾绿底 · 深林绿',
+    swatch: ['#F2F6F2', '#2F7D52', '#C08A1B'],
+  },
+  {
+    id: 'haiyan',
+    name: '海盐',
+    desc: '冷白底 · 雾蓝',
+    swatch: ['#F2F5FA', '#2C6DBE', '#C08A1B'],
+  },
+  {
+    id: 'mitao',
+    name: '蜜桃',
+    desc: '暖白底 · 珊瑚',
+    swatch: ['#FAF4F1', '#BC4528', '#C08A1B'],
+  },
   {
     id: 'farm',
     name: '田园',
@@ -34,6 +55,6 @@ export const SKINS: SkinDef[] = [
   },
 ];
 
-export const DEFAULT_SKIN: SkinId = 'farm';
+export const DEFAULT_SKIN: SkinId = 'qinghe';
 
 export const SKIN_STORAGE_KEY = 'qqfarm_skin';

@@ -1,23 +1,72 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useState } from 'react';
+import { MotionConfig, AnimatePresence, motion } from 'motion/react';
 import { Sun, Moon, MoreHorizontal, Coffee, Info, Wheat } from 'lucide-react';
 
-import CalculatorHub, { type CalcMode } from './components/CalculatorHub';
-import LevelSearchTab from './components/LevelSearchTab';
-import LandUpgradeCalcTab from './components/LandUpgradeCalcTab';
-import LandAtlasTab from './components/LandAtlasTab';
-import CropAtlasTab from './components/CropAtlasTab';
-import ItemsTab from './components/ItemsTab';
-import MutationAtlasTab from './components/MutationAtlasTab';
-import CostumeAtlasTab from './components/CostumeAtlasTab';
-import RanchAtlasTab from './components/RanchAtlasTab';
-import CollectionAtlasTab from './components/CollectionAtlasTab';
-import PedestalAtlasTab from './components/PedestalAtlasTab';
-import RanchOverviewTab from './components/RanchOverviewTab';
 import HomeTab from './components/HomeTab';
+import type { CalcMode } from './components/CalculatorHub';
 import BackToTop from './components/BackToTop';
 import WeChatGroupModal, { WeChatGroupIcon } from './components/WeChatGroupModal';
 import DonateModal from './components/DonateModal';
 import { shouldShowWechatGroupPopup, markWechatGroupPopupShown } from './wechat-group';
+
+/* ══════════════════════════════════════════════════════════════
+   按页拆包：首屏只加载首页 + 外壳，其余页面切成独立 chunk。
+   全部 chunk 在空闲时预取（prefetchAll），所以切页时不会等下载，
+   首屏体积却能小一大截。
+   ══════════════════════════════════════════════════════════════ */
+const loaders = {
+  calc: () => import('./components/CalculatorHub'),
+  crops: () => import('./components/CropAtlasTab'),
+  lands: () => import('./components/LandAtlasTab'),
+  mutation: () => import('./components/MutationAtlasTab'),
+  costume: () => import('./components/CostumeAtlasTab'),
+  ranch: () => import('./components/RanchAtlasTab'),
+  collection: () => import('./components/CollectionAtlasTab'),
+  pedestal: () => import('./components/PedestalAtlasTab'),
+  items: () => import('./components/ItemsTab'),
+  level: () => import('./components/LevelSearchTab'),
+  land: () => import('./components/LandUpgradeCalcTab'),
+  ranchOverview: () => import('./components/RanchOverviewTab'),
+};
+
+const CalculatorHub = lazy(loaders.calc);
+const CropAtlasTab = lazy(loaders.crops);
+const LandAtlasTab = lazy(loaders.lands);
+const MutationAtlasTab = lazy(loaders.mutation);
+const CostumeAtlasTab = lazy(loaders.costume);
+const RanchAtlasTab = lazy(loaders.ranch);
+const CollectionAtlasTab = lazy(loaders.collection);
+const PedestalAtlasTab = lazy(loaders.pedestal);
+const ItemsTab = lazy(loaders.items);
+const LevelSearchTab = lazy(loaders.level);
+const LandUpgradeCalcTab = lazy(loaders.land);
+const RanchOverviewTab = lazy(loaders.ranchOverview);
+
+let prefetched = false;
+function prefetchAll() {
+  if (prefetched) return;
+  prefetched = true;
+  // 逐个预取，失败不影响已加载的页面
+  for (const load of Object.values(loaders)) {
+    load().catch(() => { /* 忽略：真正进入该页时再加载一次 */ });
+  }
+}
+
+/** 切页时的骨架屏：结构与常见页面一致，避免内容突然出现导致跳动 */
+function TabSkeleton() {
+  return (
+    <div className="space-y-4" aria-busy="true" aria-live="polite">
+      <div className="skeleton h-20 w-full" />
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div className="skeleton h-20" />
+        <div className="skeleton h-20" />
+        <div className="skeleton h-20" />
+        <div className="skeleton h-20" />
+      </div>
+      <div className="skeleton h-64 w-full" />
+    </div>
+  );
+}
 
 import { Icon, IconButton, SegmentedTabs, Sheet, TabBar, SideNav, CategoryRail } from './components/ui';
 import { SKINS, DEFAULT_SKIN, SKIN_STORAGE_KEY, type SkinId } from './skins';
@@ -74,6 +123,27 @@ export default function App() {
   const [wechatGroupOpen, setWechatGroupOpen] = useState(false);
   const [donateOpen, setDonateOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
+  // 顶栏：滚过一段后加深描边与阴影，和内容拉开层次
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 6);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // 首屏渲染完、浏览器空闲后预取其余页面的 chunk —— 切页零等待
+  useEffect(() => {
+    const idle = (window as any).requestIdleCallback as undefined | ((cb: () => void, opts?: { timeout: number }) => number);
+    const t = idle
+      ? idle(() => prefetchAll(), { timeout: 2500 })
+      : window.setTimeout(prefetchAll, 1200);
+    return () => {
+      if (idle && (window as any).cancelIdleCallback) (window as any).cancelIdleCallback(t);
+      else window.clearTimeout(t as number);
+    };
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -208,7 +278,7 @@ export default function App() {
       case 'tools':
         return (
           <div className="space-y-4">
-            <div className="sticky top-14 z-10 -mx-4 px-4 py-2 bg-[var(--bg)]">
+            <div className="sticky top-14 z-10 -mx-4 px-4 py-2 glass-bg">
               <SegmentedTabs
                 items={TOOLS_TABS}
                 value={sub}
@@ -233,6 +303,7 @@ export default function App() {
   const hideBackToTop = route.tab === 'tools' && sub === 'ranch';
 
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-[100dvh] bg-[var(--bg)] text-[var(--text)]">
 
       {/* 桌面端固定侧栏 */}
@@ -252,7 +323,7 @@ export default function App() {
           <button
             type="button"
             onClick={toggleTheme}
-            className="w-full flex items-center gap-2.5 h-9 px-2 rounded-[6px] text-[13px] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] transition-colors"
+            className="w-full flex items-center gap-2.5 h-9 px-2 rounded-[6px] text-[13px] text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] transition-colors active:scale-[0.98]"
           >
             <Icon as={theme === 'dark' ? Sun : Moon} size="sm" />
             <span>{theme === 'dark' ? '切换到浅色' : '切换到深色'}</span>
@@ -261,17 +332,33 @@ export default function App() {
       />
 
       <div className="lg:pl-[var(--sidebar-w)]">
-        {/* 顶栏 */}
+        {/* 顶栏：玻璃拟态 + 滚动后加深描边 */}
         <header
-          className="sticky top-0 z-[20] h-14 flex items-center gap-1 px-4 lg:px-8 border-b border-[var(--border)] backdrop-blur-md"
-          style={{ backgroundColor: 'color-mix(in srgb, var(--surface) 86%, transparent)' }}
+          className={[
+            'sticky top-0 z-[20] h-14 flex items-center gap-1 px-4 lg:px-8 glass',
+            'border-b transition-[border-color,box-shadow] duration-200',
+            scrolled
+              ? 'border-[var(--border)] shadow-[var(--shadow-sm)]'
+              : 'border-transparent',
+          ].join(' ')}
         >
           <div className="flex-1 min-w-0 flex items-center gap-2">
             <span className="lg:hidden w-7 h-7 rounded-[6px] grid place-items-center bg-[var(--primary)] text-[var(--on-primary)] shrink-0">
               <Icon as={Wheat} size="sm" />
             </span>
             <div className="min-w-0 leading-tight">
-              <div className="text-[15px] font-bold truncate">{pageTitle}</div>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={pageTitle}
+                  initial={{ opacity: 0, y: 4 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -4 }}
+                  transition={{ duration: 0.16 }}
+                  className="text-[15px] font-bold truncate"
+                >
+                  {pageTitle}
+                </motion.div>
+              </AnimatePresence>
               {subName && (
                 <div className="text-[11px] text-[var(--text-tertiary)] truncate">{subName}</div>
               )}
@@ -283,7 +370,7 @@ export default function App() {
             onClick={() => setWechatGroupOpen(true)}
             aria-label="加微信群"
             title="加微信群"
-            className="w-11 h-11 rounded-[8px] grid place-items-center hover:bg-[var(--bg-subtle)] transition-colors"
+            className="w-11 h-11 rounded-[8px] grid place-items-center hover:bg-[var(--bg-subtle)] transition-[background,transform] duration-150 active:scale-95"
             style={{ color: 'var(--wechat)' }}
           >
             <WeChatGroupIcon size={20} />
@@ -294,7 +381,7 @@ export default function App() {
             onClick={() => setDonateOpen(true)}
             aria-label="请作者喝杯咖啡"
             title="请作者喝杯咖啡"
-            className="relative w-11 h-11 rounded-[8px] grid place-items-center hover:bg-[var(--bg-subtle)] transition-colors"
+            className="relative w-11 h-11 rounded-[8px] grid place-items-center hover:bg-[var(--bg-subtle)] transition-[background,transform] duration-150 active:scale-95"
             style={{ color: 'var(--warning-fg)' }}
           >
             {/* 光晕 + 杯子轻晃：每 3.2s 一次，提示这里可以点 */}
@@ -317,8 +404,10 @@ export default function App() {
 
         {/* 内容 */}
         <main className="mx-auto w-full max-w-[var(--content-max)] px-4 lg:px-8 pt-3 lg:pt-6 pb-[calc(64px+env(safe-area-inset-bottom,0px)+20px)] lg:pb-12">
-          <div key={route.tab} className="fade-in">
-            {renderContent()}
+          <div key={route.tab} className="page-enter">
+            <Suspense fallback={<TabSkeleton />}>
+              {renderContent()}
+            </Suspense>
           </div>
         </main>
       </div>
@@ -347,9 +436,9 @@ export default function App() {
                     onClick={() => setSkin(sk.id)}
                     aria-pressed={active}
                     className={[
-                      'rounded-[10px] border p-2 text-left transition-colors',
+                      'rounded-[10px] border p-2 text-left press',
                       active
-                        ? 'border-[var(--primary)] bg-[var(--primary-subtle)]'
+                        ? 'border-[var(--primary)] bg-[var(--primary-subtle)] shadow-[var(--shadow-xs)]'
                         : 'border-[var(--border)] hover:border-[var(--border-strong)]',
                     ].join(' ')}
                   >
@@ -380,5 +469,6 @@ export default function App() {
       <WeChatGroupModal open={wechatGroupOpen} onClose={closeWechatGroup} />
       <DonateModal open={donateOpen} onClose={() => setDonateOpen(false)} />
     </div>
+    </MotionConfig>
   );
 }

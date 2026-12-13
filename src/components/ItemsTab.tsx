@@ -1,10 +1,10 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import { ShoppingBag, X, Search, ZoomIn, Coins } from 'lucide-react';
 import itemsData from '../data/items.json';
 import releaseBatches from '../data/release_batches.json';
-import { CropImage, RemoteImage, itemImageUrls, atlasSeedImageUrl, goldSeedIds, Portal, RowCard, EmptyState, GrowthPhases, getGrade, StatTile, parseGrowPhasesStr, expPerHarvest, getExpLevel } from './shared';
-import { CategoryRail } from './ui';
+import { CropImage, RemoteImage, itemImageUrls, atlasSeedImageUrl, goldSeedIds, RowCard, EmptyState, GrowthPhases, getGrade, StatTile, parseGrowPhasesStr, expPerHarvest, getExpLevel } from './shared';
+import { CategoryRail, DetailSheet } from './ui';
 import { itemCategoryIcon } from './itemCategoryIcons';
 
 const categories = itemsData.categories;
@@ -59,65 +59,56 @@ const DECOR_SET_META = [
 ];
 
 // 大图预览：装修部件原图是 500×500，卡片上只有 ~120px，看不清细节，点开看大图。
-// 支持 ←/→ 在全部部件间翻页、ESC / 点背景关闭。
+// 支持 ←/→ 在全部部件间翻页、ESC / 点背景 / 下拉关闭。
 function DecorZoom({ items, index, onClose, onIndex }: {
   items: any[]; index: number; onClose: () => void; onIndex: (i: number) => void;
 }) {
-  const item = items[index];
+  const open = index >= 0 && index < items.length;
+  const item = open ? items[index] : null;
   React.useEffect(() => {
+    if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
       if (e.key === 'ArrowLeft') onIndex((index - 1 + items.length) % items.length);
       if (e.key === 'ArrowRight') onIndex((index + 1) % items.length);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [index, items.length, onClose, onIndex]);
-  if (!item) return null;
+  }, [open, index, items.length, onIndex]);
+
   return (
-    <Portal>
-      <motion.div
-        key="decor-zoom"
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6"
-        onClick={onClose}>
-        <div className="absolute inset-0 bg-[var(--ink)]/45 backdrop-blur-sm" />
-        <motion.div
-          key="decor-zoom-panel"
-          initial={{ scale: 0.92, y: 14 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96, opacity: 0 }}
-          transition={{ type: 'spring', damping: 26, stiffness: 300 }}
-          onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-[640px] rounded-3xl p-4 sm:p-6 flex flex-col items-center gap-3"
-          style={{ background: 'var(--bg-paper)', border: '1.5px solid var(--line)', boxShadow: 'var(--shadow-sticker-lg)' }}>
-          <button onClick={onClose}
-            className="absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center z-10"
-            style={{ background: 'var(--bg-2)' }} aria-label="关闭">
-            <X size={18} className="text-[var(--ink-soft)]" />
-          </button>
+    <DetailSheet
+      open={open}
+      onClose={onClose}
+      size="md"
+      title={item?.name ?? ''}
+      chips={item && (
+        <>
+          {item.decoration?.setName && <span className="chip chip-sun">{item.decoration.setName}套</span>}
+          {item.decoration?.slotName && <span className="chip chip-ink">{item.decoration.slotName}</span>}
+        </>
+      )}
+    >
+      {item && (
+        <div className="flex flex-col items-center gap-3">
           <div className="w-full flex items-center justify-center rounded-2xl py-2"
             style={{ background: 'var(--surface)' }}>
             <RemoteImage urls={itemImageUrls(item.iconFile, item.localFile)} name={item.name}
               className="w-[64vw] h-[64vw] max-w-[520px] max-h-[520px]" rounded />
           </div>
-          <div className="flex items-center gap-2 flex-wrap justify-center">
-            <span className="font-display text-lg sm:text-xl font-bold text-[var(--ink)]">{item.name}</span>
-            {item.decoration?.setName && <span className="chip chip-sun">{item.decoration.setName}套</span>}
-            {item.decoration?.slotName && <span className="chip chip-ink">{item.decoration.slotName}</span>}
-          </div>
           {items.length > 1 && (
             <div className="flex items-center gap-3">
               <button type="button" onClick={() => onIndex((index - 1 + items.length) % items.length)}
-                className="w-9 h-9 rounded-full flex items-center justify-center"
+                className="w-9 h-9 rounded-full flex items-center justify-center transition-transform active:scale-90"
                 style={{ background: 'var(--bg-2)' }} aria-label="上一个">‹</button>
               <span className="text-[11px] font-mono text-[var(--ink-mute)] tnum">{index + 1} / {items.length}</span>
               <button type="button" onClick={() => onIndex((index + 1) % items.length)}
-                className="w-9 h-9 rounded-full flex items-center justify-center"
+                className="w-9 h-9 rounded-full flex items-center justify-center transition-transform active:scale-90"
                 style={{ background: 'var(--bg-2)' }} aria-label="下一个">›</button>
             </div>
           )}
-        </motion.div>
-      </motion.div>
-    </Portal>
+        </div>
+      )}
+    </DetailSheet>
   );
 }
 
@@ -186,11 +177,7 @@ function DecorView({ items }: { items: any[] }) {
         ))}
       </div>
 
-      <AnimatePresence>
-        {zoomIndex >= 0 && zoomIndex < flat.length && (
-          <DecorZoom items={flat} index={zoomIndex} onClose={() => setZoomIndex(-1)} onIndex={setZoomIndex} />
-        )}
-      </AnimatePresence>
+      <DecorZoom items={flat} index={zoomIndex} onClose={() => setZoomIndex(-1)} onIndex={setZoomIndex} />
     </>
   );
 }
@@ -213,6 +200,8 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
   }, [onCategoryChange]);
   const [goldDetail, setGoldDetail] = React.useState<GoldDetail | null>(null);
   const [query, setQuery] = React.useState('');
+  // 搜索词延后一拍参与过滤（跨 23 个分类全量扫描），输入框保持跟手
+  const deferredQuery = React.useDeferredValue(query);
 
   // 活动玩法(32) 多级导航：玩法 → 子分类 → 内容
   const [playMode, setPlayMode] = React.useState<'wish' | 'treasure'>('wish');
@@ -341,7 +330,7 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
     }
 
     // 搜索：命中则只留匹配项（并在下方展开跨分类命中，避免"明明有道具却找不到"）
-    const kw = query.trim().toLowerCase();
+    const kw = deferredQuery.trim().toLowerCase();
     if (kw) {
       const hit = (it: any) =>
         String(it.name || '').toLowerCase().includes(kw) ||
@@ -349,11 +338,11 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
       items = items.filter(hit);
     }
     return items;
-  }, [cat, isSeed, isGoldenFruit, isPlay, playMode, wishTextRows, charmRows, query]);
+  }, [cat, isSeed, isGoldenFruit, isPlay, playMode, wishTextRows, charmRows, deferredQuery]);
 
   // 跨分类搜索结果：当前分类没有时，告诉用户它在哪个分类
   const crossHits = React.useMemo(() => {
-    const kw = query.trim().toLowerCase();
+    const kw = deferredQuery.trim().toLowerCase();
     if (!kw) return [];
     const out: Array<{ catId: string; catName: string; catIcon: string; item: any }> = [];
     for (const c of categories) {
@@ -365,7 +354,7 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
       }
     }
     return out;
-  }, [query]);
+  }, [deferredQuery]);
 
   const visibleCount = visibleItems.filter((it: any) => (it as any).kind !== 'groupHeader').length;
 
@@ -558,7 +547,7 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
                 <div><DecorView items={visibleItems} /></div>
               )
             ) : (
-            <div className="p-2.5 sm:p-3 space-y-1.5 sm:space-y-2">
+            <div className="p-2.5 sm:p-3 space-y-1.5 sm:space-y-2 stagger-fade">
               {!cat ? (
                 <EmptyState emoji="🛒" title="数据整理中" />
               ) : visibleCount === 0 ? (
@@ -711,96 +700,56 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
         </div>
       </div>
 
-      <AnimatePresence>
-        {goldDetail && (
-          <Portal>
-            <motion.div
-              key="gold-detail-overlay"
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4"
-              onClick={() => setGoldDetail(null)}>
-              <div className="absolute inset-0 bg-[var(--ink)]/40 backdrop-blur-sm" />
-              <motion.div
-                key="gold-detail-panel"
-                initial={{ y: '100%', scale: 0.95 }}
-                animate={{ y: 0, scale: 1 }}
-                exit={{ y: '100%' }}
-                transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-            onClick={e => e.stopPropagation()}
-            className="relative w-full sm:max-w-4xl lg:max-w-5xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl"
-            style={{ background: 'var(--bg-paper)', border: '1.5px solid var(--line)', boxShadow: 'var(--shadow-sticker-lg)' }}>
-
-            <div className="sticky top-0 z-10 px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between"
-              style={{ background: 'var(--bg-paper)', borderBottom: '1.5px solid var(--line)' }}>
-              <div className="flex items-center gap-3 sm:gap-4">
-                <div className="w-20 h-20 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center"
-                  style={{ background: 'var(--sun-bg)' }}>
-                  <RemoteImage urls={(() => { const u = atlasSeedImageUrl(goldDetail.name); return u ? [u] : itemImageUrls(goldDetail.iconFile, goldDetail.localFile); })()} name={goldDetail.name} className="w-16 h-16 sm:w-28 sm:h-28" rounded />
-                </div>
-                <div>
-                  {(() => {
-                    const g = showGrade ? getGrade(goldDetail.rarity, goldDetail.rarityColor) : null;
-                    return (
-                      <h3
-                        className="font-display text-lg sm:text-2xl font-bold leading-tight"
-                        style={g ? { color: `#${g.color}` } : undefined}
-                        title={g ? `品级：${g.name}` : undefined}>
-                        {goldDetail.name}
-                      </h3>
-                    );
-                  })()}
-                  <div className="text-[11px] sm:text-xs text-[var(--ink-mute)] mt-1 sm:mt-1.5 line-clamp-2 max-w-[14rem] sm:max-w-[18rem]">{goldDetail.desc}</div>
-                </div>
-              </div>
-              <button onClick={() => setGoldDetail(null)}
-                className="w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center flex-shrink-0"
-                style={{ background: 'var(--bg-2)' }}
-                aria-label="关闭">
-                <X size={16} className="text-[var(--ink-soft)] sm:hidden" />
-                <X size={20} className="text-[var(--ink-soft)] hidden sm:block" />
-              </button>
+      <DetailSheet
+        open={!!goldDetail}
+        onClose={() => setGoldDetail(null)}
+        size="xl"
+        title={goldDetail?.name ?? ''}
+        subtitle={goldDetail?.desc}
+        media={goldDetail ? (
+          <RemoteImage urls={(() => { const u = atlasSeedImageUrl(goldDetail.name); return u ? [u] : itemImageUrls(goldDetail.iconFile, goldDetail.localFile); })()} name={goldDetail.name} className="w-14 h-14 sm:w-20 sm:h-20" rounded />
+        ) : null}
+        mediaBg="var(--sun-bg)"
+        headerExtra={goldDetail && (
+          /* 详细作物数据（来自 Plant 表：经验 / 果实数量 / 成长时长 / 季数） */
+          <div className="px-4 sm:px-6 pt-4">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+              <StatTile label="经验" value={goldDetail.exp > 0 ? goldDetail.exp : '—'} color="plum" />
+              <StatTile label="果实" value={`${(goldDetail as any).fruitCount ?? 0} 个`} color="leaf" />
+              <StatTile label="成长时长" value={(goldDetail as any).growTimeStr || '—'} color="sun" />
+              <StatTile label="季数" value={`${(goldDetail as any).seasons || 1} 季`} color="sky" />
             </div>
-
-            {/* 详细作物数据（来自 Plant 表：经验 / 果实数量 / 成长时长 / 季数） */}
-            <div className="px-5 sm:px-6 pt-4 sm:pt-5">
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
-                <StatTile label="经验" value={goldDetail.exp > 0 ? goldDetail.exp : '—'} color="plum" />
-                <StatTile label="果实" value={`${(goldDetail as any).fruitCount ?? 0} 个`} color="leaf" />
-                <StatTile label="成长时长" value={(goldDetail as any).growTimeStr || '—'} color="sun" />
-                <StatTile label="季数" value={`${(goldDetail as any).seasons || 1} 季`} color="sky" />
-              </div>
-            </div>
-
-            {(goldDetail as any).hasPhaseImages ? (() => {
-              const isGoldItem = goldDetail.name.startsWith('黄金·');
-              return (
-                <div className="p-5 sm:p-6">
-                  <div className="section-eyebrow mb-2">成长阶段{isGoldItem && ' · 黄金变异'}</div>
-                  <div className="sticker-soft p-3 sm:p-4">
-                    <GrowthPhases
-                      seedId={goldSeedIds[goldDetail.name]}
-                      cropNum={(goldDetail as any).cropNumber}
-                      gold={isGoldItem}
-                      timings={parseGrowPhasesStr((goldDetail as any).growPhases || '')}
-                    />
-                  </div>
-                </div>
-              );
-            })() : goldDetail.localFile && (
-              <div className="p-5 sm:p-6">
-                <div className="section-eyebrow mb-2">成长阶段</div>
-                <div className="sticker-soft p-3 sm:p-4">
-                  <div className="flex justify-center">
-                    <RemoteImage urls={(() => { const u = atlasSeedImageUrl(goldDetail.name); return u ? [u] : itemImageUrls(goldDetail.iconFile, goldDetail.localFile); })()} name={goldDetail.name} className="w-48 h-48 sm:w-56 sm:h-56" rounded />
-                  </div>
-                </div>
-              </div>
-            )}
-            </motion.div>
-          </motion.div>
-          </Portal>
+          </div>
         )}
-      </AnimatePresence>
+      >
+        {goldDetail && (
+          (goldDetail as any).hasPhaseImages ? (() => {
+            const isGoldItem = goldDetail.name.startsWith('黄金·');
+            return (
+              <div>
+                <div className="section-eyebrow mb-2">成长阶段{isGoldItem && ' · 黄金变异'}</div>
+                <div className="sticker-soft p-3 sm:p-4">
+                  <GrowthPhases
+                    seedId={goldSeedIds[goldDetail.name]}
+                    cropNum={(goldDetail as any).cropNumber}
+                    gold={isGoldItem}
+                    timings={parseGrowPhasesStr((goldDetail as any).growPhases || '')}
+                  />
+                </div>
+              </div>
+            );
+          })() : goldDetail.localFile && (
+            <div>
+              <div className="section-eyebrow mb-2">成长阶段</div>
+              <div className="sticker-soft p-3 sm:p-4">
+                <div className="flex justify-center">
+                  <RemoteImage urls={(() => { const u = atlasSeedImageUrl(goldDetail.name); return u ? [u] : itemImageUrls(goldDetail.iconFile, goldDetail.localFile); })()} name={goldDetail.name} className="w-48 h-48 sm:w-56 sm:h-56" rounded />
+                </div>
+              </div>
+            </div>
+          )
+        )}
+      </DetailSheet>
     </div>
   );
 }

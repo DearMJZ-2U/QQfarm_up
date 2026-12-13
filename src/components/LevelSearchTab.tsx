@@ -117,7 +117,7 @@ export default function LevelSearchTab() {
           <span className="text-right">累计经验</span>
           <span className="text-right">升级所需经验</span>
         </div>
-        <div className="max-h-[60vh] overflow-y-auto">
+        <div className="max-h-[60vh] overflow-y-auto stagger-fade">
           {visibleRows.map(l => {
             const isMatch = search.length >= 2 && l.level === Number(search);
             return (

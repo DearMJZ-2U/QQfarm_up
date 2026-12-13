@@ -19,37 +19,38 @@
 
 /* ══════════════════════════════════════════════════════════════
    皮肤系统
-   html[data-skin="farm"|"fresh"|"harvest"] × html.dark
+   html[data-skin="qinghe"|"haiyan"|"mitao"|"farm"|"fresh"|"harvest"] × html.dark
    皮肤只覆盖「原始层 + 状态层 + 数据层」，语义层与组件类全部不变，
    所以换肤不需要改任何组件代码。
+   默认皮肤「青禾」写在 :root / .dark 里，其余皮肤各写一个 [data-skin] 区块。
    ══════════════════════════════════════════════════════════════ */
 
 :root {
-  /* ── 默认皮肤「田园」：原始丰收配色（暖奶油纸 + 亮绿 + 麦金） ── */
+  /* ── 默认皮肤「青禾」：浅雾绿底 + 深林绿 + 琥珀金 ── */
   --n-0: #FFFFFF;
-  --n-25: #FFFBF0;
-  --n-50: #FFF7E8;
-  --n-100: #FFEFCC;
-  --n-200: #EFE3C6;
-  --n-300: #DCCBA8;
-  --n-400: #A9B3A2;
-  --n-500: #87968A;
-  --n-600: #4A5E4D;
-  --n-700: #33463A;
-  --n-800: #24332A;
-  --n-900: #1C2A1F;
-  --n-950: #101A13;
+  --n-25: #F9FBF9;
+  --n-50: #F2F6F2;
+  --n-100: #E7EEE8;
+  --n-200: #D9E3DB;
+  --n-300: #C0CEC4;
+  --n-400: #9BABA0;
+  --n-500: #687A6E;
+  --n-600: #4E5F54;
+  --n-700: #39473E;
+  --n-800: #26332B;
+  --n-900: #17211B;
+  --n-950: #0D1410;
 
-  --brand-50: #E4F5D7;
-  --brand-100: #D6EFC4;
-  --brand-200: #C8E6B5;
-  --brand-300: #6FE988;
-  --brand-400: #4DD66A;
-  --brand-500: #3AC355;
-  --brand-600: #32AE45;
-  --brand-700: #2D9D3D;
-  --brand-800: #1F7A2D;
-  --brand-900: #186324;
+  --brand-50: #EEF7F1;
+  --brand-100: #D9ECDF;
+  --brand-200: #B6DAC3;
+  --brand-300: #86C0A0;
+  --brand-400: #58A57E;
+  --brand-500: #43916A;
+  --brand-600: #39845D;
+  --brand-700: #2F7D52;
+  --brand-800: #276746;
+  --brand-900: #1E5438;
 
   /* ── 语义层 ── */
   --bg: var(--n-50);
@@ -68,21 +69,21 @@
   --primary-hover: var(--brand-800);
   --primary-subtle: var(--brand-50);
   --on-primary: #FFFFFF;
-  --focus-ring: 0 0 0 3px rgba(45, 157, 61, 0.26);
+  --focus-ring: 0 0 0 3px rgba(47, 125, 82, 0.26);
 
-  /* ── 状态层（原始丰收配色） ── */
-  --success-bg: #E4F5D7;  --success-fg: #1F7A2D;  --success-border: #C8E6B5;
-  --warning-bg: #FFEBD5;  --warning-fg: #E66D1F;  --warning-border: #FFD9B8;
-  --danger-bg: #FFE2E6;   --danger-fg: #C92E4D;   --danger-border: #FFC6CF;
-  --info-bg: #DBF1FA;     --info-fg: #2F94C2;     --info-border: #BFE5F5;
+  /* ── 状态层 ── */
+  --success-bg: #E7F3EA;  --success-fg: #22683F;  --success-border: #BBDCC5;
+  --warning-bg: #FDF2DE;  --warning-fg: #9C5D08;  --warning-border: #F1D6A6;
+  --danger-bg: #FCEBEA;   --danger-fg: #BF3A3A;   --danger-border: #F2C8C6;
+  --info-bg: #E8F1FA;     --info-fg: #26699F;     --info-border: #C3DAF0;
 
   /* ── 数据层 ── */
-  --data-gold: #E5AE15;   --data-gold-bg: #FFF5C7;
-  --data-purple: #8A4FFF; --data-purple-bg: #EEE3FF;
-  --data-earth: #8B6E4F;  --data-earth-bg: #F5EBDA;
-  --data-soil: #2E2620;   --data-soil-bg: #D6C7B4;
-  --data-red: #E94B6A;
-  --data-blue: #4FB8E5;
+  --data-gold: #8F6608;   --data-gold-bg: #FBF1D2;
+  --data-purple: #6F4FD0; --data-purple-bg: #EFEAFB;
+  --data-earth: #7E6348;  --data-earth-bg: #F3EADD;
+  --data-soil: #2E2925;   --data-soil-bg: #DDD5CB;
+  --data-red: #D94848;
+  --data-blue: #3A8ACB;
   /* 压在大地色/金色上的文字色（浅色主题用白） */
   --on-earth: #FFFFFF;
   --wechat: #07C160;
@@ -97,10 +98,10 @@
   --r-pill: 999px;
 
   /* ── 阴影 ── */
-  --shadow-xs: 0 1px 2px rgba(28, 42, 31, 0.07);
-  --shadow-sm: 0 1px 3px rgba(28, 42, 31, 0.10);
-  --shadow-md: 0 6px 16px -6px rgba(28, 42, 31, 0.16);
-  --shadow-lg: 0 16px 40px -12px rgba(28, 42, 31, 0.22);
+  --shadow-xs: 0 1px 2px rgba(23, 33, 27, 0.06);
+  --shadow-sm: 0 1px 3px rgba(23, 33, 27, 0.09);
+  --shadow-md: 0 6px 16px -6px rgba(23, 33, 27, 0.15);
+  --shadow-lg: 0 16px 40px -12px rgba(23, 33, 27, 0.21);
 
   /* ── 字号阶梯（全站只有 6 档，最小值 11px） ── */
   --text-2xs: 11px;
@@ -135,6 +136,68 @@
   --z-sheet: 60;
   --z-modal: 70;
   --z-toast: 80;
+
+  /* ── 动效令牌：全站只用这四条缓动 + 四档时长 ── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);          /* 入场 / 展开：先快后稳 */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);   /* 按压回弹 / 指示器滑动 */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);      /* 位移 / 数值滚动 */
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);           /* 退场 */
+
+  --dur-1: 120ms;   /* 按压、颜色 */
+  --dur-2: 200ms;   /* 悬停、指示器 */
+  --dur-3: 320ms;   /* 入场、展开 */
+  --dur-4: 480ms;   /* 页面级过渡 */
+
+  /* 错峰入场的单步延迟与上限（用 --i 传序号） */
+  --stagger-step: 28ms;
+  --stagger-max: 12;
+}
+
+/* ══════════ 皮肤：田园（奶油纸 + 亮绿 + 麦金，原默认皮肤） ══════════ */
+[data-skin="farm"] {
+  --n-0: #FFFFFF;
+  --n-25: #FFFBF0;
+  --n-50: #FFF7E8;
+  --n-100: #FFEFCC;
+  --n-200: #EFE3C6;
+  --n-300: #DCCBA8;
+  --n-400: #A9B3A2;
+  --n-500: #87968A;
+  --n-600: #4A5E4D;
+  --n-700: #33463A;
+  --n-800: #24332A;
+  --n-900: #1C2A1F;
+  --n-950: #101A13;
+
+  --brand-50: #E4F5D7;
+  --brand-100: #D6EFC4;
+  --brand-200: #C8E6B5;
+  --brand-300: #6FE988;
+  --brand-400: #4DD66A;
+  --brand-500: #3AC355;
+  --brand-600: #32AE45;
+  --brand-700: #2D9D3D;
+  --brand-800: #1F7A2D;
+  --brand-900: #186324;
+
+  --success-bg: #E4F5D7;  --success-fg: #1F7A2D;  --success-border: #C8E6B5;
+  --warning-bg: #FFEBD5;  --warning-fg: #E66D1F;  --warning-border: #FFD9B8;
+  --danger-bg: #FFE2E6;   --danger-fg: #C92E4D;   --danger-border: #FFC6CF;
+  --info-bg: #DBF1FA;     --info-fg: #2F94C2;     --info-border: #BFE5F5;
+
+  --data-gold: #E5AE15;   --data-gold-bg: #FFF5C7;
+  --data-purple: #8A4FFF; --data-purple-bg: #EEE3FF;
+  --data-earth: #8B6E4F;  --data-earth-bg: #F5EBDA;
+  --data-soil: #2E2620;   --data-soil-bg: #D6C7B4;
+  --data-red: #E94B6A;
+  --data-blue: #4FB8E5;
+  --on-earth: #FFFFFF;
+
+  --focus-ring: 0 0 0 3px rgba(45, 157, 61, 0.26);
+  --shadow-xs: 0 1px 2px rgba(28, 42, 31, 0.07);
+  --shadow-sm: 0 1px 3px rgba(28, 42, 31, 0.10);
+  --shadow-md: 0 6px 16px -6px rgba(28, 42, 31, 0.16);
+  --shadow-lg: 0 16px 40px -12px rgba(28, 42, 31, 0.22);
 }
 
 /* ══════════ 皮肤：清新（冷灰 + 翠绿） ══════════ */
@@ -229,8 +292,143 @@
   --shadow-lg: 0 16px 40px -12px rgba(70, 52, 20, 0.23);
 }
 
-/* ══════════ 深色：默认（田园·夜，沿用原始深色配色） ══════════ */
+/* ══════════ 皮肤：海盐（冷白底 + 雾蓝 + 琥珀金） ══════════ */
+[data-skin="haiyan"] {
+  --n-0: #FFFFFF;
+  --n-25: #F9FBFD;
+  --n-50: #F2F5FA;
+  --n-100: #E8EDF5;
+  --n-200: #D9E2ED;
+  --n-300: #C0CCDC;
+  --n-400: #98A6BA;
+  --n-500: #64738A;
+  --n-600: #4B596E;
+  --n-700: #374354;
+  --n-800: #252E3C;
+  --n-900: #151B26;
+  --n-950: #0B1017;
+
+  --brand-50: #E7F0FB;
+  --brand-100: #D1E3F7;
+  --brand-200: #A6C9EE;
+  --brand-300: #78ACE4;
+  --brand-400: #4F8FD8;
+  --brand-500: #3A7BCE;
+  --brand-600: #3273C6;
+  --brand-700: #2C6DBE;
+  --brand-800: #24589C;
+  --brand-900: #1C4678;
+
+  --success-bg: #E6F4EC;  --success-fg: #1F6B45;  --success-border: #BEDCCB;
+  --warning-bg: #FDF2DE;  --warning-fg: #9C5D08;  --warning-border: #F1D6A6;
+  --danger-bg: #FCEAEA;   --danger-fg: #BF3A40;   --danger-border: #F2C6C6;
+  --info-bg: #E4F2F8;     --info-fg: #176E8F;     --info-border: #BDE0EC;
+
+  --data-gold: #8F6608;   --data-gold-bg: #FBF1D2;
+  --data-purple: #6F4FD0; --data-purple-bg: #EFEAFB;
+  --data-earth: #766450;  --data-earth-bg: #F1EBE3;
+  --data-soil: #2A2E36;   --data-soil-bg: #DADEE5;
+  --data-red: #D94848;
+  --data-blue: #1F86B8;
+  --on-earth: #FFFFFF;
+
+  --focus-ring: 0 0 0 3px rgba(44, 109, 190, 0.26);
+  --shadow-xs: 0 1px 2px rgba(21, 27, 38, 0.06);
+  --shadow-sm: 0 1px 3px rgba(21, 27, 38, 0.09);
+  --shadow-md: 0 6px 16px -6px rgba(21, 27, 38, 0.14);
+  --shadow-lg: 0 16px 40px -12px rgba(21, 27, 38, 0.20);
+}
+
+/* ══════════ 皮肤：蜜桃（暖白底 + 珊瑚 + 琥珀金） ══════════ */
+[data-skin="mitao"] {
+  --n-0: #FFFFFF;
+  --n-25: #FDFAF8;
+  --n-50: #FAF4F1;
+  --n-100: #F3EAE6;
+  --n-200: #E8DAD4;
+  --n-300: #D8C4BC;
+  --n-400: #B8A199;
+  --n-500: #857068;
+  --n-600: #67544D;
+  --n-700: #4A3B36;
+  --n-800: #332824;
+  --n-900: #231A17;
+  --n-950: #150F0D;
+
+  --brand-50: #FEF2EE;
+  --brand-100: #FBDDD2;
+  --brand-200: #F6BFA9;
+  --brand-300: #EE9A7B;
+  --brand-400: #E4785A;
+  --brand-500: #D4603F;
+  --brand-600: #C6512F;
+  --brand-700: #BC4528;
+  --brand-800: #A33A22;
+  --brand-900: #86301C;
+
+  --success-bg: #E8F3EA;  --success-fg: #236A42;  --success-border: #BEDCC6;
+  --warning-bg: #FDF1D8;  --warning-fg: #9A6208;  --warning-border: #F0D49C;
+  --danger-bg: #FCE8EC;   --danger-fg: #C03450;   --danger-border: #F2C2CC;
+  --info-bg: #E8F1FA;     --info-fg: #26699F;     --info-border: #C3DAF0;
+
+  --data-gold: #8F6608;   --data-gold-bg: #FBF0D2;
+  --data-purple: #7A4FC8; --data-purple-bg: #F0EAFB;
+  --data-earth: #7E6048;  --data-earth-bg: #F5EBDD;
+  --data-soil: #30272A;   --data-soil-bg: #E0D6D3;
+  --data-red: #D2425C;
+  --data-blue: #3A8ACB;
+  --on-earth: #FFFFFF;
+
+  --focus-ring: 0 0 0 3px rgba(188, 69, 40, 0.24);
+  --shadow-xs: 0 1px 2px rgba(35, 26, 23, 0.06);
+  --shadow-sm: 0 1px 3px rgba(35, 26, 23, 0.09);
+  --shadow-md: 0 6px 16px -6px rgba(35, 26, 23, 0.14);
+  --shadow-lg: 0 16px 40px -12px rgba(35, 26, 23, 0.20);
+}
+
+/* ══════════ 深色：默认（青禾·夜） ══════════ */
 .dark {
+  --bg: #0E1411;
+  --bg-subtle: #131B17;
+  --surface: #18221D;
+  --surface-hover: #1F2B25;
+  --border: #24322B;
+  --border-strong: #35463D;
+
+  --text: #E9F1EB;
+  --text-secondary: #A7B8AE;
+  --text-tertiary: #7A8C82;
+  --text-inverse: #0E1411;
+
+  --primary: #5DBE8C;
+  --primary-hover: #7ACBA1;
+  --primary-subtle: #16291F;
+  --on-primary: #08200F;
+  --focus-ring: 0 0 0 3px rgba(93, 190, 140, 0.30);
+
+  --success-bg: #14291F;  --success-fg: #7ACBA1;  --success-border: #234A37;
+  --warning-bg: #2A1F0E;  --warning-fg: #F0B866;  --warning-border: #4A3618;
+  --danger-bg: #2B1516;   --danger-fg: #F28B8B;   --danger-border: #532A2A;
+  --info-bg: #11212E;     --info-fg: #84C0EA;     --info-border: #1F3F55;
+
+  --data-gold: #E6BC5C;   --data-gold-bg: #2A220E;
+  --data-purple: #A995E8; --data-purple-bg: #1F1A30;
+  --data-earth: #B79A7D;  --data-earth-bg: #241D16;
+  --data-soil: #B5ABA0;   --data-soil-bg: #15120F;
+  --data-red: #EF7676;
+  --data-blue: #6AB2EA;
+  /* 深色主题下大地色是亮的，文字改用深色 */
+  --on-earth: #1A120A;
+  --wechat: #3EE07F;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.50);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 6px 16px -6px rgba(0, 0, 0, 0.60);
+  --shadow-lg: 0 16px 40px -12px rgba(0, 0, 0, 0.65);
+}
+
+/* ══════════ 深色：田园（沿用原始深色配色） ══════════ */
+[data-skin="farm"].dark {
   --bg: #0B1610;
   --bg-subtle: #131E16;
   --surface: #182520;
@@ -260,7 +458,6 @@
   --data-soil: #A89B8A;   --data-soil-bg: #120F0B;
   --data-red: #FF6B83;
   --data-blue: #6DC4E9;
-  /* 深色主题下大地色是亮的，文字改用深色 */
   --on-earth: #1A120A;
   --wechat: #3EE07F;
 
@@ -346,6 +543,86 @@
   --shadow-lg: 0 16px 40px -12px rgba(0, 0, 0, 0.70);
 }
 
+/* ══════════ 深色：海盐 ══════════ */
+[data-skin="haiyan"].dark {
+  --bg: #0B1017;
+  --bg-subtle: #101722;
+  --surface: #161E2A;
+  --surface-hover: #1D2734;
+  --border: #253041;
+  --border-strong: #36465B;
+
+  --text: #E8EEF6;
+  --text-secondary: #A6B5C8;
+  --text-tertiary: #77869B;
+  --text-inverse: #0B1017;
+
+  --primary: #6AA5E8;
+  --primary-hover: #8FBCF0;
+  --primary-subtle: #142539;
+  --on-primary: #06101C;
+  --focus-ring: 0 0 0 3px rgba(106, 165, 232, 0.30);
+
+  --success-bg: #12281F;  --success-fg: #72CD9E;  --success-border: #1F4A36;
+  --warning-bg: #2A1F0E;  --warning-fg: #F0B866;  --warning-border: #4A3618;
+  --danger-bg: #2B1517;   --danger-fg: #F28D90;   --danger-border: #532A2C;
+  --info-bg: #0E2530;     --info-fg: #7AC8E6;     --info-border: #1B4358;
+
+  --data-gold: #E6BC5C;   --data-gold-bg: #2A220E;
+  --data-purple: #A995E8; --data-purple-bg: #1E1A30;
+  --data-earth: #B59C85;  --data-earth-bg: #221D18;
+  --data-soil: #B2B9C4;   --data-soil-bg: #14171C;
+  --data-red: #EF7676;
+  --data-blue: #5FB6E0;
+  --on-earth: #16120C;
+  --wechat: #3EE07F;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.60);
+  --shadow-md: 0 6px 16px -6px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 16px 40px -12px rgba(0, 0, 0, 0.70);
+}
+
+/* ══════════ 深色：蜜桃 ══════════ */
+[data-skin="mitao"].dark {
+  --bg: #140E0D;
+  --bg-subtle: #1B1413;
+  --surface: #231A19;
+  --surface-hover: #2C2220;
+  --border: #332726;
+  --border-strong: #483735;
+
+  --text: #F4EAE7;
+  --text-secondary: #C2ADA6;
+  --text-tertiary: #97837C;
+  --text-inverse: #140E0D;
+
+  --primary: #F08A6B;
+  --primary-hover: #F5A488;
+  --primary-subtle: #2E1B17;
+  --on-primary: #1F0C07;
+  --focus-ring: 0 0 0 3px rgba(240, 138, 107, 0.30);
+
+  --success-bg: #14291F;  --success-fg: #7ACBA1;  --success-border: #234A37;
+  --warning-bg: #2A1F0E;  --warning-fg: #F0B866;  --warning-border: #4A3618;
+  --danger-bg: #2B1519;   --danger-fg: #F28DA0;   --danger-border: #532A33;
+  --info-bg: #11212E;     --info-fg: #84C0EA;     --info-border: #1F3F55;
+
+  --data-gold: #E6BC5C;   --data-gold-bg: #2A220E;
+  --data-purple: #B09AE8; --data-purple-bg: #1F1A30;
+  --data-earth: #BC9E84;  --data-earth-bg: #241D17;
+  --data-soil: #B9ADA8;   --data-soil-bg: #17120F;
+  --data-red: #F0758A;
+  --data-blue: #6AB2EA;
+  --on-earth: #1A120A;
+  --wechat: #3EE07F;
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.55);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.60);
+  --shadow-md: 0 6px 16px -6px rgba(0, 0, 0, 0.65);
+  --shadow-lg: 0 16px 40px -12px rgba(0, 0, 0, 0.70);
+}
+
 /* ══════════════════════════════════════════════════════════════
    旧变量别名层（兼容 480+ 处内联 style 与 var(--${color}) 动态拼接）
    全部指向语义层，所以换肤自动跟随，不需要为每个皮肤重写一遍。
@@ -419,7 +696,9 @@ html, body {
   padding: 0;
   width: 100%;
   min-height: 100%;
-  overflow-x: hidden;
+  /* 用 clip 而不是 hidden：hidden 会让 html/body 变成滚动容器，
+     position: sticky（顶栏、页内切换条、分类侧栏）就全部失效，滚出屏幕再也回不来。 */
+  overflow-x: clip;
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
@@ -484,7 +763,11 @@ html, body {
   border: 1px solid var(--border);
   border-radius: var(--r-lg);
   box-shadow: var(--shadow-xs);
-  transition: box-shadow 0.15s ease, transform 0.15s ease, background 0.15s ease;
+  transition:
+    box-shadow var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-out),
+    border-color var(--dur-1) ease,
+    background var(--dur-1) ease;
 }
 
 .sticker-lg {
@@ -507,16 +790,34 @@ html, body {
   box-shadow: var(--shadow-xs);
 }
 
-.sticker-press { cursor: pointer; }
+/* 可按压卡片：悬停轻抬 + 描边收紧，按下回弹。
+   用 transform 合成层做位移，不触发布局；缓动统一走 --ease-spring。 */
+.sticker-press {
+  cursor: pointer;
+  transition:
+    transform var(--dur-2) var(--ease-spring),
+    box-shadow var(--dur-2) var(--ease-out),
+    border-color var(--dur-1) ease,
+    background var(--dur-1) ease;
+  will-change: transform;
+}
 .sticker-press:hover {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-md);
   border-color: var(--border-strong);
 }
 .sticker-press:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.985);
   box-shadow: var(--shadow-xs);
+  transition-duration: var(--dur-1);
 }
+.sticker-press:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+/* 卡片里的图片跟着轻微放大，给「可点开」一个视觉预告 */
+.sticker-press:hover img { transform: scale(1.04); }
+.sticker-press img { transition: transform var(--dur-3) var(--ease-out); }
 
 /* tile-grid：磁贴方块网格（84px 起，手机 4 列） */
 .tile-grid {
@@ -553,7 +854,12 @@ html, body {
   font-size: var(--text-sm);
   border: 1px solid transparent;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    background var(--dur-1) ease,
+    border-color var(--dur-1) ease,
+    box-shadow var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-spring),
+    filter var(--dur-1) ease;
   user-select: none;
   white-space: nowrap;
 }
@@ -564,13 +870,15 @@ html, body {
 .btn:disabled,
 .btn.disabled { opacity: 0.45; cursor: not-allowed; pointer-events: none; }
 
+/* 所有按钮统一按压反馈：按下微缩、松手回弹 */
+.btn:not(:disabled):active { transform: scale(0.97); transition-duration: var(--dur-1); }
+
 .btn-primary {
   background: var(--primary);
   color: var(--on-primary);
   box-shadow: var(--shadow-xs);
 }
-.btn-primary:hover { background: var(--primary-hover); }
-.btn-primary:active { transform: translateY(1px); }
+.btn-primary:hover { background: var(--primary-hover); box-shadow: var(--shadow-sm); }
 
 .btn-ghost {
   background: var(--surface);
@@ -594,12 +902,6 @@ html, body {
 .btn-berry:hover,
 .btn-sky:hover,
 .btn-plum:hover { filter: brightness(1.08); }
-.btn-leaf:active,
-.btn-orange:active,
-.btn-sun:active,
-.btn-berry:active,
-.btn-sky:active,
-.btn-plum:active { transform: translateY(1px); }
 
 /* 深色模式下这 6 个语义色都是高亮度，白字会失去对比度，改用深字 */
 .dark .btn-leaf,
@@ -638,6 +940,14 @@ html, body {
    组件上的 pl-9 / pr-9，左侧放大镜就会压在文字上。 */
 .input-pop.has-icon { padding-left: 2.4rem; }
 .input-pop.has-clear { padding-right: 2.4rem; }
+
+/* .input-pop（width:100%）与 .input-line（flex:1）都是未分层样式，优先级高于
+   Tailwind 的 w-* 工具类 —— 需要定宽的小输入框必须在这里显式声明，否则会被拉满。 */
+.input-pop.w-16 { width: 4rem; }
+.input-pop.w-20 { width: 5rem; }
+.input-pop.w-24 { width: 6rem; }
+.input-line.w-16 { flex: 0 0 4rem; }
+.input-line.w-20 { flex: 0 0 5rem; }
 
 /* 行内紧凑数字输入（罐头时长 / 罐头成本这类一行挤多个字段的位置） */
 .input-pop.input-mini {
@@ -728,12 +1038,17 @@ html, body {
   font-size: var(--text-xs);
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    background var(--dur-2) var(--ease-out),
+    color var(--dur-1) ease,
+    box-shadow var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-spring);
   background: transparent;
   color: var(--text-tertiary);
   border: 1px solid transparent;
   user-select: none;
 }
+.pill-tab:active { transform: scale(0.96); transition-duration: var(--dur-1); }
 
 .pill-tab:hover:not(.pill-tab-active) { color: var(--text); }
 
@@ -770,17 +1085,30 @@ html, body {
   color: var(--text);
   font-family: inherit;
   cursor: default;
+  transition:
+    background var(--dur-1) ease,
+    border-color var(--dur-1) ease,
+    box-shadow var(--dur-2) var(--ease-out),
+    transform var(--dur-2) var(--ease-spring);
 }
 
 .row-card-press {
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease;
 }
 .row-card-press:hover {
   background: var(--surface-hover);
   border-color: var(--border-strong);
+  box-shadow: var(--shadow-xs);
+  transform: translateY(-1px);
 }
-.row-card-press:active { background: var(--bg-subtle); }
+.row-card-press:active {
+  background: var(--bg-subtle);
+  transform: translateY(0) scale(0.99);
+  transition-duration: var(--dur-1);
+}
+/* 行卡片右侧的箭头：悬停时往前顶一下，暗示「会跳到别处」 */
+.row-card-press svg:last-child { transition: transform var(--dur-2) var(--ease-spring); }
+.row-card-press:hover svg:last-child { transform: translateX(2px); }
 
 /* ═══════════════════════════════════════════════════════════════
    stat-tile — 小统计卡
@@ -795,6 +1123,7 @@ html, body {
   flex-direction: column;
   gap: 0.2rem;
   min-width: 0;
+  transition: border-color var(--dur-1) ease, box-shadow var(--dur-2) var(--ease-out);
 }
 
 /* 语义变体只染描边、不填底色：
@@ -909,7 +1238,7 @@ html, body {
   border-bottom: 1px solid var(--border);
   font-size: var(--text-sm);
   color: var(--text-secondary);
-  transition: background 0.15s ease;
+  transition: background var(--dur-1) ease;
 }
 
 .data-table-row:last-child { border-bottom: none; }
@@ -980,7 +1309,9 @@ html, body {
 }
 
 /* ═══════════════════════════════════════════════════════════════
-   动画（只保留必要的三档）
+   动效系统
+   约定：入场用 --ease-out（先快后稳），按压/指示器用 --ease-spring，
+   退场用 --ease-in。列表错峰入场用 .stagger（纯 CSS，不给每张卡片挂 JS 动画）。
    ═══════════════════════════════════════════════════════════════ */
 
 @keyframes fadeIn {
@@ -995,13 +1326,104 @@ html, body {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
 }
+/* 入场：上浮 + 淡入，比 slideUp 更克制（位移 10px），用于卡片/区块 */
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* 弹出：带一点过冲，用于徽标/结果卡/提示 */
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.92); }
+  60% { opacity: 1; transform: scale(1.02); }
+  to { opacity: 1; transform: scale(1); }
+}
+/* 骨架屏扫光 */
+@keyframes shimmer {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+/* 数值变化时的轻微闪动（配合 AnimatedNumber） */
+@keyframes valueFlash {
+  0% { color: var(--primary); }
+  100% { color: inherit; }
+}
 
 .fade-in { animation: fadeIn 0.2s ease both; }
 .scale-in { animation: scaleIn 0.18s ease both; }
 .slide-up { animation: slideUp 0.22s ease both; }
+.rise-in { animation: riseIn var(--dur-3) var(--ease-out) both; }
+.pop-in { animation: popIn var(--dur-3) var(--ease-spring) both; }
+.value-flash { animation: valueFlash 0.6s var(--ease-out) both; }
 
+/* 页面级切换：整页轻微上浮淡入，320ms 内完成，不打断阅读 */
+.page-enter { animation: riseIn var(--dur-3) var(--ease-out) both; }
+
+/* 列表错峰入场：只给前 12 个子元素加延迟，之后全部同时入场，
+   避免长列表（作物图鉴 244 张）出现「最后几张等太久」。
+   .stagger-fade 只做淡入（表格行 <tr> 用它：transform 会破坏表格布局）。 */
+.stagger > * { animation: riseIn var(--dur-3) var(--ease-out) both; }
+.stagger-fade > * { animation: fadeIn var(--dur-3) var(--ease-out) both; }
+.stagger > *:nth-child(1),  .stagger-fade > *:nth-child(1)  { animation-delay: 0ms; }
+.stagger > *:nth-child(2),  .stagger-fade > *:nth-child(2)  { animation-delay: 28ms; }
+.stagger > *:nth-child(3),  .stagger-fade > *:nth-child(3)  { animation-delay: 56ms; }
+.stagger > *:nth-child(4),  .stagger-fade > *:nth-child(4)  { animation-delay: 84ms; }
+.stagger > *:nth-child(5),  .stagger-fade > *:nth-child(5)  { animation-delay: 112ms; }
+.stagger > *:nth-child(6),  .stagger-fade > *:nth-child(6)  { animation-delay: 140ms; }
+.stagger > *:nth-child(7),  .stagger-fade > *:nth-child(7)  { animation-delay: 168ms; }
+.stagger > *:nth-child(8),  .stagger-fade > *:nth-child(8)  { animation-delay: 196ms; }
+.stagger > *:nth-child(9),  .stagger-fade > *:nth-child(9)  { animation-delay: 224ms; }
+.stagger > *:nth-child(10), .stagger-fade > *:nth-child(10) { animation-delay: 252ms; }
+.stagger > *:nth-child(11), .stagger-fade > *:nth-child(11) { animation-delay: 280ms; }
+.stagger > *:nth-child(n+12), .stagger-fade > *:nth-child(n+12) { animation-delay: 308ms; }
+
+/* 通用按压：任何可点元素加这个类就有回弹反馈 */
+.press {
+  transition: transform var(--dur-2) var(--ease-spring), box-shadow var(--dur-2) var(--ease-out);
+}
+.press:active { transform: scale(0.97); transition-duration: var(--dur-1); }
+
+/* 通用悬停抬升 */
+.lift { transition: transform var(--dur-2) var(--ease-out), box-shadow var(--dur-2) var(--ease-out); }
+.lift:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+/* 骨架屏：加载占位用 */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-subtle) 25%,
+    var(--surface-hover) 37%,
+    var(--bg-subtle) 63%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+  border-radius: var(--r-md);
+}
+
+/* 玻璃拟态顶栏/底栏：半透明 + 背景模糊，滚动时内容从下面透出来 */
+.glass {
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  backdrop-filter: saturate(1.4) blur(14px);
+  -webkit-backdrop-filter: saturate(1.4) blur(14px);
+}
+
+/* 页内 sticky 切换条：用页面底色而不是卡片色，避免在页面上切出一条色带 */
+.glass-bg {
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: saturate(1.2) blur(10px);
+  -webkit-backdrop-filter: saturate(1.2) blur(10px);
+}
+
+/* 减少动态效果：系统开了「减弱动态效果」时，全部动效降级为瞬时切换 */
 @media (prefers-reduced-motion: reduce) {
-  .fade-in, .scale-in, .slide-up { animation: none; }
+  .fade-in, .scale-in, .slide-up, .rise-in, .pop-in,
+  .page-enter, .value-flash, .stagger > *, .stagger-fade > * {
+    animation: none !important;
+  }
+  .skeleton { animation: none; }
+  .sticker-press, .press, .lift, .btn, .pill-tab, .row-card {
+    transition-duration: 1ms !important;
+  }
+  .sticker-press:hover, .lift:hover, .row-card-press:hover { transform: none; }
 }
 
 /* ═══════════════════════════════════════════════════════════════

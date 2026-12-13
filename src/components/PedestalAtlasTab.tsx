@@ -1,8 +1,8 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Box, X, ZoomIn } from 'lucide-react';
+import { ZoomIn } from 'lucide-react';
 import collectionData from '../data/collection_atlas.json';
-import { RemoteImage, EmptyState, Portal, StatTile, publicUrl } from './shared';
+import { RemoteImage, EmptyState, StatTile, publicUrl } from './shared';
+import { DetailSheet } from './ui';
 
 // 藏品展台 —— CollectionPedestal 现役 3 个（v90 起）
 // + ItemInfo 里 2 个「有道具无配置」（610205/610206）
@@ -148,54 +148,46 @@ export default function PedestalAtlasTab() {
         </div>
       </section>
 
-      <Portal>
-        <AnimatePresence>
-          {detail && (
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="fixed inset-0 z-50 flex items-center justify-center p-4"
-              style={{ background: 'rgba(15,23,42,.55)' }}
-              onClick={() => setDetail(null)}>
-              <motion.div initial={{ scale: 0.94, y: 12 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.94, y: 12 }}
-                className="sticker-lg w-full max-w-xs overflow-hidden"
-                onClick={e => e.stopPropagation()}>
-                <div className="p-4 space-y-3">
-                  <div className="flex items-start justify-between gap-2">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <h3 className="font-display font-bold text-base text-[var(--ink)]">{detail.name}</h3>
-                      <span className="chip" style={{
-                        fontSize: '0.55rem', padding: '0.05rem 0.4rem',
-                        background: (RARITY_ACCENT[detail.rarity] || RARITY_ACCENT[1]).bg,
-                        color: (RARITY_ACCENT[detail.rarity] || RARITY_ACCENT[1]).deep,
-                      }}>{detail.rarityName}</span>
-                    </div>
-                    <button onClick={() => setDetail(null)} className="w-6 h-6 rounded-full flex items-center justify-center hover:bg-[var(--bg-2)] flex-shrink-0">
-                      <X size={13} className="text-[var(--ink-mute)]" />
-                    </button>
-                  </div>
-                  <div className="rounded-2xl flex items-center justify-center py-4"
-                    style={{ background: (RARITY_ACCENT[detail.rarity] || RARITY_ACCENT[1]).bg }}>
-                    <RemoteImage urls={[publicUrl(`item_images/${detail.localFile}`)]} name={detail.name}
-                      className="w-32 h-32" rounded />
-                  </div>
-                  <p className="text-[11px] text-[var(--ink-soft)] leading-relaxed">{detail.desc || '—'}</p>
-                  {detail.retired && (
-                    <p className="text-[11px] leading-relaxed rounded-xl px-2.5 py-2"
-                      style={{ background: 'var(--plum-bg)', color: 'var(--plum-deep)' }}>
-                      已下架：v90 起配置表不再列入，新玩家抽不到；已获得的玩家仍可正常使用与计分。
-                    </p>
-                  )}
-                  <div className="flex items-center gap-2 text-[11px]">
-                    <span className="chip chip-sun" style={{ fontSize: '0.6rem' }}>评分 +{detail.score}</span>
-                    {detail.isDefault && <span className="chip" style={{ fontSize: '0.6rem' }}>默认展台</span>}
-                    {detail.retired && <span className="chip" style={{ fontSize: '0.6rem' }}>已下架</span>}
-                    {detail.note && <span className="chip chip-berry" style={{ fontSize: '0.6rem' }}>{detail.note}</span>}
-                  </div>
-                </div>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </Portal>
+      <DetailSheet
+        open={!!detail}
+        onClose={() => setDetail(null)}
+        size="sm"
+        title={detail?.name ?? ''}
+        media={detail ? (
+          <RemoteImage urls={[publicUrl(`item_images/${detail.localFile}`)]} name={detail.name}
+            className="w-12 h-12 sm:w-16 sm:h-16" rounded />
+        ) : null}
+        mediaBg={detail ? (RARITY_ACCENT[detail.rarity] || RARITY_ACCENT[1]).bg : undefined}
+        chips={detail && (
+          <>
+            <span className="chip" style={{
+              fontSize: '0.62rem',
+              background: (RARITY_ACCENT[detail.rarity] || RARITY_ACCENT[1]).bg,
+              color: (RARITY_ACCENT[detail.rarity] || RARITY_ACCENT[1]).deep,
+            }}>{detail.rarityName}</span>
+            {detail.score > 0 && <span className="chip chip-sun" style={{ fontSize: '0.62rem' }}>评分 +{detail.score}</span>}
+            {detail.isDefault && <span className="chip" style={{ fontSize: '0.62rem' }}>默认展台</span>}
+            {detail.note && <span className="chip chip-berry" style={{ fontSize: '0.62rem' }}>{detail.note}</span>}
+          </>
+        )}
+      >
+        {detail && (
+          <div className="space-y-3">
+            <div className="rounded-2xl flex items-center justify-center py-4"
+              style={{ background: (RARITY_ACCENT[detail.rarity] || RARITY_ACCENT[1]).bg }}>
+              <RemoteImage urls={[publicUrl(`item_images/${detail.localFile}`)]} name={detail.name}
+                className="w-32 h-32" rounded />
+            </div>
+            <p className="text-[12px] text-[var(--ink-soft)] leading-relaxed">{detail.desc || '—'}</p>
+            {detail.retired && (
+              <p className="text-[11px] leading-relaxed rounded-xl px-2.5 py-2"
+                style={{ background: 'var(--plum-bg)', color: 'var(--plum-deep)' }}>
+                已下架：v90 起配置表不再列入，新玩家抽不到；已获得的玩家仍可正常使用与计分。
+              </p>
+            )}
+          </div>
+        )}
+      </DetailSheet>
 
       {!all.length && <EmptyState emoji="🪴" title="暂无展台数据" hint="该版本还没上藏品展台" />}
     </div>

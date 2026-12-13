@@ -45,3 +45,9 @@ export type { ModalProps } from './Modal';
 
 export { TabBar, SideNav, CategoryRail } from './Nav';
 export type { NavEntry, SideSection } from './Nav';
+
+export { AnimatedNumber, Stagger, SPRING_SNAPPY, SPRING_SOFT, EASE_OUT } from './Motion';
+export type { AnimatedNumberProps } from './Motion';
+
+export { DetailSheet } from './DetailSheet';
+export type { DetailSheetProps, DetailSheetSize } from './DetailSheet';

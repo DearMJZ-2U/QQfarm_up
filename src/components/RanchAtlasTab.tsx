@@ -1,10 +1,9 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Sprout, X, ZoomIn } from 'lucide-react';
+import { ZoomIn } from 'lucide-react';
 import ranchData from '../data/ranch_atlas.json';
 import ranchSheets from '../data/ranch_sheets.json';
-import { RemoteImage, EmptyState, Portal, StatTile, publicUrl } from './shared';
-import { SegmentedTabs } from './ui';
+import { RemoteImage, EmptyState, StatTile, publicUrl } from './shared';
+import { SegmentedTabs, DetailSheet } from './ui';
 
 // 牧场图鉴 —— 56 只牧场动物（ItemInfo type=105，官方 Illustrated「牧场图鉴」排序）
 // 2026-11-16：24 只基础动物 + 4 只新增小型（豪猪/龙猫/孔雀/貂）+ 28 只「巨大化幼崽」（65001-65016 窝 / 75001-75012 棚）
@@ -85,7 +84,7 @@ function AnimalCard({ animal, onOpen }: { animal: Animal; onOpen: (a: Animal) =>
   );
 }
 
-function AnimalDetail({ animal, onClose }: { animal: Animal; onClose: () => void }) {
+function AnimalDetailBody({ animal }: { animal: Animal }) {
   const sheet = sheetOf(animal.id);
   const rows = sheet?.rows || [];
   const headline: [string, string][] = HEADLINE_KEYS
@@ -93,133 +92,79 @@ function AnimalDetail({ animal, onClose }: { animal: Animal; onClose: () => void
     .filter(([, v]) => v);
   const rest = rows.filter((r) => !HEADLINE_KEYS.includes(r[0]));
   const stageNames = sheet && sheet.stages.length === animal.stages.length ? sheet.stages : STAGE_NAMES;
+
   return (
-    <Portal>
-      <motion.div
-        key="ranch-detail"
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4"
-        onClick={onClose}>
-        <div className="absolute inset-0 bg-[var(--ink)]/45 backdrop-blur-sm" />
-        <motion.div
-          key="ranch-detail-panel"
-          role="dialog"
-          aria-modal="true"
-          aria-label={`${animal.name} 详情`}
-          initial={{ y: '100%', scale: 0.96 }} animate={{ y: 0, scale: 1 }} exit={{ y: '100%' }}
-          transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-          onClick={(e) => e.stopPropagation()}
-          className="relative w-full sm:max-w-2xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl"
-          style={{ background: 'var(--bg-paper)', border: '1.5px solid var(--line)', boxShadow: 'var(--shadow-sticker-lg)' }}>
-          <div className="sticky top-0 z-10 px-4 sm:px-6 py-4 flex items-center gap-3"
-            style={{ background: 'var(--bg-paper)', borderBottom: '1.5px solid var(--line)' }}>
-            <div className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0"
-              style={{ background: 'var(--leaf-bg)' }}>
-              <RemoteImage urls={[publicUrl(animal.stages[3])]} name={animal.name} className="w-10 h-10" rounded />
-            </div>
-            <div className="flex-1 min-w-0">
-              <h3 className="font-display text-lg font-bold text-[var(--ink)]">{animal.name}</h3>
-              <div className="flex items-center gap-1.5 mt-0.5 flex-wrap">
-                {sheet ? (
-                  <span className="chip chip-ink" style={{ fontSize: '0.62rem' }}>{sheet.sub}</span>
-                ) : (
-                  <>
-                    <span className="chip chip-ink" style={{ fontSize: '0.62rem' }}>{animal.category}</span>
-                    <span className="chip chip-sky" style={{ fontSize: '0.62rem' }}>Lv.{animal.unlockLevel} 解锁</span>
-                  </>
-                )}
+    <div className="space-y-4">
+      {/* 成长阶段 */}
+      <div className="sticker p-3 sm:p-4">
+        <div className="section-eyebrow mb-2">成长阶段</div>
+        <div className="flex items-end justify-between gap-1">
+          {animal.stages.map((s, i) => (
+            <React.Fragment key={i}>
+              <div className="flex-1 flex flex-col items-center gap-1.5 min-w-0">
+                <RemoteImage urls={[publicUrl(s)]} name={`${animal.name}${i}`}
+                  className="w-full aspect-square" rounded />
+                <span className="text-[11px] font-bold text-[var(--ink-soft)]">{stageNames[i] || `阶段 ${i + 1}`}</span>
               </div>
-            </div>
-            <button onClick={onClose}
-              className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
-              style={{ background: 'var(--bg-2)' }} aria-label="关闭">
-              <X size={18} className="text-[var(--ink-soft)]" />
-            </button>
-          </div>
-
-          <div className="p-4 sm:p-6 space-y-4">
-            {/* 成长阶段 */}
-            <div className="sticker p-3 sm:p-4">
-              <div className="section-eyebrow mb-2">成长阶段</div>
-              <div className="flex items-end justify-between gap-1">
-                {animal.stages.map((s, i) => (
-                  <React.Fragment key={i}>
-                    <div className="flex-1 flex flex-col items-center gap-1.5 min-w-0">
-                      <RemoteImage urls={[publicUrl(s)]} name={`${animal.name}${i}`}
-                        className="w-full aspect-square" rounded />
-                      <span className="text-[11px] font-bold text-[var(--ink-soft)]">{stageNames[i] || `阶段 ${i + 1}`}</span>
-                    </div>
-                    {i < animal.stages.length - 1 && (
-                      <span className="text-[var(--ink-mute)]/60 text-lg flex-shrink-0 pb-5" aria-hidden>›</span>
-                    )}
-                  </React.Fragment>
-                ))}
-              </div>
-              {isGiant(animal) && (
-                <p className="text-[11px] text-[var(--ink-mute)] mt-2 leading-relaxed">
-                  官方包里这只只有「幼崽 / 成熟」两帧美术，中间两个阶段沿用幼崽图，不是漏抓。
-                </p>
+              {i < animal.stages.length - 1 && (
+                <span className="text-[var(--ink-mute)]/60 text-lg flex-shrink-0 pb-5" aria-hidden>›</span>
               )}
-            </div>
+            </React.Fragment>
+          ))}
+        </div>
+        {isGiant(animal) && (
+          <p className="text-[11px] text-[var(--ink-mute)] mt-2 leading-relaxed">
+            官方包里这只只有「幼崽 / 成熟」两帧美术，中间两个阶段沿用幼崽图，不是漏抓。
+          </p>
+        )}
+      </div>
 
-            {/* 收益 / 回本：手册里的核心三行，做成大字 */}
-            {headline.length > 0 && (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                {headline.map(([k, v], i) => (
-                  <React.Fragment key={k}>
-                    <StatTile label={k} value={v} color={(['leaf', 'sun', 'sky'] as const)[i % 3]} />
-                  </React.Fragment>
-                ))}
-              </div>
-            )}
+      {/* 收益 / 回本：手册里的核心三行，做成大字 */}
+      {headline.length > 0 && (
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          {headline.map(([k, v], i) => (
+            <StatTile key={k} label={k} value={v} color={(['leaf', 'sun', 'sky'] as const)[i % 3]} />
+          ))}
+        </div>
+      )}
 
-            {/* 全部参数（来自牧场全量手册，逐行照抄） */}
-            {rest.length > 0 ? (
-              <div className="sticker p-3 sm:p-4">
-                <div className="section-eyebrow mb-1">全部参数 · {rest.length} 项</div>
-                <div>
-                  {rest.map(([k, v]) => (
-                    <div key={k} className="flex items-start justify-between gap-4 py-1.5"
-                      style={{ borderTop: '1px dashed var(--line)' }}>
-                      <span className="text-[11px] sm:text-xs text-[var(--ink-mute)] flex-shrink-0">{k}</span>
-                      <span className="text-[11px] sm:text-xs font-bold text-[var(--ink)] text-right">{v}</span>
-                    </div>
-                  ))}
-                </div>
+      {/* 全部参数（来自牧场全量手册，逐行照抄） */}
+      {rest.length > 0 ? (
+        <div className="sticker p-3 sm:p-4">
+          <div className="section-eyebrow mb-1">全部参数 · {rest.length} 项</div>
+          <div>
+            {rest.map(([k, v]) => (
+              <div key={k} className="flex items-start justify-between gap-4 py-1.5"
+                style={{ borderTop: '1px dashed var(--line)' }}>
+                <span className="text-[11px] sm:text-xs text-[var(--ink-mute)] flex-shrink-0">{k}</span>
+                <span className="text-[11px] sm:text-xs font-bold text-[var(--ink)] text-right">{v}</span>
               </div>
-            ) : (
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-                <StatTile label="长大后产出" value={animal.product || '—'} color="leaf" />
-                <StatTile label="解锁等级" value={`Lv.${animal.unlockLevel}`} color="sky" />
-                <StatTile label="售价" value={`${animal.price} ${animal.priceUnit}`} color="sun" />
-              </div>
-            )}
-
-            {animal.desc && (
-              <p className="text-[11px] sm:text-xs text-[var(--ink-soft)] leading-relaxed">{animal.desc}</p>
-            )}
-            {animal.productName && rest.length === 0 && (
-              <p className="text-[11px] text-[var(--ink-mute)]">
-                成熟后可收获「{animal.productName}」，出售换取{animal.priceUnit}。
-              </p>
-            )}
+            ))}
           </div>
-        </motion.div>
-      </motion.div>
-    </Portal>
+        </div>
+      ) : (
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+          <StatTile label="长大后产出" value={animal.product || '—'} color="leaf" />
+          <StatTile label="解锁等级" value={`Lv.${animal.unlockLevel}`} color="sky" />
+          <StatTile label="售价" value={`${animal.price} ${animal.priceUnit}`} color="sun" />
+        </div>
+      )}
+
+      {animal.desc && (
+        <p className="text-[11px] sm:text-xs text-[var(--ink-soft)] leading-relaxed">{animal.desc}</p>
+      )}
+      {animal.productName && rest.length === 0 && (
+        <p className="text-[11px] text-[var(--ink-mute)]">
+          成熟后可收获「{animal.productName}」，出售换取{animal.priceUnit}。
+        </p>
+      )}
+    </div>
   );
 }
 
 export default function RanchAtlasTab() {
   const [filter, setFilter] = React.useState<CatFilter>('all');
   const [detail, setDetail] = React.useState<Animal | null>(null);
-
-  React.useEffect(() => {
-    if (!detail) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setDetail(null); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [detail]);
 
   const list = React.useMemo(() => {
     const base = filter === 'all' ? ANIMALS : ANIMALS.filter((a) => a.category === filter);
@@ -230,6 +175,7 @@ export default function RanchAtlasTab() {
   const countOf = (c: CatFilter) => (c === 'all' ? ANIMALS.length : ANIMALS.filter((a) => a.category === c).length);
   const giantCount = ANIMALS.filter(isGiant).length;
   const keepCount = ANIMALS.length - giantCount;
+  const sheet = detail ? sheetOf(detail.id) : undefined;
 
   return (
     <div className="space-y-5">
@@ -253,7 +199,7 @@ export default function RanchAtlasTab() {
       {list.length === 0 ? (
         <EmptyState emoji="🐾" title="该分类暂无动物" />
       ) : (
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 stagger">
           {(() => {
             const nodes: React.ReactNode[] = [];
             let giantHeaderDone = false;
@@ -275,9 +221,24 @@ export default function RanchAtlasTab() {
         </div>
       )}
 
-      <AnimatePresence>
-        {detail && <AnimalDetail animal={detail} onClose={() => setDetail(null)} />}
-      </AnimatePresence>
+      <DetailSheet
+        open={!!detail}
+        onClose={() => setDetail(null)}
+        size="md"
+        title={detail?.name ?? ''}
+        media={detail ? <RemoteImage urls={[publicUrl(detail.stages[3])]} name={detail.name} className="w-12 h-12 sm:w-16 sm:h-16" rounded /> : null}
+        mediaBg="var(--leaf-bg)"
+        chips={detail && (sheet ? (
+          <span className="chip chip-ink" style={{ fontSize: '0.62rem' }}>{sheet.sub}</span>
+        ) : (
+          <>
+            <span className="chip chip-ink" style={{ fontSize: '0.62rem' }}>{detail.category}</span>
+            <span className="chip chip-sky" style={{ fontSize: '0.62rem' }}>Lv.{detail.unlockLevel} 解锁</span>
+          </>
+        ))}
+      >
+        {detail && <AnimalDetailBody animal={detail} />}
+      </DetailSheet>
     </div>
   );
 }

@@ -1,12 +1,12 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 import { Dna, Sparkles, X, BookOpen, TrendingUp } from 'lucide-react';
 import mutationData from '../data/mutation_atlas.json';
 import bonusData from '../data/super_atlas_bonus.json';
 import bichonForms from '../data/bichon_forms.json';
-import { CropImage, GrowthPhases, RemoteImage, mutationIconUrls, goldenAtlasImageUrls, goldSeedIds, Portal, StatTile, EmptyState, publicUrl } from './shared';
+import { CropImage, GrowthPhases, RemoteImage, mutationIconUrls, goldenAtlasImageUrls, goldSeedIds, StatTile, EmptyState, publicUrl } from './shared';
 import { MUTATION_RULES, MUTATION_PROBABILITIES, COLLECTION_PROBABILITIES, getProbabilitiesFor } from '../data/mutation-rules';
-import { SegmentedTabs, Collapsible } from './ui';
+import { SegmentedTabs, Collapsible, DetailSheet } from './ui';
 
 type BonusType = 'exp' | 'steal' | 'fert' | 'gold';
 
@@ -53,200 +53,149 @@ function stripGoldPrefix(name: string) {
   return name.replace(GOLD_PREFIX_RE, '');
 }
 
-function GoldenDetail({ item, onClose }: { item: GoldenEntry; onClose: () => void }) {
-  const isGold = item.name.startsWith('黄金');
-  const detailUrls = goldenAtlasImageUrls(item.name);
+function GoldenDetail({ item, onClose }: { item: GoldenEntry | null; onClose: () => void }) {
+  const isGold = !!item?.name.startsWith('黄金');
+  const detailUrls = item ? goldenAtlasImageUrls(item.name) : [];
   // 有高清 spine 渲染阶段图（hasRenderPhases）或能映射到种子时，展示成长阶段条
-  const showGrowth = goldSeedIds[item.name] !== undefined || !!(item as any).hasRenderPhases;
+  const showGrowth = item ? (goldSeedIds[item.name] !== undefined || !!(item as any).hasRenderPhases) : false;
 
   return (
-    <Portal>
-      <motion.div
-        key="mutation-modal"
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4"
-        onClick={onClose}>
-        <div className="absolute inset-0 bg-[var(--ink)]/40 backdrop-blur-sm" />
-          <motion.div
-            key="mutation-modal-panel"
-            initial={{ y: '100%', scale: 0.95 }}
-            animate={{ y: 0, scale: 1 }}
-            exit={{ y: '100%' }}
-            transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-            onClick={e => e.stopPropagation()}
-            className="relative w-full sm:max-w-4xl lg:max-w-5xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl"
-            style={{ background: 'var(--bg-paper)', border: '1.5px solid var(--line)', boxShadow: 'var(--shadow-sticker-lg)' }}>
+    <DetailSheet
+      open={!!item}
+      onClose={onClose}
+      size="xl"
+      title={item?.name ?? ''}
+      media={item ? (
+        detailUrls.length > 0 ? (
+          <RemoteImage urls={detailUrls} name={item.name} className="w-14 h-14 sm:w-20 sm:h-20" rounded />
+        ) : (
+          <CropImage seedId={item.seedId} name={stripGoldPrefix(item.name)} className="w-14 h-14 sm:w-20 sm:h-20" />
+        )
+      ) : null}
+      mediaBg={isGold ? 'var(--sun-bg)' : 'var(--berry-bg)'}
+      chips={item && (
+        <>
+          <span className="chip chip-sun">+{item.points} 点</span>
+          {isGold && <span className="chip chip-orange">黄金</span>}
+        </>
+      )}
+    >
+      {item && (
+        <div className="space-y-4 sm:space-y-5">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+            <StatTile label="经验" value={item.exp > 0 ? item.exp : '—'} color="plum" />
+            <StatTile label="果实" value={`${item.fruit} 个`} color="leaf" />
+            <StatTile label="成长时长" value={item.growTimeStr || '—'} color="sun" />
+            <StatTile label="季数" value={`${item.seasons || 1} 季`} color="sky" />
+          </div>
 
-          <div className="sticky top-0 z-10 px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between"
-            style={{ background: 'var(--bg-paper)', borderBottom: '1.5px solid var(--line)' }}>
-            <div className="flex items-center gap-3 sm:gap-4">
-              <div className="w-20 h-20 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center"
-                style={{ background: isGold ? 'var(--sun-bg)' : 'var(--berry-bg)' }}>
-                {detailUrls.length > 0 ? (
-                  <RemoteImage urls={detailUrls} name={item.name} className="w-16 h-16 sm:w-28 sm:h-28" rounded />
-                ) : (
-                  <CropImage seedId={item.seedId} name={stripGoldPrefix(item.name)} className="w-16 h-16 sm:w-28 sm:h-28" />
-                )}
+          {showGrowth ? (
+            <div>
+              <div className="section-eyebrow mb-2">成长阶段 {isGold && '· 黄金变异'}</div>
+              <div className="sticker-soft p-3 sm:p-4">
+                <GrowthPhases
+                  seedId={goldSeedIds[item.name]}
+                  cropNum={item.cropId}
+                  gold={isGold}
+                  timings={item.growPhases}
+                />
               </div>
-              <div>
-                <h3 className="font-display text-lg sm:text-2xl font-bold text-[var(--ink)] leading-tight">{item.name}</h3>
-                <div className="flex items-center gap-1.5 mt-1 sm:mt-1.5">
-                  <span className="chip chip-sun">+{item.points} 点</span>
-                  {isGold && <span className="chip chip-orange">黄金</span>}
+            </div>
+          ) : detailUrls.length > 0 && (
+            <div>
+              <div className="section-eyebrow mb-2">成长阶段</div>
+              <div className="sticker-soft p-3 sm:p-4">
+                <div className="flex justify-center">
+                  <RemoteImage urls={detailUrls} name={item.name} className="w-48 h-48 sm:w-56 sm:h-56" rounded />
                 </div>
               </div>
             </div>
-            <button onClick={onClose} className="w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center flex-shrink-0"
-              style={{ background: 'var(--bg-2)' }}
-              aria-label="关闭">
-              <X size={16} className="text-[var(--ink-soft)] sm:hidden" />
-              <X size={20} className="text-[var(--ink-soft)] hidden sm:block" />
-            </button>
-          </div>
+          )}
 
-          <div className="p-5 sm:p-6 space-y-4 sm:space-y-5">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
-              <StatTile label="经验" value={item.exp > 0 ? item.exp : '—'} color="plum" />
-              <StatTile label="果实" value={`${item.fruit} 个`} color="leaf" />
-              <StatTile label="成长时长" value={item.growTimeStr || '—'} color="sun" />
-              <StatTile label="季数" value={`${item.seasons || 1} 季`} color="sky" />
+          {item.desc && (
+            <div className="rounded-2xl p-3 sm:p-4 text-[11px] sm:text-xs text-[var(--ink-soft)] leading-relaxed"
+              style={{ background: 'var(--bg-2)', border: '1.5px solid var(--line)' }}>
+              {item.desc}
             </div>
-
-            {showGrowth ? (
-              <div>
-                <div className="section-eyebrow mb-2">成长阶段 {isGold && '· 黄金变异'}</div>
-                  <div className="sticker-soft p-3 sm:p-4">
-                    <GrowthPhases
-                      seedId={goldSeedIds[item.name]}
-                      cropNum={item.cropId}
-                      gold={isGold}
-                      timings={item.growPhases}
-                    />
-                  </div>
-              </div>
-            ) : detailUrls.length > 0 && (
-              <div>
-                <div className="section-eyebrow mb-2">成长阶段</div>
-                  <div className="sticker-soft p-3 sm:p-4">
-                    <div className="flex justify-center">
-                      <RemoteImage urls={detailUrls} name={item.name} className="w-48 h-48 sm:w-56 sm:h-56" rounded />
-                    </div>
-                  </div>
-              </div>
-            )}
-
-            {item.desc && (
-              <div className="rounded-2xl p-3 sm:p-4 text-[11px] sm:text-xs text-[var(--ink-soft)] leading-relaxed"
-                style={{ background: 'var(--bg-2)', border: '1.5px solid var(--line)' }}>
-                {item.desc}
-              </div>
-            )}
-          </div>
-        </motion.div>
-      </motion.div>
-    </Portal>
+          )}
+        </div>
+      )}
+    </DetailSheet>
   );
 }
 
 // ── 比熊变异详情 ────────────────────────────────────────────────────
 // 比熊变异（mutant_effect#15）的特色是「作物外观会随机变成比熊表情包」，
 // 这批形态美术未随常规资源提供，因此这里用官方分享配图中的表情形象收录。
-function BichonDetail({ onClose }: { onClose: () => void }) {
+function BichonDetail({ open, onClose }: { open: boolean; onClose: () => void }) {
   const probs = getProbabilitiesFor('比熊');
   const forms = (bichonForms as any).forms as Array<{ index: number; name: string; file: string }>;
   const shares = (bichonForms as any).shares as Array<{ id: number; face: string; file: string }>;
 
   return (
-    <Portal>
-      <motion.div
-        key="bichon-modal"
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4"
-        onClick={onClose}>
-        <div className="absolute inset-0 bg-[var(--ink)]/40 backdrop-blur-sm" />
-        <motion.div
-          key="bichon-modal-panel"
-          initial={{ y: '100%', scale: 0.95 }}
-          animate={{ y: 0, scale: 1 }}
-          exit={{ y: '100%' }}
-          transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-          onClick={e => e.stopPropagation()}
-          className="relative w-full sm:max-w-4xl lg:max-w-5xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl"
-          style={{ background: 'var(--bg-paper)', border: '1.5px solid var(--line)', boxShadow: 'var(--shadow-sticker-lg)' }}>
-
-          <div className="sticky top-0 z-10 px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between"
-            style={{ background: 'var(--bg-paper)', borderBottom: '1.5px solid var(--line)' }}>
-            <div className="flex items-center gap-3 sm:gap-4">
-              <div className="w-16 h-16 sm:w-24 sm:h-24 rounded-2xl flex items-center justify-center flex-shrink-0"
-                style={{ background: 'var(--berry-bg)' }}>
-                <RemoteImage urls={mutationIconUrls('extraRes/gui/texture/mutant/icon/bichon.png', '比熊')} name="比熊" className="w-12 h-12 sm:w-20 sm:h-20" rounded />
-              </div>
-              <div>
-                <h3 className="font-display text-lg sm:text-2xl font-bold text-[var(--ink)] leading-tight">比熊变异</h3>
-                <div className="flex items-center gap-1.5 mt-1 sm:mt-1.5 flex-wrap">
-                  <span className="chip chip-berry">售价 ×4</span>
-                  <span className="chip chip-sun">{forms.length} 款形态</span>
-                  {probs.map((p, k) => (
-                    <span key={k} className="chip chip-ink font-mono tnum">{p.rate}</span>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <button onClick={onClose} className="w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center flex-shrink-0"
-              style={{ background: 'var(--bg-2)' }} aria-label="关闭">
-              <X size={16} className="text-[var(--ink-soft)] sm:hidden" />
-              <X size={20} className="text-[var(--ink-soft)] hidden sm:block" />
-            </button>
+    <DetailSheet
+      open={open}
+      onClose={onClose}
+      size="xl"
+      title="比熊变异"
+      media={<RemoteImage urls={mutationIconUrls('extraRes/gui/texture/mutant/icon/bichon.png', '比熊')} name="比熊" className="w-12 h-12 sm:w-16 sm:h-16" rounded />}
+      mediaBg="var(--berry-bg)"
+      chips={
+        <>
+          <span className="chip chip-berry">售价 ×4</span>
+          <span className="chip chip-sun">{forms.length} 款形态</span>
+          {probs.map((p, k) => (
+            <span key={k} className="chip chip-ink font-mono tnum">{p.rate}</span>
+          ))}
+        </>
+      }
+    >
+      <div className="space-y-4 sm:space-y-5">
+        <div className="rounded-2xl p-3 sm:p-4 text-[11px] sm:text-xs text-[var(--ink-soft)] leading-relaxed space-y-1.5"
+          style={{ background: 'var(--bg-2)', border: '1.5px solid var(--line)' }}>
+          <div><span className="font-bold text-[var(--berry-deep)]">触发条件：</span>{(bichonForms as any).trigger}</div>
+          <div><span className="font-bold text-[var(--berry-deep)]">效果：</span>{(bichonForms as any).effect}（作物外观随机变为比熊表情包形态）</div>
+          <div>
+            <span className="font-bold text-[var(--berry-deep)]">可叠加：</span>
+            {((bichonForms as any).stackable as string[]).join(' / ')}
           </div>
+        </div>
 
-          <div className="p-5 sm:p-6 space-y-4 sm:space-y-5">
-            <div className="rounded-2xl p-3 sm:p-4 text-[11px] sm:text-xs text-[var(--ink-soft)] leading-relaxed space-y-1.5"
-              style={{ background: 'var(--bg-2)', border: '1.5px solid var(--line)' }}>
-              <div><span className="font-bold text-[var(--berry-deep)]">触发条件：</span>{(bichonForms as any).trigger}</div>
-              <div><span className="font-bold text-[var(--berry-deep)]">效果：</span>{(bichonForms as any).effect}（作物外观随机变为比熊表情包形态）</div>
-              <div>
-                <span className="font-bold text-[var(--berry-deep)]">可叠加：</span>
-                {((bichonForms as any).stackable as string[]).join(' / ')}
+        <div>
+          <div className="section-eyebrow mb-2">变异形态 · 共 {forms.length} 款（随机出现）</div>
+          <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-3">
+            {forms.map((f) => (
+              <div key={f.index} className="sticker-soft p-2 flex flex-col items-center gap-1.5">
+                <img src={publicUrl(f.file)} alt={`比熊变异形态·${f.name}`}
+                  className="w-full aspect-square rounded-full object-cover"
+                  style={{ background: 'var(--surface)' }} loading="lazy" />
+                <span className="text-[11px] sm:text-[11px] font-bold text-[var(--ink)]">{f.name}</span>
               </div>
-            </div>
-
-            <div>
-              <div className="section-eyebrow mb-2">变异形态 · 共 {forms.length} 款（随机出现）</div>
-              <div className="grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-7 gap-2 sm:gap-3">
-                {forms.map((f) => (
-                  <div key={f.index} className="sticker-soft p-2 flex flex-col items-center gap-1.5">
-                    <img src={publicUrl(f.file)} alt={`比熊变异形态·${f.name}`}
-                      className="w-full aspect-square rounded-full object-cover"
-                      style={{ background: 'var(--surface)' }} loading="lazy" />
-                    <span className="text-[11px] sm:text-[11px] font-bold text-[var(--ink)]">{f.name}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <div>
-              <div className="section-eyebrow mb-2">官方分享配图</div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3">
-                {shares.map((s) => (
-                  <figure key={s.id} className="sticker-soft p-2">
-                    <img src={publicUrl(s.file)} alt={`比熊变异官方配图（${s.face}）`}
-                      className="w-full rounded-xl" loading="lazy" />
-                    <figcaption className="mt-1.5 text-[11px] sm:text-[11px] text-[var(--ink-mute)] text-center">
-                      中央形态：{s.face}
-                    </figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-
-            <div className="px-4 sm:px-5 py-2.5 text-[11px] sm:text-[11px] text-[var(--ink-mute)] leading-relaxed rounded-2xl"
-              style={{ background: 'var(--bg-2)', border: '1.5px solid var(--line)' }}>
-              {(bichonForms as any).formNote}
-            </div>
+            ))}
           </div>
-        </motion.div>
-      </motion.div>
-    </Portal>
+        </div>
+
+        <div>
+          <div className="section-eyebrow mb-2">官方分享配图</div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-3">
+            {shares.map((s) => (
+              <figure key={s.id} className="sticker-soft p-2">
+                <img src={publicUrl(s.file)} alt={`比熊变异官方配图（${s.face}）`}
+                  className="w-full rounded-xl" loading="lazy" />
+                <figcaption className="mt-1.5 text-[11px] sm:text-[11px] text-[var(--ink-mute)] text-center">
+                  中央形态：{s.face}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+
+        <div className="px-4 sm:px-5 py-2.5 text-[11px] sm:text-[11px] text-[var(--ink-mute)] leading-relaxed rounded-2xl"
+          style={{ background: 'var(--bg-2)', border: '1.5px solid var(--line)' }}>
+          {(bichonForms as any).formNote}
+        </div>
+      </div>
+    </DetailSheet>
   );
 }
 
@@ -620,10 +569,8 @@ export default function MutationAtlasTab() {
         </>
       )}
 
-      <AnimatePresence>
-        {detail && <GoldenDetail item={detail} onClose={() => setDetail(null)} />}
-        {bichonOpen && <BichonDetail onClose={() => setBichonOpen(false)} />}
-      </AnimatePresence>
+      <GoldenDetail item={detail} onClose={() => setDetail(null)} />
+      <BichonDetail open={bichonOpen} onClose={() => setBichonOpen(false)} />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { Icon } from './Icon';
 import { TrendingDown, TrendingUp } from 'lucide-react';
+import { AnimatedNumber } from './Motion';
 
 export interface StatTileProps {
   label: string;
@@ -59,7 +60,11 @@ export function StatTile({
       </div>
       <div className="flex items-baseline gap-1">
         <span className="font-mono tabular-nums text-[22px] font-bold leading-tight text-[var(--text)]">
-          {value}
+          {typeof value === 'number' ? (
+            <AnimatedNumber value={value} decimals={Number.isInteger(value) ? 0 : 1} />
+          ) : (
+            value
+          )}
         </span>
         {unit && <span className="text-[12px] text-[var(--text-tertiary)]">{unit}</span>}
       </div>

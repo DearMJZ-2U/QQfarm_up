@@ -1,21 +1,20 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { Search, X, Sprout, Coins, Star, Package, Clock, Repeat } from 'lucide-react';
 import seedsData from '../data/seeds.json';
 import plantData from '../data/Plant.json';
 import itemsData from '../data/items.json';
 import fruitPricesData from '../data/fruit_prices.json';
 import releaseBatches from '../data/release_batches.json';
-import { CropImage, GrowthPhases, Portal, EmptyState, StatTile as StatTileBase, expPerHarvest, fruitPerHarvest, getExpLevel, saveExpLevel } from './shared';
-import { SegmentedTabs } from './ui';
+import { CropImage, GrowthPhases, EmptyState, StatTile as StatTileBase, expPerHarvest, fruitPerHarvest, getExpLevel, saveExpLevel } from './shared';
+import { SegmentedTabs, DetailSheet } from './ui';
 
 const seedsList = Array.isArray(seedsData) ? seedsData : (seedsData.rows || []);
 const FRUIT_PRICES: Record<string, number> = (fruitPricesData as any).prices || {};
 
 // ── 图鉴作物分组规则（用户约定，勿改顺序）──────────────────────
 //   1 最新发布 → 2 天工(4) → 3 珍品(3) → 4 稀有(2) → 5 普通(1)
-//   「最新发布」取 release_batches.json 里 latest 批次的种子集合；
-//   每次游戏更新后跑 scripts/patch_release_batches.mjs 追加新批次即可自动置顶。
+// 「最新发布」取 release_batches.json 里 latest 批次的种子集合；
+// 每次游戏更新后跑 scripts/patch_release_batches.mjs 追加新批次即可自动置顶。
 //   同一组内：发布由新到旧 → 等级升序 → seedId 兜底，保证顺序稳定。
 const LATEST_IDS: Set<number> = new Set(
   ((releaseBatches as any).batches || [])
@@ -58,6 +57,8 @@ function fmtSec(sec: number) {
 
 export default function CropAtlasTab() {
   const [search, setSearch] = React.useState('');
+  // 搜索词延后一拍参与过滤：输入框始终跟手，244 张卡片的过滤不抢主线程
+  const deferredSearch = React.useDeferredValue(search);
   const [seasonFilter, setSeasonFilter] = React.useState<'all' | '1' | '2'>('all');
   const [detail, setDetail] = React.useState<any>(null);
   // 特殊种子的经验随等级成长（exp_root=1.6），图鉴没有「当前等级」概念，
@@ -69,9 +70,9 @@ export default function CropAtlasTab() {
     saveExpLevel(n);
   };
 
-  const filtered = seedsList
+  const filtered = React.useMemo(() => seedsList
     .filter((s: any) => {
-      if (search && !s.name.toLowerCase().includes(search.toLowerCase())) return false;
+      if (deferredSearch && !s.name.toLowerCase().includes(deferredSearch.toLowerCase())) return false;
       if (seasonFilter === '1' && s.seasons !== 1) return false;
       if (seasonFilter === '2' && s.seasons !== 2) return false;
       return true;
@@ -86,10 +87,13 @@ export default function CropAtlasTab() {
       const la = a.requiredLevel || 0, lb = b.requiredLevel || 0;
       if (la !== lb) return la - lb;
       return Number(a.seedId) - Number(b.seedId);
-    });
+    }), [deferredSearch, seasonFilter]);
 
-  const groupedRows = GROUPS.map((g, i) => ({ ...g, items: filtered.filter((s: any) => groupOf(s) === i) }))
-    .filter(g => g.items.length > 0);
+  const groupedRows = React.useMemo(
+    () => GROUPS.map((g, i) => ({ ...g, items: filtered.filter((s: any) => groupOf(s) === i) }))
+      .filter(g => g.items.length > 0),
+    [filtered],
+  );
 
   return (
     <div className="space-y-4">
@@ -110,7 +114,7 @@ export default function CropAtlasTab() {
             className="input-line text-sm py-1" />
           {search && (
             <button onClick={() => setSearch('')}
-              className="w-6 h-6 rounded-full flex items-center justify-center hover:bg-[var(--bg-2)]"
+              className="w-6 h-6 rounded-full flex items-center justify-center hover:bg-[var(--bg-2)] transition-colors active:scale-90"
               aria-label="清空搜索">
               <X size={12} className="text-[var(--ink-mute)]" />
             </button>
@@ -151,12 +155,10 @@ export default function CropAtlasTab() {
             <span className="chip chip-ink">{g.items.length}</span>
             {g.hint && <span className="text-[11px] text-[var(--ink-mute)]">{g.hint}</span>}
           </div>
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
-            {g.items.map((s: any, idx: number) => (
-              <motion.div key={s.seedId}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.25, delay: Math.min(idx * 0.01, 0.3) }}
+          {/* 错峰入场交给 CSS（.stagger），卡片本身不挂 JS 动画：244 张卡片省掉 244 个动画实例 */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 stagger">
+            {g.items.map((s: any) => (
+              <div key={s.seedId}
                 onClick={() => setDetail(s)}
                 role="button"
                 tabIndex={0}
@@ -180,7 +182,7 @@ export default function CropAtlasTab() {
                     <span className="flex items-center gap-0.5"><Coins size={9} className="text-[var(--sun-deep)]" />{s.price}</span>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             ))}
           </div>
         </section>
@@ -190,119 +192,87 @@ export default function CropAtlasTab() {
         <EmptyState emoji="🔍" title="没找到符合条件的作物" hint="试试别的关键词或切换过滤器" />
       )}
 
-      {/* Detail Modal */}
-      <AnimatePresence>
-        {detail && (
-          <Portal>
-            <motion.div
-              key="crop-modal"
-              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-              className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center p-0 sm:p-4"
-              onClick={() => setDetail(null)}>
-              <div className="absolute inset-0 bg-[var(--ink)]/40 backdrop-blur-sm" />
-              <motion.div
-                key="crop-modal-panel"
-                initial={{ y: '100%', scale: 0.95 }}
-                animate={{ y: 0, scale: 1 }}
-                exit={{ y: '100%' }}
-                transition={{ type: 'spring', damping: 28, stiffness: 280 }}
-                onClick={e => e.stopPropagation()}
-                className="relative w-full sm:max-w-4xl lg:max-w-5xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl"
-                style={{ background: 'var(--bg-paper)', border: '1.5px solid var(--line)', boxShadow: 'var(--shadow-sticker-lg)' }}>
-
-              {/* Header */}
-              <div className="sticky top-0 z-10 px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between"
-                style={{ background: 'var(--bg-paper)', borderBottom: '1.5px solid var(--line)' }}>
-                <div className="flex items-center gap-3 sm:gap-4">
-                  <div className="w-20 h-20 sm:w-32 sm:h-32 rounded-2xl flex items-center justify-center"
-                    style={{ background: 'var(--leaf-bg)' }}>
-                    <CropImage seedId={detail.seedId} name={detail.name} className="w-16 h-16 sm:w-28 sm:h-28" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--ink)] leading-tight">{detail.name}</h3>
-                    <div className="flex items-center gap-1.5 mt-1 sm:mt-1.5">
-                      <span className="chip chip-leaf">Lv{detail.requiredLevel}</span>
-                      {detail.seasons === 2 ? (
-                        <span className="chip chip-berry">双季</span>
-                      ) : (
-                        <span className="chip chip-ink">单季</span>
-                      )}
-                    </div>
-                  </div>
-                </div>
-                <button onClick={() => setDetail(null)}
-                  className="w-9 h-9 sm:w-11 sm:h-11 rounded-full flex items-center justify-center flex-shrink-0"
-                  style={{ background: 'var(--bg-2)' }}
-                  aria-label="关闭">
-                  <X size={16} className="text-[var(--ink-soft)] sm:hidden" />
-                  <X size={20} className="text-[var(--ink-soft)] hidden sm:block" />
-                </button>
-              </div>
-
-              <div className="p-5 sm:p-6 space-y-5 sm:space-y-6">
-                {/* Growth Phases Images */}
-                <div>
-                  <div className="section-eyebrow mb-2">成长阶段</div>
-                  <div className="sticker-soft p-3 sm:p-4">
-                    <GrowthPhases seedId={detail.seedId} />
-                  </div>
-                </div>
-
-                {/* Stats Grid */}
-                <div>
-                  <div className="section-eyebrow mb-2">作物属性</div>
-                  <div className="grid grid-cols-2 gap-2 sm:gap-3">
-                    <StatTileBase label="购买价格" value={detail.price} color="sun" icon={<Coins size={12} strokeWidth={2.5} style={{ color: 'var(--sun-deep)' }} />} />
-                    <StatTileBase label={`生长经验 · Lv${expLevel}`} value={expPerHarvest(detail, expLevel)} color="plum" icon={<Star size={12} strokeWidth={2.5} style={{ color: 'var(--plum-deep)' }} />} />
-                    <StatTileBase label={`果实产量 · Lv${expLevel}`} value={`${fruitPerHarvest(detail, expLevel)} 个`} color="leaf" icon={<Package size={12} strokeWidth={2.5} style={{ color: 'var(--leaf-deep)' }} />} />
-                    <StatTileBase label="收入/季" value={(() => {
-                      const p = FRUIT_PRICES[String(detail.fruitId)] || 0;
-                      const v = p * fruitPerHarvest(detail, expLevel);
-                      if (!v) return '—';
-                      if (v < 10000) return `${v}`;
-                      // 与游戏一致：截断到 2 位有效数字（83,600 → 8.3万；138,720 → 13万）
-                      const wan = v / 10000;
-                      return `${wan >= 10 ? Math.floor(wan) : (Math.floor(wan * 10) / 10).toFixed(1)}万`;
-                    })()} color="sun" icon={<Coins size={12} strokeWidth={2.5} style={{ color: 'var(--sun-deep)' }} />} />
-                    <StatTileBase label="种植周期" value={detail.growTimeStr} color="sky" icon={<Clock size={12} strokeWidth={2.5} style={{ color: 'var(--sky-deep)' }} />} />
-                    <StatTileBase label="季数" value={`${detail.seasons} 季`} color="orange" icon={<Repeat size={12} strokeWidth={2.5} style={{ color: 'var(--orange-deep)' }} />} />
-                    <StatTileBase label="经验/小时" value={detail.growTimeSec > 0 ? Math.round(expPerHarvest(detail, expLevel) / (detail.growTimeSec / 3600)).toString() : '-'} color="berry" icon={<Sprout size={12} strokeWidth={2.5} style={{ color: 'var(--berry-deep)' }} />} />
-                  </div>
-                </div>
-
-                {/* Detailed Phases */}
-                {(() => {
-                  const phases = getPhases(detail.seedId);
-                  if (phases.length === 0) return null;
-                  const totalSec = phases.reduce((a: number, b: any) => a + b.sec, 0);
-                  return (
-                    <div>
-                      <div className="section-eyebrow mb-2">阶段详情</div>
-                      <div className="sticker-soft p-3 sm:p-4">
-                        <div className="flex flex-wrap gap-1.5 mb-2">
-                          {phases.map((p, i) => {
-                            const isMature = p.sec === 0;
-                            return (
-                              <span key={i}
-                                className={`chip ${isMature ? 'chip-sun' : 'chip-leaf'}`}>
-                                {p.name}{p.sec > 0 ? ` · ${fmtSec(p.sec)}` : ''}
-                              </span>
-                            );
-                          })}
-                        </div>
-                        <div className="text-[11px] sm:text-[11px] font-mono text-[var(--ink-mute)] pt-2 border-t border-[var(--line)]">
-                          总时长 <span className="font-bold text-[var(--ink)]">{fmtSec(totalSec)}</span>
-                        </div>
-                      </div>
-                    </div>
-                  );
-                })()}
-              </div>
-            </motion.div>
-          </motion.div>
-          </Portal>
+      {/* 详情：统一的底部抽屉 / 居中对话框（可下拉关闭） */}
+      <DetailSheet
+        open={!!detail}
+        onClose={() => setDetail(null)}
+        size="xl"
+        title={detail?.name ?? ''}
+        media={detail ? <CropImage seedId={detail.seedId} name={detail.name} className="w-14 h-14 sm:w-20 sm:h-20" /> : null}
+        mediaBg="var(--leaf-bg)"
+        chips={detail && (
+          <>
+            <span className="chip chip-leaf">Lv{detail.requiredLevel}</span>
+            {detail.seasons === 2 ? (
+              <span className="chip chip-berry">双季</span>
+            ) : (
+              <span className="chip chip-ink">单季</span>
+            )}
+          </>
         )}
-      </AnimatePresence>
+      >
+        {detail && (
+          <div className="space-y-5 sm:space-y-6">
+            {/* Growth Phases Images */}
+            <div>
+              <div className="section-eyebrow mb-2">成长阶段</div>
+              <div className="sticker-soft p-3 sm:p-4">
+                <GrowthPhases seedId={detail.seedId} />
+              </div>
+            </div>
+
+            {/* Stats Grid */}
+            <div>
+              <div className="section-eyebrow mb-2">作物属性</div>
+              <div className="grid grid-cols-2 gap-2 sm:gap-3">
+                <StatTileBase label="购买价格" value={detail.price} color="sun" icon={<Coins size={12} strokeWidth={2.5} style={{ color: 'var(--sun-deep)' }} />} />
+                <StatTileBase label={`生长经验 · Lv${expLevel}`} value={expPerHarvest(detail, expLevel)} color="plum" icon={<Star size={12} strokeWidth={2.5} style={{ color: 'var(--plum-deep)' }} />} />
+                <StatTileBase label={`果实产量 · Lv${expLevel}`} value={`${fruitPerHarvest(detail, expLevel)} 个`} color="leaf" icon={<Package size={12} strokeWidth={2.5} style={{ color: 'var(--leaf-deep)' }} />} />
+                <StatTileBase label="收入/季" value={(() => {
+                  const p = FRUIT_PRICES[String(detail.fruitId)] || 0;
+                  const v = p * fruitPerHarvest(detail, expLevel);
+                  if (!v) return '—';
+                  if (v < 10000) return `${v}`;
+                  // 与游戏一致：截断到 2 位有效数字（83,600 → 8.3万；138,720 → 13万）
+                  const wan = v / 10000;
+                  return `${wan >= 10 ? Math.floor(wan) : (Math.floor(wan * 10) / 10).toFixed(1)}万`;
+                })()} color="sun" icon={<Coins size={12} strokeWidth={2.5} style={{ color: 'var(--sun-deep)' }} />} />
+                <StatTileBase label="种植周期" value={detail.growTimeStr} color="sky" icon={<Clock size={12} strokeWidth={2.5} style={{ color: 'var(--sky-deep)' }} />} />
+                <StatTileBase label="季数" value={`${detail.seasons} 季`} color="orange" icon={<Repeat size={12} strokeWidth={2.5} style={{ color: 'var(--orange-deep)' }} />} />
+                <StatTileBase label="经验/小时" value={detail.growTimeSec > 0 ? Math.round(expPerHarvest(detail, expLevel) / (detail.growTimeSec / 3600)).toString() : '-'} color="berry" icon={<Sprout size={12} strokeWidth={2.5} style={{ color: 'var(--berry-deep)' }} />} />
+              </div>
+            </div>
+
+            {/* Detailed Phases */}
+            {(() => {
+              const phases = getPhases(detail.seedId);
+              if (phases.length === 0) return null;
+              const totalSec = phases.reduce((a: number, b: any) => a + b.sec, 0);
+              return (
+                <div>
+                  <div className="section-eyebrow mb-2">阶段详情</div>
+                  <div className="sticker-soft p-3 sm:p-4">
+                    <div className="flex flex-wrap gap-1.5 mb-2">
+                      {phases.map((p, i) => {
+                        const isMature = p.sec === 0;
+                        return (
+                          <span key={i}
+                            className={`chip ${isMature ? 'chip-sun' : 'chip-leaf'}`}>
+                            {p.name}{p.sec > 0 ? ` · ${fmtSec(p.sec)}` : ''}
+                          </span>
+                        );
+                      })}
+                    </div>
+                    <div className="text-[11px] sm:text-[11px] font-mono text-[var(--ink-mute)] pt-2 border-t border-[var(--line)]">
+                      总时长 <span className="font-bold text-[var(--ink)]">{fmtSec(totalSec)}</span>
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
+          </div>
+        )}
+      </DetailSheet>
     </div>
   );
 }

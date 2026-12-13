@@ -7,7 +7,8 @@
 // 整页最底部，用户点卡片得滚到底才看得见。所以页面只把数据发过来（ranch-sheet），
 // 弹层在 React 这层用 Portal 覆盖真实视口。
 import { useEffect, useRef, useState } from 'react';
-import { publicUrl, Portal } from './shared';
+import { publicUrl } from './shared';
+import { DetailSheet } from './ui';
 import { useIframeSkin } from '../iframeSkin';
 
 const MIN_H = 900;
@@ -54,18 +55,7 @@ export default function RanchOverviewTab() {
     return () => window.removeEventListener('message', onMsg);
   }, []);
 
-  // 弹层打开时锁住背景滚动
-  useEffect(() => {
-    if (!sheet) return;
-    const prev = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setSheet(null); };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prev;
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [sheet]);
+  // 滚动锁 / ESC / 点遮罩关闭统一交给 DetailSheet，这里不再重复处理
 
   return (
     <>
@@ -86,79 +76,57 @@ export default function RanchOverviewTab() {
         />
       </div>
 
-      {sheet && (
-        <Portal>
-          <div className="fixed inset-0 z-[80] flex items-end justify-center" role="dialog" aria-modal="true">
-            <div className="absolute inset-0"
-              style={{ background: 'rgba(20,26,18,0.45)', backdropFilter: 'blur(3px)' }}
-              onClick={() => setSheet(null)} />
-
-            <div
-              className="relative w-full max-w-[560px] max-h-[86vh] overflow-y-auto rounded-t-[24px] px-4 pt-4"
-              style={{
-                background: 'var(--surface)',
-                borderTop: '1.5px solid var(--line)',
-                boxShadow: '0 -18px 50px -20px rgba(0,0,0,0.45)',
-                paddingBottom: 'calc(24px + env(safe-area-inset-bottom, 0px))',
-                animation: 'sheetUp .26s cubic-bezier(.2,.85,.25,1) both',
-              }}>
-              {/* 头部 */}
-              <div className="flex items-center gap-3 pr-9 relative">
-                <div className="w-[74px] h-[74px] flex-shrink-0 grid place-items-center rounded-2xl"
-                  style={{ background: 'radial-gradient(circle,#e2f0d7,#f8f6ec 72%)' }}>
-                  {sheet.stages[3] && (
-                    <img src={sheet.stages[3]} alt={sheet.name} className="w-[66px] h-[66px] object-contain" />
-                  )}
-                </div>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[19px] font-bold leading-tight" style={{ color: 'var(--ink)' }}>{sheet.name}</span>
-                    {sheet.lv && (
-                      <span className="text-[11px] font-bold px-1.5 py-0.5 rounded"
-                        style={{ background: 'var(--sun-bg)', color: 'var(--sun-deep)' }}>{sheet.lv}</span>
-                    )}
-                  </div>
-                  {sheet.meta && (
-                    <div className="text-xs mt-0.5" style={{ color: 'var(--ink-mute)' }}>{sheet.meta}</div>
-                  )}
-                  {sheet.rateNum && (
-                    <div className="text-[17px] font-bold mt-0.5" style={{ color: 'var(--leaf-deep)' }}>
-                      {sheet.rateNum}
-                      <span className="text-[11px] font-bold ml-0.5" style={{ color: 'var(--ink-mute)' }}>{sheet.rateUnit}</span>
-                    </div>
-                  )}
-                </div>
-                <button onClick={() => setSheet(null)} aria-label="关闭"
-                  className="absolute right-0 top-0 w-8 h-8 grid place-items-center rounded-full text-sm"
-                  style={{ border: '1px solid var(--line)', background: 'var(--surface-soft)', color: 'var(--ink-soft)' }}>✕</button>
-              </div>
-
-              {/* 四阶段 */}
-              <div className="grid grid-cols-4 gap-1.5 mt-3.5">
-                {sheet.stages.map((src, i) => (
-                  <figure key={i} className="text-center m-0">
-                    <img src={src} alt="" className="w-full aspect-square object-contain" />
-                    <figcaption className="text-[11px]" style={{ color: 'var(--ink-mute)' }}>{STAGE_LABEL[i]}</figcaption>
-                  </figure>
-                ))}
-              </div>
-
-              {/* 明细 */}
-              <div className="mt-2">
-                {sheet.rows.map((r, i) => (
-                  <div key={i} className="flex justify-between gap-2 py-1.5 text-[12.5px]"
-                    style={{ borderBottom: i === sheet.rows.length - 1 ? 'none' : '1px dashed var(--line)' }}>
-                    <span style={{ color: 'var(--ink-mute)' }}>{r.k}</span>
-                    <span className="text-right" style={{ color: 'var(--ink-soft)' }}
-                      dangerouslySetInnerHTML={{ __html: r.v }} />
-                  </div>
-                ))}
-              </div>
+      <DetailSheet
+        open={!!sheet}
+        onClose={() => setSheet(null)}
+        size="md"
+        title={sheet?.name ?? ''}
+        subtitle={sheet?.meta}
+        media={sheet?.stages[3] ? (
+          <img src={sheet.stages[3]} alt={sheet.name} className="w-12 h-12 sm:w-16 sm:h-16 object-contain" />
+        ) : null}
+        mediaBg="var(--primary-subtle)"
+        chips={sheet && (
+          <>
+            {sheet.lv && (
+              <span className="text-[11px] font-bold px-1.5 py-0.5 rounded"
+                style={{ background: 'var(--sun-bg)', color: 'var(--sun-deep)' }}>{sheet.lv}</span>
+            )}
+            {sheet.rateNum && (
+              <span className="text-[13px] font-bold" style={{ color: 'var(--leaf-deep)' }}>
+                {sheet.rateNum}
+                <span className="text-[11px] font-bold ml-0.5" style={{ color: 'var(--ink-mute)' }}>{sheet.rateUnit}</span>
+              </span>
+            )}
+          </>
+        )}
+      >
+        {sheet && (
+          <>
+            {/* 四阶段 */}
+            <div className="grid grid-cols-4 gap-1.5">
+              {sheet.stages.map((src, i) => (
+                <figure key={i} className="text-center m-0">
+                  <img src={src} alt="" className="w-full aspect-square object-contain" />
+                  <figcaption className="text-[11px]" style={{ color: 'var(--ink-mute)' }}>{STAGE_LABEL[i]}</figcaption>
+                </figure>
+              ))}
             </div>
-          </div>
-          <style>{`@keyframes sheetUp{from{transform:translateY(34px);opacity:.5}to{transform:none;opacity:1}}`}</style>
-        </Portal>
-      )}
+
+            {/* 明细 */}
+            <div className="mt-2">
+              {sheet.rows.map((r, i) => (
+                <div key={i} className="flex justify-between gap-2 py-1.5 text-[12.5px]"
+                  style={{ borderBottom: i === sheet.rows.length - 1 ? 'none' : '1px dashed var(--line)' }}>
+                  <span style={{ color: 'var(--ink-mute)' }}>{r.k}</span>
+                  <span className="text-right" style={{ color: 'var(--ink-soft)' }}
+                    dangerouslySetInnerHTML={{ __html: r.v }} />
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </DetailSheet>
     </>
   );
 }

@@ -3,8 +3,8 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Sparkles, Trophy, Zap, Coins, Clock, TrendingUp, EyeOff } from 'lucide-react';
 import seedsData from '../data/seeds.json';
 import fruitPricesData from '../data/fruit_prices.json';
-import { CropImage, plantAllPhasesMap, plantSeason2SecMap, plantSeason2PhasesMap, formatSec, LAND_BUFFS, MAX_LANDS, clampLands, compareSeedNewest, LATEST_SEED_IDS, NO_FERT_PLANT_SPEED, NORMAL_FERT_PLANT_SPEED, calcBestLands, EmptyState, ToggleCard, Portal, expPerHarvest, fruitPerHarvest } from './shared';
-import { SegmentedTabs } from './ui';
+import { CropImage, plantAllPhasesMap, plantSeason2SecMap, plantSeason2PhasesMap, formatSec, LAND_BUFFS, MAX_LANDS, clampLands, compareSeedNewest, LATEST_SEED_IDS, NO_FERT_PLANT_SPEED, NORMAL_FERT_PLANT_SPEED, calcBestLands, EmptyState, ToggleCard, expPerHarvest, fruitPerHarvest } from './shared';
+import { SegmentedTabs, AnimatedNumber, DetailSheet } from './ui';
 
 // 果实商人收购单价（金币），来自 scripts/patch_seed_revenue.mjs。
 // seeds.json 的 price 是「买种子的成本」，不能当收获所得用。
@@ -463,7 +463,7 @@ export default function CalculatorTab() {
                   {bestFert.name}
                 </h2>
                 <div className="font-mono tnum text-[22px] sm:text-[28px] font-bold text-[var(--primary)] mt-0.5 leading-tight">
-                  {(target === 'exp' ? bestFert.expPerHourFert : bestFert.goldPerHourFert).toFixed(0)}
+                  <AnimatedNumber value={Math.round(target === 'exp' ? bestFert.expPerHourFert : bestFert.goldPerHourFert)} />
                   <span className="text-[12px] font-medium text-[var(--text-tertiary)] ml-1">/小时</span>
                 </div>
               </div>
@@ -473,7 +473,7 @@ export default function CalculatorTab() {
               <div>
                 <div className="text-[11px] text-[var(--text-tertiary)] mb-0.5">每日</div>
                 <div className="font-mono tnum text-[13px] sm:text-[15px] font-semibold text-[var(--text)]">
-                  {Math.round((target === 'exp' ? bestFert.expPerHourFert : bestFert.goldPerHourFert) * 24).toLocaleString()}
+                  <AnimatedNumber value={Math.round((target === 'exp' ? bestFert.expPerHourFert : bestFert.goldPerHourFert) * 24)} />
                 </div>
               </div>
               <div>
@@ -555,7 +555,7 @@ export default function CalculatorTab() {
                     <th className="text-right">{target === 'exp' ? '经验/小时' : (countSeedCost ? '净金币/小时' : '金币/小时')}</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="stagger-fade">
                   {rankRows.slice(0, 20).map((g, i) => {
                     const row = g.rows[0];
                     const multi = g.rows.length > 1;
@@ -631,7 +631,10 @@ export default function CalculatorTab() {
                           <td className="text-right">
                             <span className="font-mono tnum text-sm font-bold whitespace-nowrap"
                               style={{ color: target === 'exp' ? 'var(--leaf-deep)' : 'var(--orange-deep)' }}>
-                              {(target === 'exp' ? row.expPerHourFert : row.goldPerHourFert).toFixed(0)}
+                              <AnimatedNumber
+                                value={Math.round(target === 'exp' ? row.expPerHourFert : row.goldPerHourFert)}
+                                countUpOnMount={false}
+                              />
                             </span>
                           </td>
                       </tr>
@@ -653,53 +656,36 @@ export default function CalculatorTab() {
       )}
 
       {/* 同数值作物清单：点榜单里带 +N 的行打开 */}
-      {groupModal && (
-        <Portal>
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-4"
-          style={{ background: 'rgba(15,23,42,.55)' }}
-          onClick={() => setGroupModal(null)}>
-          <div className="sticker-lg w-full max-w-sm max-h-[80vh] overflow-y-auto"
-            onClick={e => e.stopPropagation()}>
-            <div className="flex items-start justify-between gap-2 px-4 pt-3.5 pb-2.5 sticky top-0"
-              style={{ background: 'var(--bg-paper)', borderBottom: '1.5px solid var(--line)' }}>
-              <div className="min-w-0">
-                <div className="font-display font-bold text-sm text-[var(--ink)] truncate">
-                  {groupModal.title} 等 {groupModal.rows.length} 种
-                </div>
-                <div className="text-[11px] text-[var(--ink-mute)] mt-0.5">
-                  {target === 'exp' ? '经验' : '净金币'} {Math.round(groupModal.value).toLocaleString()}/小时 · 参数完全相同
-                </div>
-              </div>
-              <button onClick={() => setGroupModal(null)}
-                className="text-[11px] px-2 py-0.5 rounded-full flex-shrink-0"
-                style={{ background: 'var(--bg-2)', color: 'var(--ink-soft)' }}>
-                关闭
-              </button>
-            </div>
-            <div className="p-3 grid grid-cols-2 gap-1.5">
-              {groupModal.rows.map((r: any) => (
-                <div key={r.seedId} className="flex items-center gap-1.5 rounded-lg px-2 py-1.5 min-w-0"
-                  style={{ background: 'var(--bg-2)' }}>
-                  <CropImage seedId={r.seedId} name={r.name} size={26} />
-                  <div className="min-w-0">
-                    <div className="text-[11px] font-bold text-[var(--ink)] truncate">
-                      {r.name}
-                      {LATEST_SEED_IDS.has(Number(r.seedId)) && (
-                        <span className="ml-1 text-[9px] font-bold px-1 rounded-full align-middle"
-                          style={{ background: 'var(--leaf-bg)', color: 'var(--leaf-deep)' }}>新</span>
-                      )}
-                    </div>
-                    <div className="text-[10px] text-[var(--ink-mute)]">
-                      {r.isSpecial ? '活动' : `Lv${r.requiredLevel}`}{r.seasons > 1 ? ` · ${r.seasons} 季` : ''}
-                    </div>
+      <DetailSheet
+        open={!!groupModal}
+        onClose={() => setGroupModal(null)}
+        size="sm"
+        title={groupModal ? `${groupModal.title} 等 ${groupModal.rows.length} 种` : ''}
+        subtitle={groupModal ? `${target === 'exp' ? '经验' : '净金币'} ${Math.round(groupModal.value).toLocaleString()}/小时 · 参数完全相同` : undefined}
+      >
+        {groupModal && (
+          <div className="grid grid-cols-2 gap-1.5">
+            {groupModal.rows.map((r: any) => (
+              <div key={r.seedId} className="flex items-center gap-1.5 rounded-lg px-2 py-1.5 min-w-0"
+                style={{ background: 'var(--bg-2)' }}>
+                <CropImage seedId={r.seedId} name={r.name} size={26} />
+                <div className="min-w-0">
+                  <div className="text-[11px] font-bold text-[var(--ink)] truncate">
+                    {r.name}
+                    {LATEST_SEED_IDS.has(Number(r.seedId)) && (
+                      <span className="ml-1 text-[9px] font-bold px-1 rounded-full align-middle"
+                        style={{ background: 'var(--leaf-bg)', color: 'var(--leaf-deep)' }}>新</span>
+                    )}
+                  </div>
+                  <div className="text-[10px] text-[var(--ink-mute)]">
+                    {r.isSpecial ? '活动' : `Lv${r.requiredLevel}`}{r.seasons > 1 ? ` · ${r.seasons} 季` : ''}
                   </div>
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
-        </div>
-        </Portal>
-      )}
+        )}
+      </DetailSheet>
     </div>
   );
 }

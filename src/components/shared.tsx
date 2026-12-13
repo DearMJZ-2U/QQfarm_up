@@ -713,6 +713,7 @@ export function RowCard({
   children: React.ReactNode;
   onClick?: () => void;
   className?: string;
+  key?: React.Key;
 } & React.AriaAttributes) {
   const cls = ['row-card', onClick ? 'row-card-press' : '', className].filter(Boolean).join(' ');
   if (onClick) {
@@ -745,6 +746,7 @@ export function StatTile({
   icon?: React.ReactNode;
   /** 三列窄卡里放「286.7亿」这种长数字时用：字号缩小且不换行 */
   dense?: boolean;
+  key?: React.Key;
 }) {
   const colorCls = color ? `stat-tile-${color}` : '';
   const cls = ['stat-tile', colorCls, muted ? 'stat-tile-muted' : ''].filter(Boolean).join(' ');

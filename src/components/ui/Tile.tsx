@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type Key } from 'react';
 import type { LucideIcon } from 'lucide-react';
 import { Icon } from './Icon';
 import { FitImage } from './FitImage';
@@ -12,6 +12,7 @@ export interface TileProps {
   count?: number;
   onClick: () => void;
   className?: string;
+  key?: Key;
 }
 
 /** 图片框边长：内容按不含透明留白的包围盒缩放到这个尺寸 */
@@ -39,12 +40,16 @@ export function Tile({ label, icon, image, count, onClick, className = '' }: Til
       className={[
         'group flex flex-col items-center justify-center gap-1 py-2.5 px-1.5 text-center w-full',
         'rounded-[12px] bg-[var(--surface)] border border-[var(--border)]',
-        'transition-colors hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)]',
-        'active:bg-[var(--bg-subtle)]',
+        'transition-[transform,box-shadow,border-color,background] duration-200 ease-out',
+        'hover:border-[var(--border-strong)] hover:bg-[var(--surface-hover)] hover:-translate-y-0.5 hover:shadow-[var(--shadow-sm)]',
+        'active:translate-y-0 active:scale-[0.97] active:bg-[var(--bg-subtle)]',
         className,
       ].filter(Boolean).join(' ')}
     >
-      <span className="shrink-0 grid place-items-center overflow-hidden" style={{ width: BOX, height: BOX }}>
+      <span
+        className="shrink-0 grid place-items-center overflow-hidden transition-transform duration-200 ease-out group-hover:scale-110"
+        style={{ width: BOX, height: BOX }}
+      >
         {showImage ? (
           <FitImage src={image!} fill={0.98} />
         ) : icon ? (

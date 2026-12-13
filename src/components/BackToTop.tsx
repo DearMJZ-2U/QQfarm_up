@@ -2,14 +2,33 @@ import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ArrowUp } from 'lucide-react';
 
+/** 圆环半径与周长：进度环用 stroke-dasharray 画 */
+const R = 19;
+const C = 2 * Math.PI * R;
+
 export default function BackToTop({ hidden = false }: { hidden?: boolean } = {}) {
   const [show, setShow] = React.useState(false);
+  // 滚动进度 0~1：外圈圆环同步填充，顺手告诉用户「还剩多少」
+  const [progress, setProgress] = React.useState(0);
 
   React.useEffect(() => {
-    const onScroll = () => setShow(window.scrollY > 240);
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setShow(window.scrollY > 240);
+      setProgress(max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0);
+    };
+    const onScroll = () => {
+      // 滚动事件可能一帧多次，合并到下一帧再算，避免无谓的重渲染
+      if (!raf) raf = window.requestAnimationFrame(update);
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener('scroll', onScroll);
+    update();
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (raf) window.cancelAnimationFrame(raf);
+    };
   }, []);
 
   const scrollTop = () => {
@@ -36,9 +55,26 @@ export default function BackToTop({ hidden = false }: { hidden?: boolean } = {})
             background: 'var(--surface)',
             color: 'var(--ink)',
             border: '1.5px solid var(--line)',
-            boxShadow: 'var(--shadow-sticker-lg)',
-          }}>
-          <ArrowUp size={18} strokeWidth={2.5} />
+            boxShadow: 'var(--shadow-md)',
+          }}
+        >
+          <svg
+            className="absolute inset-0 w-full h-full -rotate-90 pointer-events-none"
+            viewBox="0 0 48 48"
+            aria-hidden
+          >
+            <circle
+              cx="24" cy="24" r={R}
+              fill="none"
+              stroke="var(--primary)"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeDasharray={C}
+              strokeDashoffset={C * (1 - progress)}
+              style={{ transition: 'stroke-dashoffset 120ms linear' }}
+            />
+          </svg>
+          <ArrowUp size={18} strokeWidth={2.5} className="relative" />
         </motion.button>
       )}
     </AnimatePresence>

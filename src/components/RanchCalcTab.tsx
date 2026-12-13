@@ -703,7 +703,7 @@ export default function RanchCalcTab() {
                   <th className="text-right hidden md:table-cell">幼崽回本</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="stagger-fade">
                 {ranked.slice(0, 10).map((row, i) => {
                   const rank = RANKS[i];
                   return (

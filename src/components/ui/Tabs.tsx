@@ -1,5 +1,8 @@
+import { useId, useRef, type KeyboardEvent } from 'react';
+import { motion, useReducedMotion } from 'motion/react';
 import type { LucideIcon } from 'lucide-react';
 import { Icon } from './Icon';
+import { SPRING_SNAPPY } from './Motion';
 
 export interface SegmentedItem {
   id: string;
@@ -34,7 +37,10 @@ export interface SegmentedTabsProps {
 
 /**
  * 全站唯一的「页内切换 / 过滤器」组件。
- * 取代历史上 5 种不同实现（手写等分 pill、flex-wrap、恒填充按钮…）。
+ *
+ * 激活态是一块跟着选中项滑动的指示器（motion layoutId），而不是每个按钮各自变色：
+ * 切换时能看清「从哪来、到哪去」，这也是全站最常被点到的交互。
+ * 键盘可用左右方向键 / Home / End 切换（roving tabindex）。
  */
 export function SegmentedTabs({
   items,
@@ -46,13 +52,39 @@ export function SegmentedTabs({
   className = '',
   ariaLabel,
 }: SegmentedTabsProps) {
+  const uid = useId();
+  const reduce = useReducedMotion();
+  const btnRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
   const h = size === 'sm' ? 'h-8 text-[12px] px-2.5' : 'h-9 text-[13px] px-3';
+  const indicatorTransition = reduce ? { duration: 0 } : SPRING_SNAPPY;
+
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const keys = ['ArrowLeft', 'ArrowRight', 'Home', 'End'];
+    if (!keys.includes(e.key)) return;
+    const enabled = items.filter((it) => !it.disabled);
+    if (enabled.length === 0) return;
+    e.preventDefault();
+    const cur = enabled.findIndex((it) => it.id === value);
+    const next =
+      e.key === 'ArrowLeft'
+        ? (cur - 1 + enabled.length) % enabled.length
+        : e.key === 'ArrowRight'
+          ? (cur + 1) % enabled.length
+          : e.key === 'Home'
+            ? 0
+            : enabled.length - 1;
+    const target = enabled[next];
+    onChange(target.id);
+    btnRefs.current[target.id]?.focus();
+  };
 
   if (variant === 'underline') {
     return (
       <div
         role="tablist"
         aria-label={ariaLabel}
+        onKeyDown={onKeyDown}
         className={`flex gap-4 border-b border-[var(--border)] overflow-x-auto no-scrollbar ${className}`}
       >
         {items.map((it) => {
@@ -60,9 +92,11 @@ export function SegmentedTabs({
           return (
             <button
               key={it.id}
+              ref={(el) => { btnRefs.current[it.id] = el; }}
               type="button"
               role="tab"
               aria-selected={active}
+              tabIndex={active ? 0 : -1}
               disabled={it.disabled}
               onClick={() => onChange(it.id)}
               className={[
@@ -78,7 +112,9 @@ export function SegmentedTabs({
                 <span className="font-mono tabular-nums opacity-60 text-[11px]">{it.count}</span>
               )}
               {active && (
-                <span
+                <motion.span
+                  layoutId={`${uid}-underline`}
+                  transition={indicatorTransition}
                   className="absolute left-0 right-0 -bottom-px h-[2px] rounded-full"
                   style={{ background: ACCENT[it.accent ?? 'brand'].bg }}
                 />
@@ -94,6 +130,7 @@ export function SegmentedTabs({
     <div
       role="tablist"
       aria-label={ariaLabel}
+      onKeyDown={onKeyDown}
       className={[
         'flex gap-1 p-1 rounded-[10px] bg-[var(--bg-subtle)] border border-[var(--border)]',
         full ? '' : 'overflow-x-auto no-scrollbar',
@@ -106,27 +143,38 @@ export function SegmentedTabs({
         return (
           <button
             key={it.id}
+            ref={(el) => { btnRefs.current[it.id] = el; }}
             type="button"
             role="tab"
             aria-selected={active}
+            tabIndex={active ? 0 : -1}
             disabled={it.disabled}
             onClick={() => onChange(it.id)}
             className={[
-              'inline-flex items-center justify-center gap-1.5 rounded-[6px] font-semibold whitespace-nowrap',
-              'transition-colors disabled:opacity-40 disabled:pointer-events-none',
+              'relative inline-flex items-center justify-center gap-1.5 rounded-[6px] font-semibold whitespace-nowrap',
+              'transition-[color,transform] duration-150 active:scale-[0.97]',
+              'disabled:opacity-40 disabled:pointer-events-none',
               full ? 'flex-1' : 'shrink-0',
               h,
-              active
-                ? 'border border-transparent'
-                : 'text-[var(--text-tertiary)] hover:text-[var(--text)] border border-transparent',
+              active ? '' : 'text-[var(--text-tertiary)] hover:text-[var(--text)]',
             ].join(' ')}
-            style={active ? { background: accent.bg, color: accent.fg } : undefined}
+            style={active ? { color: accent.fg } : undefined}
           >
-            {it.icon && <Icon as={it.icon} size="sm" />}
-            {it.label}
-            {it.count !== undefined && (
-              <span className="font-mono tabular-nums opacity-60 text-[11px]">{it.count}</span>
+            {active && (
+              <motion.span
+                layoutId={`${uid}-pill`}
+                transition={indicatorTransition}
+                className="absolute inset-0 rounded-[6px]"
+                style={{ background: accent.bg }}
+              />
             )}
+            <span className="relative inline-flex items-center gap-1.5">
+              {it.icon && <Icon as={it.icon} size="sm" />}
+              {it.label}
+              {it.count !== undefined && (
+                <span className="font-mono tabular-nums opacity-60 text-[11px]">{it.count}</span>
+              )}
+            </span>
           </button>
         );
       })}

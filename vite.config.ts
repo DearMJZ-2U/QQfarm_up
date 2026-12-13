@@ -25,5 +25,19 @@ export default defineConfig(() => {
         ignored: ['**/.*.tmpdir/**', '**/*.tmp', '**/.*.tmpdir*'],
       },
     },
+    build: {
+      // 各页面已按 tab 动态拆包（见 src/App.tsx 的 lazy）。这里再把几乎不变的
+      // 第三方库单独切出来：发版只改业务代码时，用户不用重新下载 react/motion/图标。
+      chunkSizeWarningLimit: 1600,
+      rollupOptions: {
+        output: {
+          manualChunks: {
+            react: ['react', 'react-dom'],
+            motion: ['motion'],
+            icons: ['lucide-react'],
+          },
+        },
+      },
+    },
   };
 });

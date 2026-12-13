@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import {
   Zap, ArrowRight, Trophy, Clock, TrendingUp, Star, ShoppingBag,
   Wheat, PawPrint, Sparkles,
@@ -19,7 +20,7 @@ import {
   RemoteImage, goldenAtlasImageUrls, publicUrl, expPerHarvest,
 } from './shared';
 import {
-  Card, Chip, FitImage, Icon, RowCard, SectionHeader, SegmentedTabs, StatTile, Tile,
+  Card, Chip, FitImage, Icon, RowCard, SectionHeader, SegmentedTabs, Tile, AnimatedNumber,
 } from './ui';
 import { ATLAS_TABS } from '../nav';
 import { DATA_VERSION } from '../dataVersion';
@@ -204,8 +205,11 @@ export default function HomeTab({ onNavigate }: Props) {
 
       {/* 品牌色概览条：标题 + 数据版本 + 四个关键数字（替代原来的四张统计卡） */}
       <section
-        className="relative overflow-hidden rounded-[14px] text-[var(--on-primary)] px-4 py-3.5"
-        style={{ background: 'linear-gradient(135deg, var(--primary) 0%, var(--primary-hover) 100%)' }}
+        className="relative overflow-hidden rounded-[16px] text-[var(--on-primary)] px-4 py-4 sm:px-5"
+        style={{
+          background:
+            'radial-gradient(120% 140% at 100% 0%, color-mix(in srgb, var(--primary-hover) 70%, #fff 30%) 0%, var(--primary) 55%, var(--primary-hover) 100%)',
+        }}
       >
         <Icon as={Wheat} size="lg" className="absolute -right-3 -top-4 opacity-[0.14]" style={{ width: 112, height: 112 }} />
         <div className="relative">
@@ -213,7 +217,7 @@ export default function HomeTab({ onNavigate }: Props) {
             <h1 className="text-[18px] font-bold tracking-[-0.02em]">收益速算</h1>
             {DATA_VERSION && <span className="text-[11px] opacity-90">数据截至 {DATA_VERSION}</span>}
           </div>
-          <div className="grid grid-cols-4 gap-1 mt-3 max-w-[520px]">
+          <div className="grid grid-cols-4 gap-1 mt-3 max-w-[520px] stagger">
             {[
               ['作物', stats.seeds],
               ['超变', stats.goldFruits],
@@ -221,7 +225,9 @@ export default function HomeTab({ onNavigate }: Props) {
               ['地块', stats.lands],
             ].map(([label, value]) => (
               <div key={label as string}>
-                <div className="font-mono tabular-nums text-[19px] font-bold leading-none">{value}</div>
+                <div className="font-mono tabular-nums text-[19px] font-bold leading-none">
+                  <AnimatedNumber value={value as number} />
+                </div>
                 <div className="text-[11px] opacity-90 mt-1">{label}</div>
               </div>
             ))}
@@ -288,7 +294,7 @@ export default function HomeTab({ onNavigate }: Props) {
                       min={1}
                       max={280}
                       onChange={(e) => setLevel(Number(e.target.value) || 1)}
-                      className="h-10 w-full rounded-[8px] px-2.5 text-center bg-[var(--surface)] border border-[var(--border)] font-mono text-[15px] font-semibold tabular-nums outline-none focus:border-[var(--primary)]"
+                      className="h-10 w-full rounded-[8px] px-2.5 text-center bg-[var(--surface)] border border-[var(--border)] font-mono text-[15px] font-semibold tabular-nums outline-none transition-[border-color,box-shadow] duration-150 focus:border-[var(--primary)] focus:ring-[3px] focus:ring-[var(--primary-subtle)]"
                     />
                   </label>
                   <label className="block">
@@ -304,7 +310,7 @@ export default function HomeTab({ onNavigate }: Props) {
                       step={1}
                       onChange={(e) => setLands(clampLands(Number(e.target.value) || 0))}
                       onBlur={() => setLands(v => (v >= 1 ? clampLands(v) : MAX_LANDS))}
-                      className="h-10 w-full rounded-[8px] px-2.5 text-center bg-[var(--surface)] border border-[var(--border)] font-mono text-[15px] font-semibold tabular-nums outline-none focus:border-[var(--primary)]"
+                      className="h-10 w-full rounded-[8px] px-2.5 text-center bg-[var(--surface)] border border-[var(--border)] font-mono text-[15px] font-semibold tabular-nums outline-none transition-[border-color,box-shadow] duration-150 focus:border-[var(--primary)] focus:ring-[3px] focus:ring-[var(--primary-subtle)]"
                     />
                   </label>
                 </>
@@ -318,7 +324,7 @@ export default function HomeTab({ onNavigate }: Props) {
                       min={1}
                       max={65}
                       onChange={(e) => setRanchLevel(Number(e.target.value) || 1)}
-                      className="h-10 w-full rounded-[8px] px-2.5 text-center bg-[var(--surface)] border border-[var(--border)] font-mono text-[15px] font-semibold tabular-nums outline-none focus:border-[var(--primary)]"
+                      className="h-10 w-full rounded-[8px] px-2.5 text-center bg-[var(--surface)] border border-[var(--border)] font-mono text-[15px] font-semibold tabular-nums outline-none transition-[border-color,box-shadow] duration-150 focus:border-[var(--primary)] focus:ring-[3px] focus:ring-[var(--primary-subtle)]"
                     />
                   </label>
                   <div className="flex flex-col justify-end">
@@ -329,86 +335,104 @@ export default function HomeTab({ onNavigate }: Props) {
               )}
             </div>
 
-            {/* 结果 */}
-            {calcMode === 'farm' ? (
-              result ? (
-                <button
+            {/* 结果：推荐作物变化时整卡换入，数字从旧值滚到新值 */}
+            <AnimatePresence mode="wait" initial={false}>
+              {calcMode === 'farm' ? (
+                result ? (
+                  <motion.button
+                    key={`farm-${result.seedId}`}
+                    type="button"
+                    initial={{ opacity: 0, y: 8, scale: 0.985 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -6, scale: 0.985 }}
+                    transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                    onClick={() => onNavigate('calc_farm')}
+                    aria-label={`查看 ${result.name} 的完整计算`}
+                    className="mt-3 w-full p-3 rounded-[12px] text-left transition-[filter,transform] duration-150 hover:brightness-[0.98] active:scale-[0.99] group"
+                    style={{ background: 'linear-gradient(135deg, var(--success-bg) 0%, var(--data-gold-bg) 100%)' }}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className="w-16 h-16 shrink-0 rounded-[8px] grid place-items-center bg-[var(--surface)]">
+                        <CropImage seedId={result.seedId} name={result.name} size={56} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-[11px] font-medium text-[var(--text-tertiary)]">最佳推荐</div>
+                        <div className="text-[16px] font-bold truncate leading-tight">{result.name}</div>
+                        <div className="flex items-baseline gap-1 mt-0.5">
+                          <span className="font-mono tabular-nums text-[20px] font-bold text-[var(--primary)]">
+                            <AnimatedNumber value={Math.round(result.expPerHour)} />
+                          </span>
+                          <span className="text-[11px] text-[var(--text-tertiary)]">经验/小时</span>
+                        </div>
+                      </div>
+                      <div className="hidden sm:flex flex-col items-end gap-1 text-[11px] text-[var(--text-tertiary)]">
+                        <span className="inline-flex items-center gap-1">
+                          <Icon as={Trophy} size="xs" /> Lv{result.level}
+                          {result.seasons > 1 ? ` · ${result.seasons}季` : ''}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <Icon as={Clock} size="xs" /> {result.growTimeStr}
+                        </span>
+                        {result.gainPercent > 0 && (
+                          <span className="inline-flex items-center gap-1 text-[var(--success-fg)]">
+                            <Icon as={TrendingUp} size="xs" /> +{result.gainPercent.toFixed(0)}%
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="mt-2 pt-2 border-t border-[var(--success-border)] flex items-center justify-end gap-1 text-[12px] font-semibold text-[var(--success-fg)]">
+                      查看完整计算
+                      <Icon as={ArrowRight} size="xs" className="transition-transform group-hover:translate-x-0.5" />
+                    </div>
+                  </motion.button>
+                ) : (
+                  <motion.div
+                    key="farm-empty"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    className="mt-3 p-4 text-center text-[12px] text-[var(--text-tertiary)] rounded-[10px] bg-[var(--bg-subtle)]"
+                  >
+                    请输入有效的等级和土地数
+                  </motion.div>
+                )
+              ) : (
+                <motion.button
+                  key="ranch"
                   type="button"
-                  onClick={() => onNavigate('calc_farm')}
-                  aria-label={`查看 ${result.name} 的完整计算`}
-                  className="mt-3 w-full p-3 rounded-[10px] text-left transition-[filter] hover:brightness-[0.98] active:brightness-95 group"
+                  initial={{ opacity: 0, y: 8, scale: 0.985 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, y: -6, scale: 0.985 }}
+                  transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                  onClick={() => onNavigate('calc_ranch')}
+                  aria-label="查看牧场完整计算"
+                  className="mt-3 w-full p-3 rounded-[12px] text-left transition-[filter,transform] duration-150 hover:brightness-[0.98] active:scale-[0.99] group"
                   style={{ background: 'linear-gradient(135deg, var(--success-bg) 0%, var(--data-gold-bg) 100%)' }}
                 >
                   <div className="flex items-center gap-3">
                     <div className="w-16 h-16 shrink-0 rounded-[8px] grid place-items-center bg-[var(--surface)]">
-                      <CropImage seedId={result.seedId} name={result.name} size={56} />
+                      <RemoteImage urls={[publicUrl('ranch_images/60012_4.png')]} name="牧场" size={56} />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <div className="text-[11px] font-medium text-[var(--text-tertiary)]">最佳推荐</div>
-                      <div className="text-[16px] font-bold truncate leading-tight">{result.name}</div>
-                      <div className="flex items-baseline gap-1 mt-0.5">
-                        <span className="font-mono tabular-nums text-[20px] font-bold text-[var(--primary)]">
-                          {result.expPerHour.toFixed(0)}
+                      <div className="text-[11px] font-medium text-[var(--text-tertiary)]">Lv{ranchQuick.lv} 可养动物</div>
+                      <div className="flex items-baseline gap-1">
+                        <span className="font-mono tabular-nums text-[20px] font-bold text-[var(--data-earth)]">
+                          <AnimatedNumber value={ranchQuick.count} />
                         </span>
-                        <span className="text-[11px] text-[var(--text-tertiary)]">经验/小时</span>
+                        <span className="text-[11px] text-[var(--text-tertiary)]">种</span>
                       </div>
-                    </div>
-                    <div className="hidden sm:flex flex-col items-end gap-1 text-[11px] text-[var(--text-tertiary)]">
-                      <span className="inline-flex items-center gap-1">
-                        <Icon as={Trophy} size="xs" /> Lv{result.level}
-                        {result.seasons > 1 ? ` · ${result.seasons}季` : ''}
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <Icon as={Clock} size="xs" /> {result.growTimeStr}
-                      </span>
-                      {result.gainPercent > 0 && (
-                        <span className="inline-flex items-center gap-1 text-[var(--success-fg)]">
-                          <Icon as={TrendingUp} size="xs" /> +{result.gainPercent.toFixed(0)}%
-                        </span>
-                      )}
+                      <div className="text-[11px] text-[var(--text-tertiary)] mt-0.5 truncate">
+                        {ranchQuick.buildings} 类建筑 · 幼崽最低 {ranchQuick.minCub} 券
+                      </div>
                     </div>
                   </div>
                   <div className="mt-2 pt-2 border-t border-[var(--success-border)] flex items-center justify-end gap-1 text-[12px] font-semibold text-[var(--success-fg)]">
                     查看完整计算
                     <Icon as={ArrowRight} size="xs" className="transition-transform group-hover:translate-x-0.5" />
                   </div>
-                </button>
-              ) : (
-                <div className="mt-3 p-4 text-center text-[12px] text-[var(--text-tertiary)] rounded-[10px] bg-[var(--bg-subtle)]">
-                  请输入有效的等级和土地数
-                </div>
-              )
-            ) : (
-              <button
-                type="button"
-                onClick={() => onNavigate('calc_ranch')}
-                aria-label="查看牧场完整计算"
-                className="mt-3 w-full p-3 rounded-[10px] text-left transition-[filter] hover:brightness-[0.98] active:brightness-95 group"
-                style={{ background: 'linear-gradient(135deg, var(--success-bg) 0%, var(--data-gold-bg) 100%)' }}
-              >
-                <div className="flex items-center gap-3">
-                  <div className="w-16 h-16 shrink-0 rounded-[8px] grid place-items-center bg-[var(--surface)]">
-                    <RemoteImage urls={[publicUrl('ranch_images/60012_4.png')]} name="牧场" size={56} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="text-[11px] font-medium text-[var(--text-tertiary)]">Lv{ranchQuick.lv} 可养动物</div>
-                    <div className="flex items-baseline gap-1">
-                      <span className="font-mono tabular-nums text-[20px] font-bold text-[var(--data-earth)]">
-                        {ranchQuick.count}
-                      </span>
-                      <span className="text-[11px] text-[var(--text-tertiary)]">种</span>
-                    </div>
-                    <div className="text-[11px] text-[var(--text-tertiary)] mt-0.5 truncate">
-                      {ranchQuick.buildings} 类建筑 · 幼崽最低 {ranchQuick.minCub} 券
-                    </div>
-                  </div>
-                </div>
-                <div className="mt-2 pt-2 border-t border-[var(--success-border)] flex items-center justify-end gap-1 text-[12px] font-semibold text-[var(--success-fg)]">
-                  查看完整计算
-                  <Icon as={ArrowRight} size="xs" className="transition-transform group-hover:translate-x-0.5" />
-                </div>
-              </button>
-            )}
+                </motion.button>
+              )}
+            </AnimatePresence>
           </Card>
 
           {/* 图鉴入口 */}
@@ -419,17 +443,16 @@ export default function HomeTab({ onNavigate }: Props) {
               count={`${stats.seeds + stats.goldFruits + stats.lands + stats.collectionItems + stats.pedestals} 项`}
               action={{ label: '全部', onClick: () => onNavigate('atlas') }}
             />
-            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 stagger">
               {atlasTiles.map((t) => (
-                <React.Fragment key={t.id}>
-                  <Tile
-                    label={t.label}
-                    icon={t.icon}
-                    image={ATLAS_TILE_IMAGES[t.id] ? publicUrl(ATLAS_TILE_IMAGES[t.id].src) : undefined}
-                    count={t.count}
-                    onClick={() => onNavigate(t.target)}
-                  />
-                </React.Fragment>
+                <Tile
+                  key={t.id}
+                  label={t.label}
+                  icon={t.icon}
+                  image={ATLAS_TILE_IMAGES[t.id] ? publicUrl(ATLAS_TILE_IMAGES[t.id].src) : undefined}
+                  count={t.count}
+                  onClick={() => onNavigate(t.target)}
+                />
               ))}
             </div>
           </section>
@@ -445,33 +468,38 @@ export default function HomeTab({ onNavigate }: Props) {
               icon={Star}
               action={{ label: '全部', onClick: () => onNavigate('atlas_mutation') }}
             />
-            <div className="space-y-2">
+            <div className="space-y-2 stagger">
               {topGold.map((g, i) => {
                 const urls = goldenAtlasImageUrls(g.name);
                 return (
-                  <React.Fragment key={g.name}>
-                    <RowCard onClick={() => onNavigate('atlas_mutation')}>
-                      <div className="flex items-center gap-3">
-                        <span className="w-5 shrink-0 text-center font-mono text-[12px] font-bold text-[var(--text-tertiary)]">
-                          {i + 1}
-                        </span>
-                        <span className="w-10 h-10 shrink-0 rounded-[8px] grid place-items-center bg-[var(--data-gold-bg)]">
-                          {urls.length > 0 ? (
-                            <RemoteImage urls={urls} name={g.name} size={32} rounded />
-                          ) : (
-                            <CropImage seedId={g.seedId} name={g.name.replace(/^黄金·/, '')} size={32} />
-                          )}
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="text-[13px] font-semibold truncate">{g.name}</div>
-                          <div className="text-[11px] text-[var(--text-tertiary)] font-mono tabular-nums">
-                            经验 {g.exp} · 果实 {g.fruit}
-                          </div>
+                  <RowCard key={g.name} onClick={() => onNavigate('atlas_mutation')}>
+                    <div className="flex items-center gap-3">
+                      <span
+                        className={[
+                          'w-5 h-5 shrink-0 grid place-items-center rounded-full font-mono text-[11px] font-bold',
+                          i === 0
+                            ? 'bg-[var(--data-gold-bg)] text-[var(--data-gold)]'
+                            : 'bg-[var(--bg-subtle)] text-[var(--text-tertiary)]',
+                        ].join(' ')}
+                      >
+                        {i + 1}
+                      </span>
+                      <span className="w-10 h-10 shrink-0 rounded-[8px] grid place-items-center bg-[var(--data-gold-bg)]">
+                        {urls.length > 0 ? (
+                          <RemoteImage urls={urls} name={g.name} size={32} rounded />
+                        ) : (
+                          <CropImage seedId={g.seedId} name={g.name.replace(/^黄金·/, '')} size={32} />
+                        )}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <div className="text-[13px] font-semibold truncate">{g.name}</div>
+                        <div className="text-[11px] text-[var(--text-tertiary)] font-mono tabular-nums">
+                          经验 {g.exp} · 果实 {g.fruit}
                         </div>
-                        <Chip tone="gold" size="xs">+{g.points}</Chip>
                       </div>
-                    </RowCard>
-                  </React.Fragment>
+                      <Chip tone="gold" size="xs">+{g.points}</Chip>
+                    </div>
+                  </RowCard>
                 );
               })}
             </div>

@@ -1,10 +1,10 @@
 import React from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Home, Package, FolderTree, X, ZoomIn } from 'lucide-react';
+import { motion } from 'motion/react';
+import { Home, Package, FolderTree, ZoomIn } from 'lucide-react';
 import costumeData from '../data/costume_atlas.json';
 import { groupCostumesBySet, buildOrderedSections, NEW_CATEGORIES, type CostumeItem, type CostumeSet } from '../data/costume-sets';
-import { RemoteImage, costumeImageUrls, EmptyState, Portal } from './shared';
-import { SegmentedTabs } from './ui';
+import { RemoteImage, costumeImageUrls, EmptyState } from './shared';
+import { SegmentedTabs, DetailSheet } from './ui';
 
 const tagChip: Record<string, string> = {
   '默认': 'chip-ink',
@@ -81,7 +81,7 @@ function ItemCard({ item }: { item: CostumeItem; key?: React.Key }) {
 function ItemGrid({ items }: { items: CostumeItem[] }) {
   return (
     // 页面容器上限 64rem(1024px)，4 列时每列约 230px —— 再往上加列就会挤到文字
-    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4 stagger">
       {items.map((item, j) => (
         <ItemCard key={`${item.name}-${j}`} item={item} />
       ))}
@@ -234,35 +234,25 @@ function SetView() {
 }
 
 // 点击卡片后的大图预览（装扮图源已是 500×500，这里给到 ~520px 展示）
-function CostumeZoom({ item, onClose }: { item: CostumeItem; onClose: () => void }) {
+function CostumeZoom({ item, onClose }: { item: CostumeItem | null; onClose: () => void }) {
   return (
-    <Portal>
-      <motion.div
-        key="costume-zoom"
-        initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-        className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6"
-        onClick={onClose}>
-        <div className="absolute inset-0 bg-[var(--ink)]/45 backdrop-blur-sm" />
-        <motion.div
-          key="costume-zoom-panel"
-          initial={{ scale: 0.92, y: 14 }} animate={{ scale: 1, y: 0 }} exit={{ scale: 0.96, opacity: 0 }}
-          transition={{ type: 'spring', damping: 26, stiffness: 300 }}
-          onClick={(e) => e.stopPropagation()}
-          className="relative w-full max-w-[640px] rounded-3xl p-4 sm:p-6 flex flex-col items-center gap-3"
-          style={{ background: 'var(--bg-paper)', border: '1.5px solid var(--line)', boxShadow: 'var(--shadow-sticker-lg)' }}>
-          <button onClick={onClose}
-            className="absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center z-10"
-            style={{ background: 'var(--bg-2)' }} aria-label="关闭">
-            <X size={18} className="text-[var(--ink-soft)]" />
-          </button>
+    <DetailSheet
+      open={!!item}
+      onClose={onClose}
+      size="md"
+      title={item?.name ?? ''}
+      media={item ? (
+        <RemoteImage urls={costumeImageUrls(item.img, item.name)} name={item.name} className="w-12 h-12 sm:w-16 sm:h-16" rounded />
+      ) : null}
+      mediaBg="var(--surface-soft)"
+      chips={item && <span className={`chip ${tagChip[item.tag] || tagChip['默认']}`}>{item.tag}</span>}
+    >
+      {item && (
+        <div className="flex flex-col items-center gap-3">
           <div className="w-full flex items-center justify-center rounded-2xl py-2"
             style={{ background: 'var(--surface)' }}>
             <RemoteImage urls={costumeImageUrls(item.img, item.name)} name={item.name}
               className="w-[62vw] h-[62vw] max-w-[520px] max-h-[520px]" rounded />
-          </div>
-          <div className="flex items-center gap-2 flex-wrap justify-center">
-            <span className="font-display text-lg sm:text-xl font-bold text-[var(--ink)]">{item.name}</span>
-            <span className={`chip ${tagChip[item.tag] || tagChip['默认']}`}>{item.tag}</span>
           </div>
           {/* 装扮的「信息」：活动归属 / 获取方式 / 品质。数据来自道具表，desc 仍是名字，故不渲染 desc */}
           {(item.event || item.price || item.rarity) && (
@@ -290,9 +280,9 @@ function CostumeZoom({ item, onClose }: { item: CostumeItem; onClose: () => void
               )}
             </div>
           )}
-        </motion.div>
-      </motion.div>
-    </Portal>
+        </div>
+      )}
+    </DetailSheet>
   );
 }
 
@@ -301,14 +291,6 @@ export default function CostumeAtlasTab() {
   const [zoom, setZoom] = React.useState<CostumeItem | null>(null);
   const { categories } = costumeData;
   const totalItems = categories.reduce((s, c) => s + c.items.length, 0);
-
-  // ESC 关闭大图
-  React.useEffect(() => {
-    if (!zoom) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setZoom(null); };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [zoom]);
 
   return (
     <ZoomCtx.Provider value={setZoom}>
@@ -332,9 +314,7 @@ export default function CostumeAtlasTab() {
         {view === 'functional' && <FunctionalView />}
       </div>
 
-      <AnimatePresence>
-        {zoom && <CostumeZoom item={zoom} onClose={() => setZoom(null)} />}
-      </AnimatePresence>
+      <CostumeZoom item={zoom} onClose={() => setZoom(null)} />
     </ZoomCtx.Provider>
   );
 }
