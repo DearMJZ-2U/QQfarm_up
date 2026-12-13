@@ -190,9 +190,6 @@ export default function PedestalAtlasTab() {
                     {detail.retired && <span className="chip" style={{ fontSize: '0.6rem' }}>已下架</span>}
                     {detail.note && <span className="chip chip-berry" style={{ fontSize: '0.6rem' }}>{detail.note}</span>}
                   </div>
-                  {detail.spineRes && (
-                    <div className="text-[11px] text-[var(--ink-mute)] font-mono break-all">{detail.spineRes}</div>
-                  )}
                 </div>
               </motion.div>
             </motion.div>
