@@ -1,7 +1,7 @@
 import { useEffect, type RefObject } from 'react';
 
 /**
- * iframe 内嵌页（public/shudi_calc.html、public/ranch_overview.html）是自包含单文件，
+ * iframe 内嵌页（public/ranch_overview.html）是自包含单文件，
  * 用的是各自的一套暖米色板，和主站新设计语言冲突明显。
  *
  * 不改原文件（它们是数据/逻辑自包含的产物，改 CSS 会牵动图片与布局），

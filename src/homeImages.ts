@@ -5,7 +5,6 @@ import collectionAtlas from './data/collection_atlas.json';
 import landsAtlas from './data/lands_atlas.json';
 import mutationAtlas from './data/mutation_atlas.json';
 import ranchAtlas from './data/ranch_atlas.json';
-import itemsData from './data/items.json';
 
 /**
  * 首页配图（本期内容 + 图鉴磁贴）。
@@ -106,17 +105,7 @@ function resolveMutation(): HomeImage | undefined {
   return undefined;
 }
 
-/* ── 7. 本期内容：蜜薯（按名字在道具表里找） ── */
-function resolveShudi(): HomeImage | undefined {
-  for (const cat of (itemsData as any).categories || []) {
-    for (const it of cat.items || []) {
-      if (it.name === '蜜薯' && it.localFile) return { src: `item_images/${it.localFile}` };
-    }
-  }
-  return undefined;
-}
-
-/* ── 8. 本期内容：牧场（解锁等级最高的可养动物，取成熟形态图） ── */
+/* ── 7. 本期内容：牧场（解锁等级最高的可养动物，取成熟形态图） ── */
 function resolveRanch(): HomeImage | undefined {
   const animals = ((ranchAtlas as any).animals || []).filter(
     (a: any) => a.id < 65000 || (a.id >= 70001 && a.id < 75000),
@@ -141,8 +130,7 @@ export const ATLAS_TILE_IMAGES: Record<string, HomeImage> = {
   mutation: pick('mutation', resolveMutation(), { src: 'item_images/mutant_butterfly.png' }),
 };
 
-/** 本期内容两张卡 */
+/** 本期内容卡片 */
 export const FEATURE_IMAGES = {
-  shudi: pick('shudi', resolveShudi(), { src: 'item_images/19_1032_蜜薯.png' }),
   ranch: pick('ranch', resolveRanch(), { src: 'ranch_images/60012_4.png' }),
 };

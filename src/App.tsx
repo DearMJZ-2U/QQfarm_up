@@ -13,7 +13,6 @@ import RanchAtlasTab from './components/RanchAtlasTab';
 import CollectionAtlasTab from './components/CollectionAtlasTab';
 import PedestalAtlasTab from './components/PedestalAtlasTab';
 import RanchOverviewTab from './components/RanchOverviewTab';
-import ShudiCalcTab, { type ShudiQuote } from './components/ShudiCalcTab';
 import HomeTab from './components/HomeTab';
 import BackToTop from './components/BackToTop';
 import WeChatGroupModal, { WeChatGroupIcon } from './components/WeChatGroupModal';
@@ -37,13 +36,6 @@ import costumeData from './data/costume_atlas.json';
 import mutationData from './data/mutation_atlas.json';
 import ranchData from './data/ranch_atlas.json';
 import collectionData from './data/collection_atlas.json';
-
-// 蜜薯结论条配色：与计算器内部语义一致
-const QUOTE_TONE: Record<string, { bg: string; fg: string }> = {
-  good: { bg: 'var(--success-bg)', fg: 'var(--success-fg)' },
-  warn: { bg: 'var(--warning-bg)', fg: 'var(--warning-fg)' },
-  bad: { bg: 'var(--danger-bg)', fg: 'var(--danger-fg)' },
-};
 
 // 动态计算各图鉴分类的 count
 function atlasSubTabCount(id: string): number {
@@ -82,7 +74,6 @@ export default function App() {
   const [wechatGroupOpen, setWechatGroupOpen] = useState(false);
   const [donateOpen, setDonateOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
-  const [shudiQuote, setShudiQuote] = useState<ShudiQuote | null>(null);
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', theme === 'dark');
@@ -170,18 +161,9 @@ export default function App() {
       case 'more_level': return navigate({ tab: 'tools', sub: 'level' });
       case 'more_land': return navigate({ tab: 'tools', sub: 'land' });
       case 'more_ranch': return navigate({ tab: 'tools', sub: 'ranch' });
-      case 'more_shudi': return navigate({ tab: 'tools', sub: 'shudi' });
       default: return undefined;
     }
   }, [navigate]);
-
-  // 点蜜薯结论条 → 滚回计算器顶部
-  const jumpToShudi = useCallback(() => {
-    const el = document.querySelector('iframe[title="蜜薯价格计算器"]');
-    if (!el) return;
-    const top = el.getBoundingClientRect().top + window.scrollY - 8;
-    window.scrollTo({ top, behavior: 'smooth' });
-  }, []);
 
   const renderContent = () => {
     switch (route.tab) {
@@ -237,7 +219,6 @@ export default function App() {
             </div>
             {sub === 'level' && <LevelSearchTab />}
             {sub === 'land' && <LandUpgradeCalcTab />}
-            {sub === 'shudi' && <ShudiCalcTab onQuote={setShudiQuote} />}
             {sub === 'ranch' && <RanchOverviewTab />}
           </div>
         );
@@ -249,9 +230,7 @@ export default function App() {
 
   const pageTitle = TAB_TITLE[route.tab];
   const subName = subLabel(route.tab, sub);
-  const hideBackToTop = route.tab === 'tools' && (sub === 'shudi' || sub === 'ranch');
-  const showQuote = route.tab === 'tools' && sub === 'shudi' && !!shudiQuote;
-  const quoteTone = shudiQuote ? (QUOTE_TONE[shudiQuote.level] || QUOTE_TONE.warn) : QUOTE_TONE.warn;
+  const hideBackToTop = route.tab === 'tools' && sub === 'ranch';
 
   return (
     <div className="min-h-[100dvh] bg-[var(--bg)] text-[var(--text)]">
@@ -343,35 +322,6 @@ export default function App() {
           </div>
         </main>
       </div>
-
-      {/* 蜜薯结论条：与底部导航解耦，独立浮卡 */}
-      {showQuote && shudiQuote && (
-        <div className="fixed inset-x-0 z-[25] px-4 lg:px-8 lg:left-[var(--sidebar-w)] bottom-[calc(64px+env(safe-area-inset-bottom,0px)+8px)] lg:bottom-6 pointer-events-none">
-          <div className="mx-auto w-full max-w-[var(--content-max)]">
-            <button
-              type="button"
-              onClick={jumpToShudi}
-              aria-label="查看蜜薯计算结论"
-              className="pointer-events-auto w-full flex items-center gap-3 px-4 py-2.5 rounded-[12px] bg-[var(--surface)] border border-[var(--border)] shadow-[var(--shadow-md)] text-left transition-colors hover:bg-[var(--surface-hover)]"
-            >
-              <div className="flex-1 min-w-0">
-                <div className="text-[11px] font-medium leading-none text-[var(--text-tertiary)]">
-                  每天均价至少要卖到
-                </div>
-                <div className="mt-1 text-[15px] font-bold leading-tight truncate">
-                  {shudiQuote.text}
-                </div>
-              </div>
-              <span
-                className="shrink-0 text-[12px] font-semibold px-2.5 py-1 rounded-full"
-                style={{ background: quoteTone.bg, color: quoteTone.fg }}
-              >
-                {shudiQuote.tag}
-              </span>
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* 手机端底部导航 */}
       <TabBar

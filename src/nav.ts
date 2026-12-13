@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   House, Calculator, BookOpen, ShoppingBag, Wrench,
   Sprout, PawPrint, Amphora, Presentation, Map, Dna,
-  Carrot, ChartColumn, Layers,
+  ChartColumn, Layers,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -42,9 +42,8 @@ export const ATLAS_TABS: NavItem[] = [
   { id: 'mutation', label: '变异', icon: Dna },
 ];
 
-/** 工具的 4 个子页。label 要短（手机上一行放得下 4 个），全称放 longLabel */
+/** 工具的 3 个子页。label 要短（手机上一行放得下），全称放 longLabel */
 export const TOOLS_TABS: NavItem[] = [
-  { id: 'shudi', label: '蜜薯', longLabel: '蜜薯计算器', icon: Carrot },
   { id: 'ranch', label: '牧场', longLabel: '牧场全览', icon: PawPrint },
   { id: 'level', label: '等级', longLabel: '等级查询', icon: ChartColumn },
   { id: 'land', label: '土地', longLabel: '土地升级所需', icon: Layers },
@@ -56,7 +55,7 @@ export const DEFAULT_SUB: Record<TabId, string> = {
   calc: '',
   atlas: 'crops',
   items: '05',
-  tools: 'shudi',
+  tools: 'ranch',
 };
 
 export const TAB_TITLE: Record<TabId, string> = {
@@ -104,7 +103,12 @@ function normalize(raw: unknown): Route | null {
   const r = raw as Record<string, unknown>;
   if (!r[FLAG] || !isTabId(r.tab)) return null;
   const subs = (r.subs && typeof r.subs === 'object' ? r.subs : {}) as Record<string, string>;
-  return { tab: r.tab, subs: { ...DEFAULT_SUB, ...subs } };
+  const merged = { ...DEFAULT_SUB, ...subs };
+  // 子页被下架后（如工具的「蜜薯计算器」），旧 history.state 仍带着失效 id：
+  // 不修正会出现「工具页空内容 + 分类条全不选中」，这里统一回落默认子页。
+  if (!ATLAS_TABS.some((t) => t.id === merged.atlas)) merged.atlas = DEFAULT_SUB.atlas;
+  if (!TOOLS_TABS.some((t) => t.id === merged.tools)) merged.tools = DEFAULT_SUB.tools;
+  return { tab: r.tab, subs: merged };
 }
 
 function makeState(route: Route) {

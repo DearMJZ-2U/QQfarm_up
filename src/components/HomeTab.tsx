@@ -136,12 +136,6 @@ export default function HomeTab({ onNavigate }: Props) {
 
   const result = useMemo(() => runQuickCalc(level, lands), [level, lands]);
 
-  // 「以薯换福」活动还剩几天（12/10 00:00 结束）；活动结束入口自动消失
-  const shudiLeft = (() => {
-    const ms = Date.parse('2026-12-10T00:00:00+08:00') - Date.now();
-    return ms > 0 ? Math.floor(ms / 86400000) : 0;
-  })();
-
   const ranchQuick = useMemo(() => {
     const lv = Math.max(1, Math.min(65, Number(ranchLevel) || 1));
     const list = ranchCalcData.animals.filter((a: any) => a.unlockLevel <= lv);
@@ -238,26 +232,7 @@ export default function HomeTab({ onNavigate }: Props) {
       {/* 本期内容 */}
       <section>
         <SectionHeader title="本期内容" icon={Sparkles} />
-        <div className="grid sm:grid-cols-2 gap-2">
-          {shudiLeft > 0 && (
-            <RowCard onClick={() => onNavigate('more_shudi')} chevron tone="warning">
-              <div className="flex items-center gap-3">
-                <span className="w-12 h-12 shrink-0 rounded-[10px] grid place-items-center bg-[var(--surface)] border border-[var(--border)] overflow-hidden">
-                  <FitImage src={publicUrl(FEATURE_IMAGES.shudi.src)} alt="蜜薯" fill={0.92} />
-                </span>
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="text-[13px] font-semibold truncate">蜜薯价格计算器</span>
-                    <Chip tone="warning" size="xs">剩 {shudiLeft} 天</Chip>
-                  </div>
-                  <div className="text-[11px] text-[var(--text-tertiary)] truncate">
-                    以薯换福 · 反推每天要卖到多少
-                  </div>
-                </div>
-              </div>
-            </RowCard>
-          )}
-
+        <div className="grid gap-2">
           <RowCard onClick={() => onNavigate('more_ranch')} chevron tone="success">
             <div className="flex items-center gap-3">
               <span className="w-12 h-12 shrink-0 rounded-[10px] grid place-items-center bg-[var(--surface)] border border-[var(--border)] overflow-hidden">
