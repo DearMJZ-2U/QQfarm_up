@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-04T17:37:58.849Z",
+  "exportedAt": "2026-12-13T05:43:18.652Z",
   "series": [
     {
       "seriesId": 1001,
@@ -91,6 +91,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_1_1.png",
           "localFile": "35_710001_菇菇氧.png",
           "displayOrder": 1,
+          "starImages": [
+            "collect_stars/710001_1.png",
+            "collect_stars/710001_2.png",
+            "collect_stars/710001_3.png",
+            "collect_stars/710001_4.png",
+            "collect_stars/710001_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -112,13 +119,6 @@
               "star": 5,
               "score": 3200
             }
-          ],
-          "starImages": [
-            "collect_stars/710001_1.png",
-            "collect_stars/710001_2.png",
-            "collect_stars/710001_3.png",
-            "collect_stars/710001_4.png",
-            "collect_stars/710001_5.png"
           ]
         },
         {
@@ -132,6 +132,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_1_2.png",
           "localFile": "35_710002_冒险氧.png",
           "displayOrder": 2,
+          "starImages": [
+            "collect_stars/710002_1.png",
+            "collect_stars/710002_2.png",
+            "collect_stars/710002_3.png",
+            "collect_stars/710002_4.png",
+            "collect_stars/710002_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -153,13 +160,6 @@
               "star": 5,
               "score": 3200
             }
-          ],
-          "starImages": [
-            "collect_stars/710002_1.png",
-            "collect_stars/710002_2.png",
-            "collect_stars/710002_3.png",
-            "collect_stars/710002_4.png",
-            "collect_stars/710002_5.png"
           ]
         },
         {
@@ -173,6 +173,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_1_3.png",
           "localFile": "35_710003_轻松氧.png",
           "displayOrder": 3,
+          "starImages": [
+            "collect_stars/710003_1.png",
+            "collect_stars/710003_2.png",
+            "collect_stars/710003_3.png",
+            "collect_stars/710003_4.png",
+            "collect_stars/710003_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -194,13 +201,6 @@
               "star": 5,
               "score": 3200
             }
-          ],
-          "starImages": [
-            "collect_stars/710003_1.png",
-            "collect_stars/710003_2.png",
-            "collect_stars/710003_3.png",
-            "collect_stars/710003_4.png",
-            "collect_stars/710003_5.png"
           ]
         },
         {
@@ -214,6 +214,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_1_4.png",
           "localFile": "35_710004_阳光氧.png",
           "displayOrder": 4,
+          "starImages": [
+            "collect_stars/710004_1.png",
+            "collect_stars/710004_2.png",
+            "collect_stars/710004_3.png",
+            "collect_stars/710004_4.png",
+            "collect_stars/710004_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -235,13 +242,6 @@
               "star": 5,
               "score": 3200
             }
-          ],
-          "starImages": [
-            "collect_stars/710004_1.png",
-            "collect_stars/710004_2.png",
-            "collect_stars/710004_3.png",
-            "collect_stars/710004_4.png",
-            "collect_stars/710004_5.png"
           ]
         },
         {
@@ -255,6 +255,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_1_5.png",
           "localFile": "35_710005_元气氧.png",
           "displayOrder": 5,
+          "starImages": [
+            "collect_stars/710005_1.png",
+            "collect_stars/710005_2.png",
+            "collect_stars/710005_3.png",
+            "collect_stars/710005_4.png",
+            "collect_stars/710005_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -276,13 +283,6 @@
               "star": 5,
               "score": 3200
             }
-          ],
-          "starImages": [
-            "collect_stars/710005_1.png",
-            "collect_stars/710005_2.png",
-            "collect_stars/710005_3.png",
-            "collect_stars/710005_4.png",
-            "collect_stars/710005_5.png"
           ]
         },
         {
@@ -296,6 +296,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_1_6.png",
           "localFile": "35_710006_屁屁氧.png",
           "displayOrder": 6,
+          "starImages": [
+            "collect_stars/710006_1.png",
+            "collect_stars/710006_2.png",
+            "collect_stars/710006_3.png",
+            "collect_stars/710006_4.png",
+            "collect_stars/710006_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -317,13 +324,6 @@
               "star": 5,
               "score": 3200
             }
-          ],
-          "starImages": [
-            "collect_stars/710006_1.png",
-            "collect_stars/710006_2.png",
-            "collect_stars/710006_3.png",
-            "collect_stars/710006_4.png",
-            "collect_stars/710006_5.png"
           ]
         }
       ]
@@ -381,6 +381,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_5_1.png",
           "localFile": "35_700001_棉芽.png",
           "displayOrder": 1,
+          "starImages": [
+            "collect_stars/700001_1.png",
+            "collect_stars/700001_2.png",
+            "collect_stars/700001_3.png",
+            "collect_stars/700001_4.png",
+            "collect_stars/700001_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -402,13 +409,6 @@
               "star": 5,
               "score": 4800
             }
-          ],
-          "starImages": [
-            "collect_stars/700001_1.png",
-            "collect_stars/700001_2.png",
-            "collect_stars/700001_3.png",
-            "collect_stars/700001_4.png",
-            "collect_stars/700001_5.png"
           ]
         },
         {
@@ -422,6 +422,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_5_2.png",
           "localFile": "35_700002_布丁.png",
           "displayOrder": 2,
+          "starImages": [
+            "collect_stars/700002_1.png",
+            "collect_stars/700002_2.png",
+            "collect_stars/700002_3.png",
+            "collect_stars/700002_4.png",
+            "collect_stars/700002_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -443,13 +450,6 @@
               "star": 5,
               "score": 4800
             }
-          ],
-          "starImages": [
-            "collect_stars/700002_1.png",
-            "collect_stars/700002_2.png",
-            "collect_stars/700002_3.png",
-            "collect_stars/700002_4.png",
-            "collect_stars/700002_5.png"
           ]
         },
         {
@@ -463,6 +463,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_5_3.png",
           "localFile": "35_700003_星露.png",
           "displayOrder": 3,
+          "starImages": [
+            "collect_stars/700003_1.png",
+            "collect_stars/700003_2.png",
+            "collect_stars/700003_3.png",
+            "collect_stars/700003_4.png",
+            "collect_stars/700003_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -484,13 +491,6 @@
               "star": 5,
               "score": 4800
             }
-          ],
-          "starImages": [
-            "collect_stars/700003_1.png",
-            "collect_stars/700003_2.png",
-            "collect_stars/700003_3.png",
-            "collect_stars/700003_4.png",
-            "collect_stars/700003_5.png"
           ]
         },
         {
@@ -504,6 +504,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_5_4.png",
           "localFile": "35_700004_夜莓.png",
           "displayOrder": 4,
+          "starImages": [
+            "collect_stars/700004_1.png",
+            "collect_stars/700004_2.png",
+            "collect_stars/700004_3.png",
+            "collect_stars/700004_4.png",
+            "collect_stars/700004_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -525,13 +532,6 @@
               "star": 5,
               "score": 4800
             }
-          ],
-          "starImages": [
-            "collect_stars/700004_1.png",
-            "collect_stars/700004_2.png",
-            "collect_stars/700004_3.png",
-            "collect_stars/700004_4.png",
-            "collect_stars/700004_5.png"
           ]
         },
         {
@@ -545,6 +545,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_5_5.png",
           "localFile": "35_700005_桃米.png",
           "displayOrder": 5,
+          "starImages": [
+            "collect_stars/700005_1.png",
+            "collect_stars/700005_2.png",
+            "collect_stars/700005_3.png",
+            "collect_stars/700005_4.png",
+            "collect_stars/700005_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -566,13 +573,6 @@
               "star": 5,
               "score": 4800
             }
-          ],
-          "starImages": [
-            "collect_stars/700005_1.png",
-            "collect_stars/700005_2.png",
-            "collect_stars/700005_3.png",
-            "collect_stars/700005_4.png",
-            "collect_stars/700005_5.png"
           ]
         },
         {
@@ -586,6 +586,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_5_6.png",
           "localFile": "35_700006_青团.png",
           "displayOrder": 6,
+          "starImages": [
+            "collect_stars/700006_1.png",
+            "collect_stars/700006_2.png",
+            "collect_stars/700006_3.png",
+            "collect_stars/700006_4.png",
+            "collect_stars/700006_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -607,13 +614,6 @@
               "star": 5,
               "score": 4800
             }
-          ],
-          "starImages": [
-            "collect_stars/700006_1.png",
-            "collect_stars/700006_2.png",
-            "collect_stars/700006_3.png",
-            "collect_stars/700006_4.png",
-            "collect_stars/700006_5.png"
           ]
         }
       ]
@@ -681,6 +681,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_2_1.png",
           "localFile": "35_720001_牛牛捏捏.png",
           "displayOrder": 1,
+          "starImages": [
+            "collect_stars/720001_1.png",
+            "collect_stars/720001_2.png",
+            "collect_stars/720001_3.png",
+            "collect_stars/720001_4.png",
+            "collect_stars/720001_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -702,13 +709,6 @@
               "star": 5,
               "score": 4800
             }
-          ],
-          "starImages": [
-            "collect_stars/720001_1.png",
-            "collect_stars/720001_2.png",
-            "collect_stars/720001_3.png",
-            "collect_stars/720001_4.png",
-            "collect_stars/720001_5.png"
           ]
         },
         {
@@ -722,6 +722,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_2_2.png",
           "localFile": "35_720002_浣然一新.png",
           "displayOrder": 2,
+          "starImages": [
+            "collect_stars/720002_1.png",
+            "collect_stars/720002_2.png",
+            "collect_stars/720002_3.png",
+            "collect_stars/720002_4.png",
+            "collect_stars/720002_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -743,13 +750,6 @@
               "star": 5,
               "score": 4800
             }
-          ],
-          "starImages": [
-            "collect_stars/720002_1.png",
-            "collect_stars/720002_2.png",
-            "collect_stars/720002_3.png",
-            "collect_stars/720002_4.png",
-            "collect_stars/720002_5.png"
           ]
         },
         {
@@ -763,6 +763,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_2_3.png",
           "localFile": "35_720003_羊装乖巧.png",
           "displayOrder": 3,
+          "starImages": [
+            "collect_stars/720003_1.png",
+            "collect_stars/720003_2.png",
+            "collect_stars/720003_3.png",
+            "collect_stars/720003_4.png",
+            "collect_stars/720003_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -784,13 +791,6 @@
               "star": 5,
               "score": 4800
             }
-          ],
-          "starImages": [
-            "collect_stars/720003_1.png",
-            "collect_stars/720003_2.png",
-            "collect_stars/720003_3.png",
-            "collect_stars/720003_4.png",
-            "collect_stars/720003_5.png"
           ]
         },
         {
@@ -804,6 +804,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_2_4.png",
           "localFile": "35_720004_鹿过看看.png",
           "displayOrder": 4,
+          "starImages": [
+            "collect_stars/720004_1.png",
+            "collect_stars/720004_2.png",
+            "collect_stars/720004_3.png",
+            "collect_stars/720004_4.png",
+            "collect_stars/720004_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -825,13 +832,6 @@
               "star": 5,
               "score": 4800
             }
-          ],
-          "starImages": [
-            "collect_stars/720004_1.png",
-            "collect_stars/720004_2.png",
-            "collect_stars/720004_3.png",
-            "collect_stars/720004_4.png",
-            "collect_stars/720004_5.png"
           ]
         },
         {
@@ -845,6 +845,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_2_5.png",
           "localFile": "35_720005_奇思妙象.png",
           "displayOrder": 5,
+          "starImages": [
+            "collect_stars/720005_1.png",
+            "collect_stars/720005_2.png",
+            "collect_stars/720005_3.png",
+            "collect_stars/720005_4.png",
+            "collect_stars/720005_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -866,13 +873,6 @@
               "star": 5,
               "score": 4800
             }
-          ],
-          "starImages": [
-            "collect_stars/720005_1.png",
-            "collect_stars/720005_2.png",
-            "collect_stars/720005_3.png",
-            "collect_stars/720005_4.png",
-            "collect_stars/720005_5.png"
           ]
         },
         {
@@ -886,6 +886,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_2_6.png",
           "localFile": "35_720006_鸵鸵贴贴.png",
           "displayOrder": 6,
+          "starImages": [
+            "collect_stars/720006_1.png",
+            "collect_stars/720006_2.png",
+            "collect_stars/720006_3.png",
+            "collect_stars/720006_4.png",
+            "collect_stars/720006_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -907,13 +914,6 @@
               "star": 5,
               "score": 4800
             }
-          ],
-          "starImages": [
-            "collect_stars/720006_1.png",
-            "collect_stars/720006_2.png",
-            "collect_stars/720006_3.png",
-            "collect_stars/720006_4.png",
-            "collect_stars/720006_5.png"
           ]
         }
       ]
@@ -981,6 +981,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_3_1.png",
           "localFile": "35_730001_风信灯.png",
           "displayOrder": 1,
+          "starImages": [
+            "collect_stars/730001_1.png",
+            "collect_stars/730001_2.png",
+            "collect_stars/730001_3.png",
+            "collect_stars/730001_4.png",
+            "collect_stars/730001_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -1002,13 +1009,6 @@
               "star": 5,
               "score": 8000
             }
-          ],
-          "starImages": [
-            "collect_stars/730001_1.png",
-            "collect_stars/730001_2.png",
-            "collect_stars/730001_3.png",
-            "collect_stars/730001_4.png",
-            "collect_stars/730001_5.png"
           ]
         },
         {
@@ -1022,6 +1022,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_3_2.png",
           "localFile": "35_730002_青萍渡.png",
           "displayOrder": 2,
+          "starImages": [
+            "collect_stars/730002_1.png",
+            "collect_stars/730002_2.png",
+            "collect_stars/730002_3.png",
+            "collect_stars/730002_4.png",
+            "collect_stars/730002_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -1043,13 +1050,6 @@
               "star": 5,
               "score": 8000
             }
-          ],
-          "starImages": [
-            "collect_stars/730002_1.png",
-            "collect_stars/730002_2.png",
-            "collect_stars/730002_3.png",
-            "collect_stars/730002_4.png",
-            "collect_stars/730002_5.png"
           ]
         },
         {
@@ -1063,6 +1063,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_3_3.png",
           "localFile": "35_730003_枕月舟.png",
           "displayOrder": 3,
+          "starImages": [
+            "collect_stars/730003_1.png",
+            "collect_stars/730003_2.png",
+            "collect_stars/730003_3.png",
+            "collect_stars/730003_4.png",
+            "collect_stars/730003_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -1084,13 +1091,6 @@
               "star": 5,
               "score": 8000
             }
-          ],
-          "starImages": [
-            "collect_stars/730003_1.png",
-            "collect_stars/730003_2.png",
-            "collect_stars/730003_3.png",
-            "collect_stars/730003_4.png",
-            "collect_stars/730003_5.png"
           ]
         },
         {
@@ -1104,6 +1104,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_3_4.png",
           "localFile": "35_730004_橙花舆.png",
           "displayOrder": 4,
+          "starImages": [
+            "collect_stars/730004_1.png",
+            "collect_stars/730004_2.png",
+            "collect_stars/730004_3.png",
+            "collect_stars/730004_4.png",
+            "collect_stars/730004_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -1125,13 +1132,6 @@
               "star": 5,
               "score": 8000
             }
-          ],
-          "starImages": [
-            "collect_stars/730004_1.png",
-            "collect_stars/730004_2.png",
-            "collect_stars/730004_3.png",
-            "collect_stars/730004_4.png",
-            "collect_stars/730004_5.png"
           ]
         },
         {
@@ -1145,6 +1145,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_3_5.png",
           "localFile": "35_730005_莲铃悠.png",
           "displayOrder": 5,
+          "starImages": [
+            "collect_stars/730005_1.png",
+            "collect_stars/730005_2.png",
+            "collect_stars/730005_3.png",
+            "collect_stars/730005_4.png",
+            "collect_stars/730005_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -1166,13 +1173,6 @@
               "star": 5,
               "score": 8000
             }
-          ],
-          "starImages": [
-            "collect_stars/730005_1.png",
-            "collect_stars/730005_2.png",
-            "collect_stars/730005_3.png",
-            "collect_stars/730005_4.png",
-            "collect_stars/730005_5.png"
           ]
         },
         {
@@ -1186,6 +1186,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_3_6.png",
           "localFile": "35_730006_幸风摇.png",
           "displayOrder": 6,
+          "starImages": [
+            "collect_stars/730006_1.png",
+            "collect_stars/730006_2.png",
+            "collect_stars/730006_3.png",
+            "collect_stars/730006_4.png",
+            "collect_stars/730006_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -1207,13 +1214,296 @@
               "star": 5,
               "score": 8000
             }
-          ],
+          ]
+        }
+      ]
+    },
+    {
+      "seriesId": 3002,
+      "name": "蜀不胜数",
+      "rarity": 3,
+      "rarityName": "珍品",
+      "desc": "",
+      "iconFile": "gui/texture/mutant/icon/collect_1_3.png",
+      "bigIconFile": "gui/texture/collect/collectIcon/icon_collect_1_3.png",
+      "bg": "gui/prefab/collect/collect_bg/collect_bg_04",
+      "isDisplay": true,
+      "displayOrder": 4,
+      "wishBonus": 10000,
+      "wishCooldown": 172800,
+      "groups": [],
+      "starLevels": [
+        {
+          "starLevel": 1,
+          "needItems": 1,
+          "gold": 0
+        },
+        {
+          "starLevel": 2,
+          "needItems": 2,
+          "gold": 5000000
+        },
+        {
+          "starLevel": 3,
+          "needItems": 4,
+          "gold": 10000000
+        },
+        {
+          "starLevel": 4,
+          "needItems": 5,
+          "gold": 25000000
+        },
+        {
+          "starLevel": 5,
+          "needItems": 6,
+          "gold": 37500000
+        }
+      ],
+      "items": [
+        {
+          "itemId": 730011,
+          "seriesId": 3002,
+          "name": "麻到成功",
+          "desc": "揣着麻将牌与铜钱，盼手气爆棚的麻将小熊猫灵偶，可收进珍藏室陈列展示。",
+          "rarity": 3,
+          "rarityName": "珍品",
+          "rarityColor": "B09DED",
+          "iconFile": "gui/texture/collectIcon/icon_collect_6_1.png",
+          "localFile": "35_730011_麻到成功.png",
+          "displayOrder": 1,
           "starImages": [
-            "collect_stars/730006_1.png",
-            "collect_stars/730006_2.png",
-            "collect_stars/730006_3.png",
-            "collect_stars/730006_4.png",
-            "collect_stars/730006_5.png"
+            "collect_stars/730011_1.png",
+            "collect_stars/730011_2.png",
+            "collect_stars/730011_3.png",
+            "collect_stars/730011_4.png",
+            "collect_stars/730011_5.png"
+          ],
+          "starScores": [
+            {
+              "star": 1,
+              "score": 1000
+            },
+            {
+              "star": 2,
+              "score": 1800
+            },
+            {
+              "star": 3,
+              "score": 3200
+            },
+            {
+              "star": 4,
+              "score": 5600
+            },
+            {
+              "star": 5,
+              "score": 8000
+            }
+          ]
+        },
+        {
+          "itemId": 730012,
+          "seriesId": 3002,
+          "name": "京彩亮相",
+          "desc": "披靠旗戴盔头，挂脸谱面具的戏曲小熊猫灵偶，可收进珍藏室陈列展示。",
+          "rarity": 3,
+          "rarityName": "珍品",
+          "rarityColor": "B09DED",
+          "iconFile": "gui/texture/collectIcon/icon_collect_6_2.png",
+          "localFile": "35_730012_京彩亮相.png",
+          "displayOrder": 2,
+          "starImages": [
+            "collect_stars/730012_1.png",
+            "collect_stars/730012_2.png",
+            "collect_stars/730012_3.png",
+            "collect_stars/730012_4.png",
+            "collect_stars/730012_5.png"
+          ],
+          "starScores": [
+            {
+              "star": 1,
+              "score": 1000
+            },
+            {
+              "star": 2,
+              "score": 1800
+            },
+            {
+              "star": 3,
+              "score": 3200
+            },
+            {
+              "star": 4,
+              "score": 5600
+            },
+            {
+              "star": 5,
+              "score": 8000
+            }
+          ]
+        },
+        {
+          "itemId": 730013,
+          "seriesId": 3002,
+          "name": "笋野悠然",
+          "desc": "头戴竹斗笠，抱笋握竹叶的田园小熊猫灵偶，可收进珍藏室陈列展示。",
+          "rarity": 3,
+          "rarityName": "珍品",
+          "rarityColor": "B09DED",
+          "iconFile": "gui/texture/collectIcon/icon_collect_6_3.png",
+          "localFile": "35_730013_笋野悠然.png",
+          "displayOrder": 3,
+          "starImages": [
+            "collect_stars/730013_1.png",
+            "collect_stars/730013_2.png",
+            "collect_stars/730013_3.png",
+            "collect_stars/730013_4.png",
+            "collect_stars/730013_5.png"
+          ],
+          "starScores": [
+            {
+              "star": 1,
+              "score": 1000
+            },
+            {
+              "star": 2,
+              "score": 1800
+            },
+            {
+              "star": 3,
+              "score": 3200
+            },
+            {
+              "star": 4,
+              "score": 5600
+            },
+            {
+              "star": 5,
+              "score": 8000
+            }
+          ]
+        },
+        {
+          "itemId": 730014,
+          "seriesId": 3002,
+          "name": "茶颜观色",
+          "desc": "蜷坐茶杯中，捧茶叶冒热气的茶饮小熊猫灵偶，可收进珍藏室陈列展示。",
+          "rarity": 3,
+          "rarityName": "珍品",
+          "rarityColor": "B09DED",
+          "iconFile": "gui/texture/collectIcon/icon_collect_6_4.png",
+          "localFile": "35_730014_茶颜观色.png",
+          "displayOrder": 4,
+          "starImages": [
+            "collect_stars/730014_1.png",
+            "collect_stars/730014_2.png",
+            "collect_stars/730014_3.png",
+            "collect_stars/730014_4.png",
+            "collect_stars/730014_5.png"
+          ],
+          "starScores": [
+            {
+              "star": 1,
+              "score": 1000
+            },
+            {
+              "star": 2,
+              "score": 1800
+            },
+            {
+              "star": 3,
+              "score": 3200
+            },
+            {
+              "star": 4,
+              "score": 5600
+            },
+            {
+              "star": 5,
+              "score": 8000
+            }
+          ]
+        },
+        {
+          "itemId": 730015,
+          "seriesId": 3002,
+          "name": "辣么滚烫",
+          "desc": "围着红汤火锅，抱辣椒挑面条的麻辣小熊猫灵偶，可收进珍藏室陈列展示。",
+          "rarity": 3,
+          "rarityName": "珍品",
+          "rarityColor": "B09DED",
+          "iconFile": "gui/texture/collectIcon/icon_collect_6_5.png",
+          "localFile": "35_730015_辣么滚烫.png",
+          "displayOrder": 5,
+          "starImages": [
+            "collect_stars/730015_1.png",
+            "collect_stars/730015_2.png",
+            "collect_stars/730015_3.png",
+            "collect_stars/730015_4.png",
+            "collect_stars/730015_5.png"
+          ],
+          "starScores": [
+            {
+              "star": 1,
+              "score": 1000
+            },
+            {
+              "star": 2,
+              "score": 1800
+            },
+            {
+              "star": 3,
+              "score": 3200
+            },
+            {
+              "star": 4,
+              "score": 5600
+            },
+            {
+              "star": 5,
+              "score": 8000
+            }
+          ]
+        },
+        {
+          "itemId": 730016,
+          "seriesId": 3002,
+          "name": "耳听八方",
+          "desc": "头戴头灯镜，挎工具包持掏耳勺与音叉的采耳师傅小熊猫灵偶，可收进珍藏室陈列展示。",
+          "rarity": 3,
+          "rarityName": "珍品",
+          "rarityColor": "B09DED",
+          "iconFile": "gui/texture/collectIcon/icon_collect_6_6.png",
+          "localFile": "35_730016_耳听八方.png",
+          "displayOrder": 6,
+          "starImages": [
+            "collect_stars/730016_1.png",
+            "collect_stars/730016_2.png",
+            "collect_stars/730016_3.png",
+            "collect_stars/730016_4.png",
+            "collect_stars/730016_5.png"
+          ],
+          "starScores": [
+            {
+              "star": 1,
+              "score": 1000
+            },
+            {
+              "star": 2,
+              "score": 1800
+            },
+            {
+              "star": 3,
+              "score": 3200
+            },
+            {
+              "star": 4,
+              "score": 5600
+            },
+            {
+              "star": 5,
+              "score": 8000
+            }
           ]
         }
       ]
@@ -1228,7 +1518,7 @@
       "bigIconFile": "gui/texture/collect/collectIcon/icon_collect_1_4.png",
       "bg": "gui/prefab/collect/collect_bg/collect_bg_01",
       "isDisplay": false,
-      "displayOrder": 4,
+      "displayOrder": 5,
       "wishBonus": 10000,
       "wishCooldown": 172800,
       "groups": [
@@ -1281,6 +1571,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_4_1.png",
           "localFile": "35_740001_清风叶语.png",
           "displayOrder": 1,
+          "starImages": [
+            "collect_stars/740001_1.png",
+            "collect_stars/740001_2.png",
+            "collect_stars/740001_3.png",
+            "collect_stars/740001_4.png",
+            "collect_stars/740001_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -1302,13 +1599,6 @@
               "star": 5,
               "score": 40000
             }
-          ],
-          "starImages": [
-            "collect_stars/740001_1.png",
-            "collect_stars/740001_2.png",
-            "collect_stars/740001_3.png",
-            "collect_stars/740001_4.png",
-            "collect_stars/740001_5.png"
           ]
         },
         {
@@ -1322,6 +1612,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_4_2.png",
           "localFile": "35_740002_晴葵逐光.png",
           "displayOrder": 2,
+          "starImages": [
+            "collect_stars/740002_1.png",
+            "collect_stars/740002_2.png",
+            "collect_stars/740002_3.png",
+            "collect_stars/740002_4.png",
+            "collect_stars/740002_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -1343,13 +1640,6 @@
               "star": 5,
               "score": 40000
             }
-          ],
-          "starImages": [
-            "collect_stars/740002_1.png",
-            "collect_stars/740002_2.png",
-            "collect_stars/740002_3.png",
-            "collect_stars/740002_4.png",
-            "collect_stars/740002_5.png"
           ]
         },
         {
@@ -1363,6 +1653,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_4_3.png",
           "localFile": "35_740003_枫叶知秋.png",
           "displayOrder": 3,
+          "starImages": [
+            "collect_stars/740003_1.png",
+            "collect_stars/740003_2.png",
+            "collect_stars/740003_3.png",
+            "collect_stars/740003_4.png",
+            "collect_stars/740003_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -1384,13 +1681,6 @@
               "star": 5,
               "score": 40000
             }
-          ],
-          "starImages": [
-            "collect_stars/740003_1.png",
-            "collect_stars/740003_2.png",
-            "collect_stars/740003_3.png",
-            "collect_stars/740003_4.png",
-            "collect_stars/740003_5.png"
           ]
         },
         {
@@ -1404,6 +1694,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_4_4.png",
           "localFile": "35_740004_樱舞春歌.png",
           "displayOrder": 4,
+          "starImages": [
+            "collect_stars/740004_1.png",
+            "collect_stars/740004_2.png",
+            "collect_stars/740004_3.png",
+            "collect_stars/740004_4.png",
+            "collect_stars/740004_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -1425,13 +1722,6 @@
               "star": 5,
               "score": 40000
             }
-          ],
-          "starImages": [
-            "collect_stars/740004_1.png",
-            "collect_stars/740004_2.png",
-            "collect_stars/740004_3.png",
-            "collect_stars/740004_4.png",
-            "collect_stars/740004_5.png"
           ]
         },
         {
@@ -1445,6 +1735,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_4_5.png",
           "localFile": "35_740005_荷塘清梦.png",
           "displayOrder": 5,
+          "starImages": [
+            "collect_stars/740005_1.png",
+            "collect_stars/740005_2.png",
+            "collect_stars/740005_3.png",
+            "collect_stars/740005_4.png",
+            "collect_stars/740005_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -1466,13 +1763,6 @@
               "star": 5,
               "score": 40000
             }
-          ],
-          "starImages": [
-            "collect_stars/740005_1.png",
-            "collect_stars/740005_2.png",
-            "collect_stars/740005_3.png",
-            "collect_stars/740005_4.png",
-            "collect_stars/740005_5.png"
           ]
         },
         {
@@ -1486,6 +1776,13 @@
           "iconFile": "gui/texture/collectIcon/icon_collect_4_6.png",
           "localFile": "35_740006_暖灯雪夜.png",
           "displayOrder": 6,
+          "starImages": [
+            "collect_stars/740006_1.png",
+            "collect_stars/740006_2.png",
+            "collect_stars/740006_3.png",
+            "collect_stars/740006_4.png",
+            "collect_stars/740006_5.png"
+          ],
           "starScores": [
             {
               "star": 1,
@@ -1507,13 +1804,6 @@
               "star": 5,
               "score": 40000
             }
-          ],
-          "starImages": [
-            "collect_stars/740006_1.png",
-            "collect_stars/740006_2.png",
-            "collect_stars/740006_3.png",
-            "collect_stars/740006_4.png",
-            "collect_stars/740006_5.png"
           ]
         }
       ]
@@ -1535,7 +1825,7 @@
     {
       "pedestalId": 610211,
       "name": "甜心彩碟",
-      "desc": "粉心托底，甜意满满的藏品展台；",
+      "desc": "粉心托底，甜意满满的藏品展台。",
       "rarity": 2,
       "rarityName": "稀有",
       "isDefault": false,
@@ -1547,7 +1837,7 @@
     {
       "pedestalId": 610312,
       "name": "熊有成竹",
-      "desc": "竹筒围台探出熊耳，爪印留痕，竹笋荷花相伴的陈列展台；",
+      "desc": "竹筒围台探出熊耳，爪印留痕，竹笋荷花相伴的陈列展台。",
       "rarity": 3,
       "rarityName": "珍品",
       "isDefault": false,
@@ -1964,10 +2254,10 @@
       "value": 250
     }
   ],
-  "rule": "{\n  \"uid\": \"ActivityRule\",\n  \"tips\": {\n    \"title\": \"玩法详情\",\n    \"txt\": [\n      {\n        \"img\": \"gui/texture/collect/bigImg/img_collect_rule/spriteFrame\",\n        \"height\": 1065\n      },\n      \"<b>【小贴士】</b><br/>\",\n      \"1、<b>藏品变异：</b>\",\n      \"仅蓝晶土地作物可触发藏品变异，藏品品质随作物品质而定。<br/>\",\n      \"2、<b>藏品展示：</b>\",\n      \"藏品激活后，可放置在场景中展示。<br/>\",\n      \"3、<b>藏品药水：</b>\",\n      \"催化剂作用于未成熟作物，立刻触发藏品变异；催化剂分 4 种品质，需和作物品质匹配才能使用。<br/>\"\n    ]\n  }\n}",
+  "rule": "{\n  \"uid\": \"ActivityRule\",\n  \"tips\": {\n    \"title\": \"玩法详情\",\n    \"txt\": [\n      {\n        \"img\": \"gui/texture/collect/bigImg/img_collect_rule/spriteFrame\",\n        \"height\": 1240\n      },\n      \"<b>【小贴士】</b><br/>\",\n      \"1、<b>藏品变异：</b>\",\n      \"仅蓝晶土地作物可触发藏品变异，藏品品质随作物品质而定。<br/>\",\n      \"2、<b>藏品展示：</b>\",\n      \"藏品激活后，可放置在场景中展示。<br/>\",\n      \"3、<b>藏品药水：</b>\",\n      \"催化剂作用于未成熟作物，立刻触发藏品变异；催化剂分 4 种品质，需和作物品质匹配才能使用。<br/>\"\n    ]\n  }\n}",
   "summary": {
-    "seriesCount": 5,
-    "itemCount": 30,
+    "seriesCount": 6,
+    "itemCount": 36,
     "pedestalCount": 3,
     "scoreLevels": 23,
     "scoreMax": 448900,

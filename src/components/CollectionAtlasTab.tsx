@@ -5,7 +5,7 @@ import collectionData from '../data/collection_atlas.json';
 import { RemoteImage, EmptyState, Portal, StatTile, publicUrl } from './shared';
 import { SegmentedTabs } from './ui';
 
-// 藏品图鉴 —— 5 系列 × 6 件 = 30 件（2026-10-31 蓝晶土地版本）
+// 藏品图鉴 —— 6 系列 × 6 件 = 36 件（2026-12-13 起含「蜀不胜数」珍品系列）
 // 数据来自 collection_atlas.json（随数据快照一并生成）
 // 藏品只能通过「蓝晶土地 + 藏品变异」获得，概率按作物时长/品质分 7 组（CollectionGroup.public_probability，单位 ‱）
 
