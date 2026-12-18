@@ -551,7 +551,7 @@ export default function MutationAtlasTab() {
                     </div>
                     <div className="col-span-3 font-mono tnum font-bold text-[var(--leaf-deep)] flex items-center gap-1">
                       <span>🌿</span>
-                      <span>{row.leaves.toLocaleString()}</span>
+                      <span>{typeof row.leaves === 'number' ? row.leaves.toLocaleString() : '—'}</span>
                     </div>
                     <div className="col-span-2">
                       <span className={`chip ${meta.chip}`} style={{ fontSize: '0.65rem' }}>
@@ -565,6 +565,12 @@ export default function MutationAtlasTab() {
                 );
               })}
             </div>
+            {bonusData.levels.some((r: any) => typeof r.leaves !== 'number') && (
+              <p className="px-4 sm:px-5 pb-4 text-[11px] text-[var(--ink-mute)] leading-relaxed">
+                注：Lv.{bonusData.levels.filter((r: any) => typeof r.leaves !== 'number').map((r: any) => r.level).join(' / Lv.')} 的属性加成来自配置表 BuffCfg（超变升级），
+                所需图鉴进度（叶子）官方配置未提供，暂以「—」占位，以游戏内页面为准。
+              </p>
+            )}
           </div>
         </>
       )}

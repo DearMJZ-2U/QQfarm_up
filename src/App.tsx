@@ -26,7 +26,6 @@ const loaders = {
   items: () => import('./components/ItemsTab'),
   level: () => import('./components/LevelSearchTab'),
   land: () => import('./components/LandUpgradeCalcTab'),
-  ranchOverview: () => import('./components/RanchOverviewTab'),
 };
 
 const CalculatorHub = lazy(loaders.calc);
@@ -40,7 +39,6 @@ const PedestalAtlasTab = lazy(loaders.pedestal);
 const ItemsTab = lazy(loaders.items);
 const LevelSearchTab = lazy(loaders.level);
 const LandUpgradeCalcTab = lazy(loaders.land);
-const RanchOverviewTab = lazy(loaders.ranchOverview);
 
 let prefetched = false;
 function prefetchAll() {
@@ -230,7 +228,6 @@ export default function App() {
       case 'items_gold': return navigate({ tab: 'items', sub: '17' });
       case 'more_level': return navigate({ tab: 'tools', sub: 'level' });
       case 'more_land': return navigate({ tab: 'tools', sub: 'land' });
-      case 'more_ranch': return navigate({ tab: 'tools', sub: 'ranch' });
       default: return undefined;
     }
   }, [navigate]);
@@ -289,7 +286,6 @@ export default function App() {
             </div>
             {sub === 'level' && <LevelSearchTab />}
             {sub === 'land' && <LandUpgradeCalcTab />}
-            {sub === 'ranch' && <RanchOverviewTab />}
           </div>
         );
 
@@ -300,7 +296,6 @@ export default function App() {
 
   const pageTitle = TAB_TITLE[route.tab];
   const subName = subLabel(route.tab, sub);
-  const hideBackToTop = route.tab === 'tools' && sub === 'ranch';
 
   return (
     <MotionConfig reducedMotion="user">
@@ -419,7 +414,7 @@ export default function App() {
         onChange={(id) => navigate({ tab: id as TabId })}
       />
 
-      <BackToTop hidden={hideBackToTop} />
+      <BackToTop />
 
       {/* 设置：皮肤 + 数据版本（加群/打赏/主题已在顶栏常驻） */}
       <Sheet open={moreOpen} onClose={() => setMoreOpen(false)} title="设置" size="sm">

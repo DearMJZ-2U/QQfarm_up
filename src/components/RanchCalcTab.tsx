@@ -35,6 +35,24 @@ interface FacilityTile {
   locked?: boolean; // 棚：牧场等级不够，整卡置灰
   note: string; bonusText: string; color: 'leaf' | 'orange' | 'sun';
 }
+interface ShineSeries { id: number; name: string; colors: string[]; suffix: string }
+interface ShineAura { seriesId: number; name: string; attrId: number; attr: string; kind: 'gain' | 'reduce'; values: number[] }
+interface ShineResearch {
+  animalId: number; name: string; type: string; assetBase: string; homeLevel: number | null;
+  pine: number; coupon: number; shineCubItem: number; shineCubName: string; shineCubSell: number;
+  rareFactor: { exp: number; coin: number; cone: number };
+}
+interface ShineData {
+  slotCount: number; dropIntervalSec: number; maxUncollected: number; proNormal: number; proShinyCub: number;
+  series: ShineSeries[];
+  auras: ShineAura[];
+  lab: {
+    facilityId: number; name: string; unlockLevel: number; unlockDesc: string; size: string;
+    levels: Array<{ level: number; slots: number; reduceBp: number }>;
+    params: { freeCount: number; buyLimit: number; buyPrice: number; refreshWeekdays: number[] };
+  };
+  research: ShineResearch[];
+}
 interface CalcData {
   levels: Array<[number, number]>;
   animals: AnimalRow[];
@@ -46,8 +64,10 @@ interface CalcData {
     crop: { name: string; growSec: number; yieldCount: number; exp: number; seedPrice: number };
   };
   cans: { list: Array<{ id: number; feedType: string; secs: number; name: string }>; normal: { name: string; desc: string }; organic: { name: string; desc: string } };
+  shine: ShineData;
 }
 const DATA = rawCalc as unknown as CalcData;
+const SHINE = DATA.shine;
 
 const GRASS_SEED_PRICE = DATA.grass.crop.seedPrice || 10;   // 金币/包
 const GRASS_PER_PACK = DATA.grass.crop.yieldCount || 20;
@@ -109,8 +129,10 @@ function MiniNum({
 
 const bonusAt = <T extends { level: number }>(rows: T[], lv: number): T => rows.find(r => r.level === lv) || rows[0];
 
-/** 牧场等级默认值：25（牧场入口的种植门槛级，绝大多数玩家的实际位置） */
-const DEFAULT_RANCH_LEVEL = 25;
+/** 牧场等级默认值：55 */
+const DEFAULT_RANCH_LEVEL = 55;
+// 牧场等级上限跟数据走（v96 起 BigFarmLevel 1~90，旧版 65 写死会截断新等级）
+const MAX_RANCH_LEVEL = DATA.levels[DATA.levels.length - 1]?.[0] || 65;
 /** 棚解锁：首个棚动物（羊 70001）的解锁等级，配置为 21；未达标时整卡置灰、不计栏位 */
 const SHED_UNLOCK = DATA.animals.filter(a => a.type === '棚').reduce((m, a) => Math.min(m, a.unlockLevel), 99);
 
@@ -151,8 +173,12 @@ function cumulativeCost(rows: FacilityRow[], toLevel: number) {
 }
 
 /** 罐头压缩：普通罐头每只每轮 1 个（削最长阶段）；有机罐头按「每轮用量」逐个削最长阶段，单阶段保留 30 秒操作时间 */
-function stageSeconds(a: AnimalRow, normalHours: number, organicHours: number, organicCans: number) {
-  const stages = [a.infantSec, a.growSec, ...Array(Math.max(1, a.maxCount)).fill(a.roundSec)].map(Number);
+function stageSeconds(a: AnimalRow, normalHours: number, organicHours: number, organicCans: number, timeBp = 0) {
+  // 蓝晶光环：全阶段时间 -x%（先按倍率缩放各阶段，再用罐头削减秒数）
+  const timeMul = 1 - timeBp / 10000;
+  const stages = [a.infantSec, a.growSec, ...Array(Math.max(1, a.maxCount)).fill(a.roundSec)]
+    .map(Number)
+    .map((v) => v * timeMul);
   const FLOOR = 30;
   if (normalHours > 0) {
     let idx = 0;
@@ -182,6 +208,11 @@ interface Ctx {
   organicCans: number; // 每轮有机罐头个数
   normalPrice: number; // 券/个
   organicPrice: number;// 券/个
+  // 闪耀光环（万分比）：黄金 金券收益 / 紫晶 经验收益 / 蓝晶 全阶段时间 / 白晶 副产品数量
+  auraCoinBp: number;
+  auraExpBp: number;
+  auraTimeBp: number;
+  auraByBp: number;
 }
 
 interface Metrics {
@@ -203,8 +234,9 @@ interface Metrics {
 }
 
 function metricsOf(a: AnimalRow, ctx: Ctx): Metrics {
-  const stages = stageSeconds(a, ctx.normalHours, ctx.organicHours, ctx.organicCans);
-  const baseStages = [a.infantSec, a.growSec, ...Array(Math.max(1, a.maxCount)).fill(a.roundSec)];
+  const timeMul = 1 - ctx.auraTimeBp / 10000;
+  const stages = stageSeconds(a, ctx.normalHours, ctx.organicHours, ctx.organicCans, ctx.auraTimeBp);
+  const baseStages = [a.infantSec, a.growSec, ...Array(Math.max(1, a.maxCount)).fill(a.roundSec)].map((v) => Number(v) * timeMul);
   const baseCycleSec = baseStages.reduce((x, y) => x + y, 0);
   const cycleSec = Math.max(1, stages.reduce((x, y) => x + y, 0), baseCycleSec * 0.5);
   // 牧草按「连续消耗」计：一份草喂 grassSec 秒，周期内的消耗是小数，可跨轮结转
@@ -214,10 +246,15 @@ function metricsOf(a: AnimalRow, ctx: Ctx): Metrics {
   const priceBp = a.type === '窝' ? bonusAt(DATA.bonuses.coop, ctx.coopLevel).priceBp : 0;
   const byPriceBp = a.type === '窝' ? bonusAt(DATA.bonuses.coop, ctx.coopLevel).byPriceBp : 0;
   const expBp = a.type === '棚' ? bonusAt(DATA.bonuses.shed, ctx.shedLevel).expBp : 0;
+  // 光环与建筑加成为加算（同一属性）：黄金 金券收益 / 紫晶 经验收益 / 白晶 副产品数量
+  const coinBp = priceBp + ctx.auraCoinBp;
+  const byCoinBp = byPriceBp + ctx.auraCoinBp;
+  const totalExpBp = expBp + ctx.auraExpBp;
+  const byCountMul = 1 + ctx.auraByBp / 10000;
   const revenue =
-    a.maxCount * (a.main.price * a.main.count * (1 + priceBp / 10000) +
-      a.by.price * a.by.count * (1 + byPriceBp / 10000));
-  const expCycle = a.maxCount * a.produceExp * (1 + expBp / 10000) + a.harvestExp * (1 + expBp / 10000);
+    a.maxCount * (a.main.price * a.main.count * (1 + coinBp / 10000) +
+      a.by.price * a.by.count * byCountMul * (1 + byCoinBp / 10000));
+  const expCycle = a.maxCount * a.produceExp * (1 + totalExpBp / 10000) + a.harvestExp * (1 + totalExpBp / 10000);
   // 牧草固定按农场草种折算：成本走金币（0.5 金币/份），不占金券，也不进净金券
   const coinCost = grassPerCycle * GRASS_COIN_PER_UNIT;
   const canCost = (ctx.normalHours > 0 ? ctx.normalPrice : 0) + (ctx.organicHours > 0 ? ctx.organicCans * ctx.organicPrice : 0);
@@ -262,8 +299,11 @@ export default function RanchCalcTab() {
   const [organicPrice, setOrganicPrice] = useState<number | ''>(0);
   const [target, setTarget] = useState<'coupon' | 'exp'>('coupon');
   const [plan, setPlan] = useState<'money' | 'exp'>('money');
+  // 闪耀光环：5 色系各 0~3 只，合计 ≤ 摆放上限（3 只）
+  const [auraCounts, setAuraCounts] = useState<Record<number, number>>(() => Object.fromEntries(SHINE.series.map((sr) => [sr.id, 0])));
+  const [labLevel, setLabLevel] = useState(1);
 
-  const lv = typeof ranchLevel === 'number' ? Math.max(1, Math.min(65, ranchLevel)) : 1;
+  const lv = typeof ranchLevel === 'number' ? Math.max(1, Math.min(MAX_RANCH_LEVEL, ranchLevel)) : 1;
 
   const maxCoop = useMemo(() => maxAllowedLevel(DATA.buildings.coop, lv), [lv]);
   const maxShed = useMemo(() => maxAllowedLevel(DATA.buildings.shed, lv), [lv]);
@@ -294,11 +334,35 @@ export default function RanchCalcTab() {
   const normalHours = canOn ? nCanH : 0;
   const organicHours = canOn ? oCanH : 0;
 
+  const auraTotal = SHINE.series.reduce((s, sr) => s + (auraCounts[sr.id] || 0), 0);
+  const setAura = (sid: number, n: number) => {
+    setAuraCounts((prev) => {
+      const others = (Object.keys(prev) as unknown as string[]).filter((k) => Number(k) !== sid).reduce((s, k) => s + Number(prev[Number(k)] || 0), 0);
+      const maxForThis = Math.max(0, Math.min(3, SHINE.slotCount - others));
+      return { ...prev, [sid]: Math.max(0, Math.min(maxForThis, n)) };
+    });
+  };
+  const auraBpOf = (attrId: number) => {
+    const a = SHINE.auras.find((x) => x.attrId === attrId);
+    if (!a) return 0;
+    const c = auraCounts[a.seriesId] || 0;
+    return c > 0 ? a.values[Math.min(c, a.values.length) - 1] : 0;
+  };
+  const auraCoinBp = auraBpOf(2001);
+  const auraExpBp = auraBpOf(2002);
+  const auraTimeBp = auraBpOf(2003);
+  const auraByBp = auraBpOf(2004);
+  const auraMutBp = auraBpOf(2005);
+  const labUnlocked = lv >= SHINE.lab.unlockLevel;
+  const labNode = SHINE.lab.levels.find((l) => l.level === labLevel) || SHINE.lab.levels[0];
+  const labParams = SHINE.lab.params;
+
   const ctx: Ctx = {
     ranchLevel: lv, coopLevel: coopLv, shedLevel: shedLv,
     normalHours, organicHours, organicCans,
     normalPrice: typeof normalPrice === 'number' ? normalPrice : 0,
     organicPrice: typeof organicPrice === 'number' ? organicPrice : 0,
+    auraCoinBp, auraExpBp, auraTimeBp, auraByBp,
   };
 
   const rows = useMemo(
@@ -308,10 +372,10 @@ export default function RanchCalcTab() {
       .sort((x, y) => target === 'exp'
       ? (y.expPerHour - x.expPerHour) || (x.cycleSec - y.cycleSec)
       : (y.netPerHour - x.netPerHour) || (x.cycleSec - y.cycleSec)),
-    [lv, coopLv, shedLv, normalHours, organicHours, organicCans, normalPrice, organicPrice, target],
+    [lv, coopLv, shedLv, normalHours, organicHours, organicCans, normalPrice, organicPrice, target, auraCoinBp, auraExpBp, auraTimeBp, auraByBp],
   );
 
-  const allRows = useMemo(() => DATA.animals.map(a => metricsOf(a, ctx)), [coopLv, shedLv, normalHours, organicHours, organicCans, normalPrice, organicPrice]);
+  const allRows = useMemo(() => DATA.animals.map(a => metricsOf(a, ctx)), [coopLv, shedLv, normalHours, organicHours, organicCans, normalPrice, organicPrice, auraCoinBp, auraExpBp, auraTimeBp, auraByBp]);
   const byType = (t: '窝' | '棚') => allRows.filter(r => r.a.type === t && r.a.unlockLevel <= lv);
   const bestCouponCoop = [...byType('窝')].sort((x, y) => y.netPerHour - x.netPerHour)[0];
   const bestCouponShed = [...byType('棚')].sort((x, y) => y.netPerHour - x.netPerHour)[0];
@@ -391,15 +455,20 @@ export default function RanchCalcTab() {
         <div className="flex items-center gap-3">
           <div className="min-w-0 flex-1 flex items-baseline gap-x-2 flex-wrap">
             <span className="section-eyebrow">牧场等级</span>
-            <span className="text-[11px] text-[var(--ink-mute)] leading-tight">1 – 65 · 默认 25 级</span>
+            <span className="text-[11px] text-[var(--ink-mute)] leading-tight">1 – {MAX_RANCH_LEVEL} · 默认 {DEFAULT_RANCH_LEVEL} 级</span>
           </div>
           <div className="flex items-center gap-1.5 flex-shrink-0">
             <RoundStep label="−" ariaLabel="降低牧场等级" onClick={() => setRanchLevel(Math.max(1, lv - 1))} disabled={lv <= 1} />
-            <input type="number" value={ranchLevel} min={1} max={65}
-              onChange={e => setRanchLevel(e.target.value === '' ? '' : Number(e.target.value))}
+            <input type="number" value={ranchLevel} min={1} max={MAX_RANCH_LEVEL}
+              onChange={e => {
+                if (e.target.value === '') { setRanchLevel(''); return; }
+                const n = Math.floor(Number(e.target.value));
+                if (Number.isFinite(n)) setRanchLevel(Math.max(1, Math.min(MAX_RANCH_LEVEL, n)));
+              }}
+              onBlur={() => { if (ranchLevel === '' || !Number.isFinite(Number(ranchLevel))) setRanchLevel(DEFAULT_RANCH_LEVEL); }}
               style={{ width: 76, paddingLeft: 0, paddingRight: 0 }}
               className="input-pop text-center !py-1 !text-lg" />
-            <RoundStep label="+" ariaLabel="提高牧场等级" onClick={() => setRanchLevel(Math.min(65, lv + 1))} disabled={lv >= 65} />
+            <RoundStep label="+" ariaLabel="提高牧场等级" onClick={() => setRanchLevel(Math.min(MAX_RANCH_LEVEL, lv + 1))} disabled={lv >= MAX_RANCH_LEVEL} />
           </div>
         </div>
 
@@ -555,6 +624,108 @@ export default function RanchCalcTab() {
               </div>
             </div>
           </div>
+        </div>
+      </motion.section>
+
+      {/* 闪耀玩法：光环 + 研究所/培育所 */}
+      <motion.section initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: 0.09 }}
+        className="space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <div className="section-eyebrow">闪耀 · 在场光环（最多 {SHINE.slotCount} 只）</div>
+          <span className="chip" style={{ background: 'var(--bg-2)', color: 'var(--ink-soft)' }}>
+            已放 {auraTotal} / {SHINE.slotCount} 只
+          </span>
+        </div>
+        <div className="sticker-lg p-3 sm:p-4 space-y-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            {SHINE.series.map((sr) => {
+              const aura = SHINE.auras.find((a) => a.seriesId === sr.id);
+              const cnt = auraCounts[sr.id] || 0;
+              const valBp = cnt > 0 && aura ? aura.values[Math.min(cnt, aura.values.length) - 1] : 0;
+              return (
+                <div key={sr.id} className="rounded-xl p-2 flex items-center gap-2"
+                  style={{ background: cnt > 0 ? 'var(--sun-bg)' : 'var(--surface-soft)', border: `1.5px solid ${cnt > 0 ? 'var(--sun)' : 'var(--line)'}` }}>
+                  <div className="flex gap-0.5 flex-shrink-0">
+                    {sr.colors.slice(2, 5).map((c, i) => <span key={i} className="w-2.5 h-6 rounded-sm" style={{ background: c, border: '1px solid rgba(28,42,31,.12)' }} />)}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-bold text-xs text-[var(--ink)]">{sr.name}</span>
+                      <span className="text-[11px] text-[var(--ink-mute)] truncate">{aura?.attr}</span>
+                    </div>
+                    <div className="text-[11px] font-bold" style={{ color: cnt > 0 ? 'var(--sun-deep)' : 'var(--ink-mute)' }}>
+                      {cnt > 0 ? `${aura?.kind === 'reduce' ? '-' : '+'}${fmt(valBp / 100, 1)}%` : '未摆放'}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1 flex-shrink-0">
+                    <RoundStep label="−" ariaLabel={`${sr.name}减一只`} size={24} onClick={() => setAura(sr.id, cnt - 1)} disabled={cnt <= 0} />
+                    <span className="font-mono tnum font-bold text-sm w-4 text-center text-[var(--ink)]">{cnt}</span>
+                    <RoundStep label="+" ariaLabel={`${sr.name}加一只`} size={24} onClick={() => setAura(sr.id, cnt + 1)} disabled={auraTotal >= SHINE.slotCount || cnt >= 3} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <div className="flex flex-wrap gap-1.5 text-[11px]">
+            <span className="chip" style={{ background: 'var(--leaf-bg)', color: 'var(--leaf-deep)' }}>金券收益 +{fmt(auraCoinBp / 100, 1)}%</span>
+            <span className="chip" style={{ background: 'var(--sky-bg)', color: 'var(--sky-deep)' }}>经验收益 +{fmt(auraExpBp / 100, 1)}%</span>
+            <span className="chip" style={{ background: 'var(--plum-bg)', color: 'var(--plum-deep)' }}>全阶段时间 -{fmt(auraTimeBp / 100, 1)}%</span>
+            <span className="chip" style={{ background: 'var(--sun-bg)', color: 'var(--sun-deep)' }}>副产品数量 +{fmt(auraByBp / 100, 1)}%</span>
+            <span className="chip" style={{ background: 'var(--bg-2)', color: 'var(--ink-soft)' }}>变异触发 +{fmt(auraMutBp / 100, 1)}%（不计收益）</span>
+          </div>
+          <p className="text-[11px] text-[var(--ink-mute)] leading-relaxed">
+            光环按「同色系在场只数」分 1 / 2 / 3 档，已实时计入下方排行榜与满栏总账（与建筑加成为加算；蓝晶时间缩短在罐头削减之前生效）。
+            摆放中的闪耀动物每 {SHINE.dropIntervalSec / 3600} 小时掉 1 份闪耀礼包（最多 {SHINE.maxUncollected} 份），礼包内容未知，未计入收益。
+          </p>
+        </div>
+
+        <div className="flex items-center justify-between gap-2">
+          <div className="section-eyebrow">{SHINE.lab.name}（培育所）· 培育闪耀幼崽</div>
+          <span className="chip" style={{ background: labUnlocked ? 'var(--leaf-bg)' : 'var(--bg-2)', color: labUnlocked ? 'var(--leaf-deep)' : 'var(--ink-mute)' }}>
+            {labUnlocked ? `已解锁 · ${labNode.slots} 研究位` : `牧场 Lv${SHINE.lab.unlockLevel} 解锁`}
+          </span>
+        </div>
+        <div className="sticker-lg p-3 sm:p-4 space-y-3" style={{ opacity: labUnlocked ? 1 : 0.72 }}>
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-[11px] text-[var(--ink-mute)]">研究所等级</span>
+            <SegmentedTabs size="sm" items={SHINE.lab.levels.map((l) => ({ id: String(l.level), label: `Lv${l.level}` }))}
+              value={String(labLevel)} onChange={(id) => setLabLevel(Number(id))} />
+            <span className="text-[11px] text-[var(--ink-soft)]">
+              研究位 {labNode.slots} · 研究减免 {labNode.reduceBp / 100}%
+            </span>
+          </div>
+          <div className="flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[var(--ink-soft)]">
+            <span>每周一 / 周五 0 点刷新：<b>{labParams.freeCount} 次免费</b> + <b>{labParams.buyLimit} 次 × {labParams.buyPrice} 点券</b></span>
+            <span>每周最多 <b>{labParams.freeCount + labParams.buyLimit}</b> 只</span>
+          </div>
+          <div className="space-y-1.5">
+            {SHINE.research.map((r) => {
+              const profit = r.shineCubSell - r.coupon;
+              return (
+                <div key={r.animalId} className="flex items-center gap-2.5 rounded-xl px-2.5 py-2" style={{ background: 'var(--surface-soft)' }}>
+                  <RemoteImage urls={[publicUrl(`ranch_images/${r.assetBase}_4.png`)]} name={r.name} size={36} rounded />
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="font-bold text-xs text-[var(--ink)]">{r.name}</span>
+                      <span className="chip chip-sky" style={{ fontSize: '0.6rem', padding: '0.05rem 0.4rem' }}>家园 Lv{r.homeLevel}</span>
+                      <span className="chip chip-sun" style={{ fontSize: '0.6rem', padding: '0.05rem 0.4rem' }}>稀有系数 {r.rareFactor.exp / 100}%</span>
+                    </div>
+                    <div className="text-[11px] text-[var(--ink-soft)] mt-0.5 leading-snug">
+                      {fmt(r.pine)} 松果 + {fmt(r.coupon)} 金券 → {r.shineCubName}（售价 {fmt(r.shineCubSell)} 金券 ·{' '}
+                      <b style={{ color: profit >= 0 ? 'var(--leaf-deep)' : 'var(--berry-deep)' }}>
+                        卖幼崽净赚 {profit >= 0 ? '+' : ''}{fmt(profit)}
+                      </b>）
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+          <p className="text-[11px] text-[var(--ink-mute)] leading-relaxed">
+            松果与点券是牧场 / 商城独立货币，不计入金券账；「卖幼崽净赚」= 幼崽售价 − 金券消耗（直接出售、不养成）。
+            稀有系数 180% / 360% / 540% / 600% 作用于闪耀动物的经验、金券、松果产出（客户端未给结算公式，未纳入排行榜）。
+            免费次数优先给<b>火鸡</b>（系数最高 600%），金券紧张选<b>鸭</b>（1,080 金券最便宜）。
+          </p>
         </div>
       </motion.section>
 
@@ -772,14 +943,16 @@ export default function RanchCalcTab() {
       <Collapsible title="口径与假设" icon={Zap} summary="公式 · 成本 · 未纳入项" defaultOpen={false}>
         <div className="text-[12px] text-[var(--text-secondary)] leading-relaxed space-y-2">
             <p><b>周期</b> = 幼崽期 + 成长期 + 产出轮数 × 每轮时长；牧草按「一份草喂 X 秒」连续扣，周期内的份数是小数（可跨轮结转），所以短周期动物不会被整份草吃掉收益。</p>
-            <p><b>收益</b> = 轮数 ×（主产物价 × 个数 + 副产物价 × 个数）×（1 + 建筑售价加成）；窝 Lv5/6/7/8 售价 +10/20/30/40%，棚 Lv5/6/7/8 经验 +10/20/30/40%。</p>
+            <p><b>收益</b> = 轮数 ×（主产物价 × 个数 + 副产物价 × 个数）×（1 + 建筑售价加成）；窝 Lv5~10 售价 +10/20/30/40/40/40%，棚 Lv5~10 经验 +10/20/30/40/40/40%（Lv9/10 只加容量 7/8 栏，加成不再提高）。</p>
             <p><b>经验</b> = 轮数 × 产出经验 + 收获经验（同一个建筑加成），所以「经验王」多半出在棚。</p>
             <p><b>牧草</b>：只有一种口径 —— <b>农场种草</b>，成本按 <b>0</b> 计（牧草只花金币、不花金券，量级可忽略，不影响任何排名）。每只动物每小时吃 3600 ÷（每份可喂秒数）份草。</p>
             <p><b>罐头</b>：普通罐头每只每轮 1 个，直接削掉最长阶段对应小时数；有机罐头按「每轮用量」逐个削最长阶段（单阶段保底 30 秒操作时间，整轮周期最多压到原始的一半，避免出现「罐头无限刷」的失真值）。两者都会缩短周期、减少牧草消耗，从而抬高每小时收益；单价填 0 表示按免费/库存充足算，显示的是理论上限。</p>
-            <p><b>建筑</b>：牧场地图上只有窝 / 棚 / 牧草机三种建筑，窝、棚<b>各 1 座</b>，栏位 = 单座容量。建筑等级默认<b>按牧场等级自动匹配到该级可升的最高级</b>（栏数随之跳变，Lv25 = 窝 Lv4 / 6 栏、棚 Lv2 / 4 栏、牧草机 Lv3 / 560 份），仍可手动降 / 升，改牧场等级后会重新对齐（也可点「恢复自动」）。<b>棚需牧场 Lv21（首个棚动物「羊」）才解锁</b>，未达标时整卡置灰且不计栏位；升级门槛只看牧场等级（RANCH_LEVEL），与主城等级无关。</p>
-            <p><b>未纳入</b>：巨大化动物（产物结算为松果，不是金券）、偷菜/放蚊子/帮忙清理的社交收益、牧场订单与图鉴收集奖励。</p>
+            <p><b>建筑</b>：牧场地图上只有窝 / 棚 / 牧草机三种建筑，窝、棚<b>各 1 座</b>，栏位 = 单座容量。建筑等级默认<b>按牧场等级自动匹配到该级可升的最高级</b>（栏数随之跳变，默认 Lv{DEFAULT_RANCH_LEVEL} = 窝 Lv7 / 6 栏、棚 Lv7 / 6 栏、牧草机 Lv7 / 5,200 份），仍可手动降 / 升，改牧场等级后会重新对齐（也可点「恢复自动」）。<b>棚需牧场 Lv21（首个棚动物「羊」）才解锁</b>，未达标时整卡置灰且不计栏位；升级门槛只看牧场等级（RANCH_LEVEL），与主城等级无关。</p>
+            <p><b>闪耀光环</b>：摆放中的闪耀动物按同色系在场只数（1 / 2 / 3 档，合计最多 3 只）给全牧场加成 —— 黄金 金券收益 +1/2/3%、紫晶 经验收益 +1/2/3%、蓝晶 全阶段时间 -0.8/-1.6/-2.4%、白晶 副产品数量 +1.8/3.6/5.4%、黑晶 变异触发概率 +2/4/6%（变异概率不影响收益，仅展示）。光环与建筑加成为加算；蓝晶时间缩短作用于幼崽/成长/每轮产出全部阶段，再叠罐头削减。</p>
+            <p><b>动物研究所（培育所）</b>：牧场 Lv26 解锁，培育 4 种闪耀幼崽（鸭/鹅/兔/火鸡），消耗 1,000 松果 + 金券（1,080 / 2,712 / 4,068 / 5,640），每周一 / 周五刷新 3 次免费 + 3 次 × 30 点券；Lv1/2/3 研究位 1/1/2、研究减免 0/10/20%。松果与点券为独立货币，不进金券账。</p>
+            <p><b>未纳入</b>：巨大化动物（产物结算为松果，不是金券）、闪耀动物本体产出（稀有系数 × 动态效率表，客户端未给结算公式）与闪耀礼包掉落（每 4 小时 1 份、最多 2 份，开出内容未知）、偷菜/放蚊子/帮忙清理的社交收益、牧场订单与图鉴收集奖励。</p>
             <p className="text-[11px] text-[var(--text-tertiary)]">
-              数据快照：{new Date((rawCalc as any).generatedAt).toLocaleString('zh-CN')} · 动物 {DATA.animals.length} 种 · 牧场等级曲线 1–{DATA.levels.length}
+              数据快照：{new Date((rawCalc as any).generatedAt).toLocaleString('zh-CN')} · 动物 {DATA.animals.length} 种 · 牧场等级曲线 1–{MAX_RANCH_LEVEL}
             </p>
           </div>
       </Collapsible>

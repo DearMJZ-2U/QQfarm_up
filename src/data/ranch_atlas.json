@@ -1,6 +1,6 @@
 {
-  "exportedAt": "2026-12-04T17:37:58.849Z",
-  "count": 56,
+  "exportedAt": "2026-12-18T05:50:00.484Z",
+  "count": 72,
   "animals": [
     {
       "id": 65001,
@@ -355,6 +355,94 @@
       "sort": 0
     },
     {
+      "id": 65017,
+      "name": "巨大小熊猫幼崽",
+      "category": "窝",
+      "rarity": 1,
+      "rarityColor": "D2C5AC",
+      "unlockLevel": 69,
+      "desc": "巨大化小熊猫的幼崽。放进牧场的窝里饲养，入栏后必定长成巨大化小熊猫。",
+      "product": "入栏后必定长成巨大化小熊猫",
+      "price": 10032,
+      "priceUnit": "金券",
+      "assetBase": "65017",
+      "stages": [
+        "ranch_images/65017_1.png",
+        "ranch_images/65017_2.png",
+        "ranch_images/65017_3.png",
+        "ranch_images/65017_4.png"
+      ],
+      "productId": 2065017,
+      "productName": "巨大小熊猫",
+      "sort": 0
+    },
+    {
+      "id": 65018,
+      "name": "巨大穿山甲幼崽",
+      "category": "窝",
+      "rarity": 1,
+      "rarityColor": "D2C5AC",
+      "unlockLevel": 72,
+      "desc": "巨大化穿山甲的幼崽。放进牧场的窝里饲养，入栏后必定长成巨大化穿山甲。",
+      "product": "入栏后必定长成巨大化穿山甲",
+      "price": 15048,
+      "priceUnit": "金券",
+      "assetBase": "65018",
+      "stages": [
+        "ranch_images/65018_1.png",
+        "ranch_images/65018_2.png",
+        "ranch_images/65018_3.png",
+        "ranch_images/65018_4.png"
+      ],
+      "productId": 2065018,
+      "productName": "巨大穿山甲",
+      "sort": 0
+    },
+    {
+      "id": 65019,
+      "name": "巨大雉鸡幼崽",
+      "category": "窝",
+      "rarity": 1,
+      "rarityColor": "D2C5AC",
+      "unlockLevel": 79,
+      "desc": "巨大化雉鸡的幼崽。放进牧场的窝里饲养，入栏后必定长成巨大化雉鸡。",
+      "product": "入栏后必定长成巨大化雉鸡",
+      "price": 11040,
+      "priceUnit": "金券",
+      "assetBase": "65019",
+      "stages": [
+        "ranch_images/65019_1.png",
+        "ranch_images/65019_2.png",
+        "ranch_images/65019_3.png",
+        "ranch_images/65019_4.png"
+      ],
+      "productId": 2065019,
+      "productName": "巨大雉鸡",
+      "sort": 0
+    },
+    {
+      "id": 65020,
+      "name": "巨大安哥拉兔幼崽",
+      "category": "窝",
+      "rarity": 1,
+      "rarityColor": "D2C5AC",
+      "unlockLevel": 82,
+      "desc": "巨大化安哥拉兔的幼崽。放进牧场的窝里饲养，入栏后必定长成巨大化安哥拉兔。",
+      "product": "入栏后必定长成巨大化安哥拉兔",
+      "price": 16560,
+      "priceUnit": "金券",
+      "assetBase": "65020",
+      "stages": [
+        "ranch_images/65020_1.png",
+        "ranch_images/65020_2.png",
+        "ranch_images/65020_3.png",
+        "ranch_images/65020_4.png"
+      ],
+      "productId": 2065020,
+      "productName": "巨大安哥拉兔",
+      "sort": 0
+    },
+    {
       "id": 75001,
       "name": "巨大羊幼崽",
       "category": "棚",
@@ -616,6 +704,94 @@
       ],
       "productId": 2075012,
       "productName": "巨大羊驼",
+      "sort": 0
+    },
+    {
+      "id": 75013,
+      "name": "巨大袋鼠幼崽",
+      "category": "棚",
+      "rarity": 1,
+      "rarityColor": "D2C5AC",
+      "unlockLevel": 75,
+      "desc": "巨大化袋鼠的幼崽。放进牧场的棚里饲养，入栏后必定长成巨大化袋鼠。",
+      "product": "入栏后必定长成巨大化袋鼠",
+      "price": 10032,
+      "priceUnit": "金券",
+      "assetBase": "75013",
+      "stages": [
+        "ranch_images/75013_1.png",
+        "ranch_images/75013_2.png",
+        "ranch_images/75013_3.png",
+        "ranch_images/75013_4.png"
+      ],
+      "productId": 2075013,
+      "productName": "巨大袋鼠",
+      "sort": 0
+    },
+    {
+      "id": 75014,
+      "name": "巨大猴子幼崽",
+      "category": "棚",
+      "rarity": 1,
+      "rarityColor": "D2C5AC",
+      "unlockLevel": 77,
+      "desc": "巨大化猴子的幼崽。放进牧场的棚里饲养，入栏后必定长成巨大化猴子。",
+      "product": "入栏后必定长成巨大化猴子",
+      "price": 15048,
+      "priceUnit": "金券",
+      "assetBase": "75014",
+      "stages": [
+        "ranch_images/75014_1.png",
+        "ranch_images/75014_2.png",
+        "ranch_images/75014_3.png",
+        "ranch_images/75014_4.png"
+      ],
+      "productId": 2075014,
+      "productName": "巨大猴子",
+      "sort": 0
+    },
+    {
+      "id": 75015,
+      "name": "巨大长颈鹿幼崽",
+      "category": "棚",
+      "rarity": 1,
+      "rarityColor": "D2C5AC",
+      "unlockLevel": 85,
+      "desc": "巨大化长颈鹿的幼崽。放进牧场的棚里饲养，入栏后必定长成巨大化长颈鹿。",
+      "product": "入栏后必定长成巨大化长颈鹿",
+      "price": 11040,
+      "priceUnit": "金券",
+      "assetBase": "75015",
+      "stages": [
+        "ranch_images/75015_1.png",
+        "ranch_images/75015_2.png",
+        "ranch_images/75015_3.png",
+        "ranch_images/75015_4.png"
+      ],
+      "productId": 2075015,
+      "productName": "巨大长颈鹿",
+      "sort": 0
+    },
+    {
+      "id": 75016,
+      "name": "巨大羚羊幼崽",
+      "category": "棚",
+      "rarity": 1,
+      "rarityColor": "D2C5AC",
+      "unlockLevel": 87,
+      "desc": "巨大化羚羊的幼崽。放进牧场的棚里饲养，入栏后必定长成巨大化羚羊。",
+      "product": "入栏后必定长成巨大化羚羊",
+      "price": 16560,
+      "priceUnit": "金券",
+      "assetBase": "75016",
+      "stages": [
+        "ranch_images/75016_1.png",
+        "ranch_images/75016_2.png",
+        "ranch_images/75016_3.png",
+        "ranch_images/75016_4.png"
+      ],
+      "productId": 2075016,
+      "productName": "巨大羚羊",
       "sort": 0
     },
     {
@@ -1233,6 +1409,182 @@
       "productId": 2070012,
       "productName": "羊驼",
       "sort": 1000028
+    },
+    {
+      "id": 60017,
+      "name": "小熊猫",
+      "category": "窝",
+      "rarity": 1,
+      "rarityColor": "D2C5AC",
+      "unlockLevel": 69,
+      "desc": "小熊猫的幼崽。放进牧场的窝里饲养，吃牧草慢慢长大，长大后开始产出小熊猫崽。",
+      "product": "小熊猫崽",
+      "price": 10032,
+      "priceUnit": "金券",
+      "assetBase": "60017",
+      "stages": [
+        "ranch_images/60017_1.png",
+        "ranch_images/60017_2.png",
+        "ranch_images/60017_3.png",
+        "ranch_images/60017_4.png"
+      ],
+      "productId": 2060017,
+      "productName": "小熊猫",
+      "sort": 1000029
+    },
+    {
+      "id": 60018,
+      "name": "穿山甲",
+      "category": "窝",
+      "rarity": 1,
+      "rarityColor": "D2C5AC",
+      "unlockLevel": 72,
+      "desc": "穿山甲的幼崽。放进牧场的窝里饲养，吃牧草慢慢长大，长大后开始产出穿山甲崽。",
+      "product": "穿山甲崽",
+      "price": 15048,
+      "priceUnit": "金券",
+      "assetBase": "60018",
+      "stages": [
+        "ranch_images/60018_1.png",
+        "ranch_images/60018_2.png",
+        "ranch_images/60018_3.png",
+        "ranch_images/60018_4.png"
+      ],
+      "productId": 2060018,
+      "productName": "穿山甲",
+      "sort": 1000030
+    },
+    {
+      "id": 70013,
+      "name": "袋鼠",
+      "category": "棚",
+      "rarity": 1,
+      "rarityColor": "D2C5AC",
+      "unlockLevel": 75,
+      "desc": "袋鼠的幼崽。放进牧场的棚里饲养，吃牧草慢慢长大，长大后开始产出小袋鼠。",
+      "product": "小袋鼠",
+      "price": 10032,
+      "priceUnit": "金券",
+      "assetBase": "70013",
+      "stages": [
+        "ranch_images/70013_1.png",
+        "ranch_images/70013_2.png",
+        "ranch_images/70013_3.png",
+        "ranch_images/70013_4.png"
+      ],
+      "productId": 2070013,
+      "productName": "袋鼠",
+      "sort": 1000031
+    },
+    {
+      "id": 70014,
+      "name": "猴子",
+      "category": "棚",
+      "rarity": 1,
+      "rarityColor": "D2C5AC",
+      "unlockLevel": 77,
+      "desc": "猴子的幼崽。放进牧场的棚里饲养，吃牧草慢慢长大，长大后开始产出小猴崽。",
+      "product": "小猴崽",
+      "price": 15048,
+      "priceUnit": "金券",
+      "assetBase": "70014",
+      "stages": [
+        "ranch_images/70014_1.png",
+        "ranch_images/70014_2.png",
+        "ranch_images/70014_3.png",
+        "ranch_images/70014_4.png"
+      ],
+      "productId": 2070014,
+      "productName": "猴子",
+      "sort": 1000032
+    },
+    {
+      "id": 60019,
+      "name": "雉鸡",
+      "category": "窝",
+      "rarity": 1,
+      "rarityColor": "D2C5AC",
+      "unlockLevel": 79,
+      "desc": "雉鸡的幼崽。放进牧场的窝里饲养，吃牧草慢慢长大，长大后开始产出雉鸡蛋。",
+      "product": "雉鸡蛋",
+      "price": 11040,
+      "priceUnit": "金券",
+      "assetBase": "60019",
+      "stages": [
+        "ranch_images/60019_1.png",
+        "ranch_images/60019_2.png",
+        "ranch_images/60019_3.png",
+        "ranch_images/60019_4.png"
+      ],
+      "productId": 2060019,
+      "productName": "雉鸡",
+      "sort": 1000033
+    },
+    {
+      "id": 60020,
+      "name": "安哥拉兔",
+      "category": "窝",
+      "rarity": 1,
+      "rarityColor": "D2C5AC",
+      "unlockLevel": 82,
+      "desc": "安哥拉兔的幼崽。放进牧场的窝里饲养，吃牧草慢慢长大，长大后开始产出兔毛。",
+      "product": "兔毛",
+      "price": 16560,
+      "priceUnit": "金券",
+      "assetBase": "60020",
+      "stages": [
+        "ranch_images/60020_1.png",
+        "ranch_images/60020_2.png",
+        "ranch_images/60020_3.png",
+        "ranch_images/60020_4.png"
+      ],
+      "productId": 2060020,
+      "productName": "安哥拉兔",
+      "sort": 1000034
+    },
+    {
+      "id": 70015,
+      "name": "长颈鹿",
+      "category": "棚",
+      "rarity": 1,
+      "rarityColor": "D2C5AC",
+      "unlockLevel": 85,
+      "desc": "长颈鹿的幼崽。放进牧场的棚里饲养，吃牧草慢慢长大，长大后开始产出长颈鹿崽。",
+      "product": "长颈鹿崽",
+      "price": 11040,
+      "priceUnit": "金券",
+      "assetBase": "70015",
+      "stages": [
+        "ranch_images/70015_1.png",
+        "ranch_images/70015_2.png",
+        "ranch_images/70015_3.png",
+        "ranch_images/70015_4.png"
+      ],
+      "productId": 2070015,
+      "productName": "长颈鹿",
+      "sort": 1000035
+    },
+    {
+      "id": 70016,
+      "name": "羚羊",
+      "category": "棚",
+      "rarity": 1,
+      "rarityColor": "D2C5AC",
+      "unlockLevel": 87,
+      "desc": "羚羊的幼崽。放进牧场的棚里饲养，吃牧草慢慢长大，长大后开始产出羚羊崽。",
+      "product": "羚羊崽",
+      "price": 16560,
+      "priceUnit": "金券",
+      "assetBase": "70016",
+      "stages": [
+        "ranch_images/70016_1.png",
+        "ranch_images/70016_2.png",
+        "ranch_images/70016_3.png",
+        "ranch_images/70016_4.png"
+      ],
+      "productId": 2070016,
+      "productName": "羚羊",
+      "sort": 1000036
     }
   ]
 }

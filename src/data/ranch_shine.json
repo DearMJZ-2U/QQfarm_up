@@ -1,0 +1,2441 @@
+{
+  "generatedAt": "2026-12-18T06:53:26.848Z",
+  "source": "数据快照",
+  "note": "牧场·闪耀变异图鉴（mcRes d668e + delayRes 683ca）",
+  "meta": {
+    "proNormal": 10,
+    "proShinyCub": 100,
+    "slotCount": 3,
+    "dropIntervalSec": 14400,
+    "maxUncollected": 2,
+    "cellScore": 4,
+    "cellsPerAnimal": 25,
+    "maxAnimalMutantStack": 4,
+    "gift": {
+      "id": 300001,
+      "name": "闪耀礼包",
+      "desc": "闪耀动物掉落的礼包",
+      "icon": "item_images/03_300001_闪耀礼包.png"
+    },
+    "mutantTypes": "1;2"
+  },
+  "series": [
+    {
+      "id": 1,
+      "name": "黄金",
+      "colors": [
+        "#FFF2B2",
+        "#FFE066",
+        "#FFC929",
+        "#F5A600",
+        "#CC7A00"
+      ],
+      "suffix": "yellow"
+    },
+    {
+      "id": 2,
+      "name": "紫晶",
+      "colors": [
+        "#EBD6FF",
+        "#D2A3FF",
+        "#B46BFF",
+        "#8F33FF",
+        "#6600CC"
+      ],
+      "suffix": "purple"
+    },
+    {
+      "id": 3,
+      "name": "蓝晶",
+      "colors": [
+        "#CCEFFF",
+        "#8CD9FF",
+        "#47C2FF",
+        "#0099F5",
+        "#0066CC"
+      ],
+      "suffix": "blue"
+    },
+    {
+      "id": 4,
+      "name": "白晶",
+      "colors": [
+        "#FFFFFF",
+        "#EEF1F7",
+        "#DCE2EC",
+        "#C0C9D8",
+        "#9AA6BA"
+      ],
+      "suffix": "white"
+    },
+    {
+      "id": 5,
+      "name": "黑晶",
+      "colors": [
+        "#E6E6E6",
+        "#BFBFBF",
+        "#8C8C8C",
+        "#4D4D4D",
+        "#1A1A1A"
+      ],
+      "suffix": "black"
+    }
+  ],
+  "tiers": [
+    {
+      "tier": 1,
+      "name": "微光",
+      "min": 1,
+      "max": 2000,
+      "factors": {
+        "1": 50,
+        "2": 50,
+        "3": 40,
+        "4": 90,
+        "5": 100
+      }
+    },
+    {
+      "tier": 2,
+      "name": "流光",
+      "min": 2001,
+      "max": 4500,
+      "factors": {
+        "1": 100,
+        "2": 100,
+        "3": 80,
+        "4": 180,
+        "5": 200
+      }
+    },
+    {
+      "tier": 3,
+      "name": "耀光",
+      "min": 4501,
+      "max": 7000,
+      "factors": {
+        "1": 200,
+        "2": 200,
+        "3": 160,
+        "4": 360,
+        "5": 400
+      }
+    },
+    {
+      "tier": 4,
+      "name": "璀璨",
+      "min": 7001,
+      "max": 9000,
+      "factors": {
+        "1": 300,
+        "2": 300,
+        "3": 240,
+        "4": 540,
+        "5": 600
+      }
+    },
+    {
+      "tier": 5,
+      "name": "极曜",
+      "min": 9001,
+      "max": 10000,
+      "factors": {
+        "1": 400,
+        "2": 400,
+        "3": 320,
+        "4": 720,
+        "5": 800
+      }
+    }
+  ],
+  "auras": [
+    {
+      "seriesId": 1,
+      "name": "黄金",
+      "attrId": 2001,
+      "attr": "金券收益",
+      "kind": "gain",
+      "values": [
+        100,
+        200,
+        300
+      ],
+      "texts": [
+        "+1%",
+        "+2%",
+        "+3%"
+      ]
+    },
+    {
+      "seriesId": 2,
+      "name": "紫晶",
+      "attrId": 2002,
+      "attr": "经验收益",
+      "kind": "gain",
+      "values": [
+        100,
+        200,
+        300
+      ],
+      "texts": [
+        "+1%",
+        "+2%",
+        "+3%"
+      ]
+    },
+    {
+      "seriesId": 3,
+      "name": "蓝晶",
+      "attrId": 2003,
+      "attr": "全阶段时间",
+      "kind": "reduce",
+      "values": [
+        80,
+        160,
+        240
+      ],
+      "texts": [
+        "-0.8%",
+        "-1.6%",
+        "-2.4%"
+      ]
+    },
+    {
+      "seriesId": 4,
+      "name": "白晶",
+      "attrId": 2004,
+      "attr": "副产品数量",
+      "kind": "gain",
+      "values": [
+        180,
+        360,
+        540
+      ],
+      "texts": [
+        "+1.8%",
+        "+3.6%",
+        "+5.4%"
+      ]
+    },
+    {
+      "seriesId": 5,
+      "name": "黑晶",
+      "attrId": 2005,
+      "attr": "变异触发概率",
+      "kind": "gain",
+      "values": [
+        200,
+        400,
+        600
+      ],
+      "texts": [
+        "+2%",
+        "+4%",
+        "+6%"
+      ]
+    }
+  ],
+  "buffs": [
+    {
+      "level": 1,
+      "attr": "牧场经验加成",
+      "value": 100,
+      "text": "牧场经验产出 +1%"
+    },
+    {
+      "level": 2,
+      "attr": "金券加成",
+      "value": 100,
+      "text": "金券收益 +1%"
+    },
+    {
+      "level": 3,
+      "attr": "产物数量",
+      "value": 200,
+      "text": "产物数量 +2%"
+    },
+    {
+      "level": 4,
+      "attr": "偷取产物翻倍",
+      "value": 200,
+      "text": "有 2% 概率偷取产物翻倍"
+    },
+    {
+      "level": 5,
+      "attr": "节省10%罐头",
+      "value": 100,
+      "text": "有 1% 概率节省 10% 罐头"
+    },
+    {
+      "level": 6,
+      "attr": "牧场经验加成",
+      "value": 200,
+      "text": "牧场经验产出 +2%"
+    },
+    {
+      "level": 7,
+      "attr": "金券加成",
+      "value": 200,
+      "text": "金券收益 +2%"
+    },
+    {
+      "level": 8,
+      "attr": "产物数量",
+      "value": 300,
+      "text": "产物数量 +3%"
+    },
+    {
+      "level": 9,
+      "attr": "偷取产物翻倍",
+      "value": 300,
+      "text": "有 3% 概率偷取产物翻倍"
+    },
+    {
+      "level": 10,
+      "attr": "节省10%罐头",
+      "value": 150,
+      "text": "有 1.5% 概率节省 10% 罐头"
+    },
+    {
+      "level": 11,
+      "attr": "牧场经验加成",
+      "value": 300,
+      "text": "牧场经验产出 +3%"
+    },
+    {
+      "level": 12,
+      "attr": "金券加成",
+      "value": 300,
+      "text": "金券收益 +3%"
+    },
+    {
+      "level": 13,
+      "attr": "产物数量",
+      "value": 400,
+      "text": "产物数量 +4%"
+    },
+    {
+      "level": 14,
+      "attr": "偷取产物翻倍",
+      "value": 400,
+      "text": "有 4% 概率偷取产物翻倍"
+    },
+    {
+      "level": 15,
+      "attr": "节省10%罐头",
+      "value": 200,
+      "text": "有 2% 概率节省 10% 罐头"
+    },
+    {
+      "level": 16,
+      "attr": "牧场经验加成",
+      "value": 400,
+      "text": "牧场经验产出 +4%"
+    },
+    {
+      "level": 17,
+      "attr": "金券加成",
+      "value": 400,
+      "text": "金券收益 +4%"
+    },
+    {
+      "level": 18,
+      "attr": "产物数量",
+      "value": 500,
+      "text": "产物数量 +5%"
+    },
+    {
+      "level": 19,
+      "attr": "偷取产物翻倍",
+      "value": 500,
+      "text": "有 5% 概率偷取产物翻倍"
+    },
+    {
+      "level": 20,
+      "attr": "节省10%罐头",
+      "value": 250,
+      "text": "有 2.5% 概率节省 10% 罐头"
+    },
+    {
+      "level": 21,
+      "attr": "牧场经验加成",
+      "value": 500,
+      "text": "牧场经验产出 +5%"
+    },
+    {
+      "level": 22,
+      "attr": "金券加成",
+      "value": 500,
+      "text": "金券收益 +5%"
+    },
+    {
+      "level": 23,
+      "attr": "产物数量",
+      "value": 600,
+      "text": "产物数量 +6%"
+    },
+    {
+      "level": 24,
+      "attr": "偷取产物翻倍",
+      "value": 600,
+      "text": "有 6% 概率偷取产物翻倍"
+    },
+    {
+      "level": 25,
+      "attr": "节省10%罐头",
+      "value": 300,
+      "text": "有 3% 概率节省 10% 罐头"
+    },
+    {
+      "level": 26,
+      "attr": "牧场经验加成",
+      "value": 600,
+      "text": "牧场经验产出 +6%"
+    },
+    {
+      "level": 27,
+      "attr": "金券加成",
+      "value": 600,
+      "text": "金券收益 +6%"
+    },
+    {
+      "level": 28,
+      "attr": "产物数量",
+      "value": 700,
+      "text": "产物数量 +7%"
+    },
+    {
+      "level": 29,
+      "attr": "偷取产物翻倍",
+      "value": 700,
+      "text": "有 7% 概率偷取产物翻倍"
+    },
+    {
+      "level": 30,
+      "attr": "节省10%罐头",
+      "value": 350,
+      "text": "有 3.5% 概率节省 10% 罐头"
+    }
+  ],
+  "lab": {
+    "facilityId": 8001001,
+    "name": "动物研究所",
+    "desc": "消耗松果等材料研究闪耀幼崽",
+    "unlockLevel": 26,
+    "unlockDesc": "牧场等级到达26级解锁",
+    "size": "2×2",
+    "levels": [
+      {
+        "level": 1,
+        "slots": 1,
+        "reduceBp": 0
+      },
+      {
+        "level": 2,
+        "slots": 1,
+        "reduceBp": 1000
+      },
+      {
+        "level": 3,
+        "slots": 2,
+        "reduceBp": 2000
+      }
+    ],
+    "params": {
+      "freeCount": 3,
+      "buyLimit": 3,
+      "buyPrice": 30,
+      "refreshWeekdays": [
+        1,
+        5
+      ],
+      "useDiamond": true
+    },
+    "rule": "选择一只已解锁的动物，花费松果和金券，就能培育出对应的闪耀幼崽。\n培育出的幼崽会放进仓库。把它带回牧场好好饲养，长大成熟时一定会发生闪耀变异。\n每周一、周五 0 点送上培育次数。前三次用完，还可以用点券继续培育。点券不够时，可以用钻石补上。\n本轮的培育次数全部用完后，等下次刷新就能继续培育啦。"
+  },
+  "research": [
+    {
+      "animalId": 60002,
+      "name": "鸭",
+      "type": "窝",
+      "assetBase": "60002",
+      "conds": "家园等级:3",
+      "homeLevel": 3,
+      "pine": 1000,
+      "coupon": 1080,
+      "payExtra": 1080,
+      "shineCubItem": 67002,
+      "shineCubName": "闪耀鸭幼崽",
+      "shineCubDesc": "闪耀鸭的幼崽。放进牧场的窝里饲养必定发生闪耀，成熟瞬间揭晓颜色。",
+      "shineCubSell": 2000,
+      "rareFactor": {
+        "exp": 18000,
+        "coin": 18000,
+        "cone": 18000
+      },
+      "templateId": 1
+    },
+    {
+      "animalId": 60003,
+      "name": "鹅",
+      "type": "窝",
+      "assetBase": "60003",
+      "conds": "家园等级:9",
+      "homeLevel": 9,
+      "pine": 1000,
+      "coupon": 2712,
+      "payExtra": 2712,
+      "shineCubItem": 67003,
+      "shineCubName": "闪耀鹅幼崽",
+      "shineCubDesc": "闪耀鹅的幼崽。放进牧场的窝里饲养必定发生闪耀，成熟瞬间揭晓颜色。",
+      "shineCubSell": 4000,
+      "rareFactor": {
+        "exp": 36000,
+        "coin": 36000,
+        "cone": 36000
+      },
+      "templateId": 1
+    },
+    {
+      "animalId": 60004,
+      "name": "兔子",
+      "type": "窝",
+      "assetBase": "60004",
+      "conds": "家园等级:11",
+      "homeLevel": 11,
+      "pine": 1000,
+      "coupon": 4068,
+      "payExtra": 4068,
+      "shineCubItem": 67004,
+      "shineCubName": "闪耀兔子幼崽",
+      "shineCubDesc": "闪耀兔子的幼崽。放进牧场的窝里饲养必定发生闪耀，成熟瞬间揭晓颜色。",
+      "shineCubSell": 6000,
+      "rareFactor": {
+        "exp": 54000,
+        "coin": 54000,
+        "cone": 54000
+      },
+      "templateId": 1
+    },
+    {
+      "animalId": 60005,
+      "name": "火鸡",
+      "type": "窝",
+      "assetBase": "60005",
+      "conds": "家园等级:14",
+      "homeLevel": 14,
+      "pine": 1000,
+      "coupon": 5640,
+      "payExtra": 5640,
+      "shineCubItem": 67005,
+      "shineCubName": "闪耀火鸡幼崽",
+      "shineCubDesc": "闪耀火鸡的幼崽。放进牧场的窝里饲养必定发生闪耀，成熟瞬间揭晓颜色。",
+      "shineCubSell": 6000,
+      "rareFactor": {
+        "exp": 60000,
+        "coin": 60000,
+        "cone": 60000
+      },
+      "templateId": 1
+    }
+  ],
+  "cubs": [
+    {
+      "itemId": 67002,
+      "name": "闪耀鸭幼崽",
+      "desc": "闪耀鸭的幼崽。放进牧场的窝里饲养必定发生闪耀，成熟瞬间揭晓颜色。",
+      "sell": 2000,
+      "assetBase": "60002",
+      "animalId": 60002,
+      "animalName": "鸭",
+      "animalType": "窝",
+      "unlockLevel": 3,
+      "dropIntervalSec": 14400,
+      "maxUncollected": 2,
+      "rareFactor": {
+        "exp": 18000,
+        "coin": 18000,
+        "cone": 18000
+      }
+    },
+    {
+      "itemId": 67003,
+      "name": "闪耀鹅幼崽",
+      "desc": "闪耀鹅的幼崽。放进牧场的窝里饲养必定发生闪耀，成熟瞬间揭晓颜色。",
+      "sell": 4000,
+      "assetBase": "60003",
+      "animalId": 60003,
+      "animalName": "鹅",
+      "animalType": "窝",
+      "unlockLevel": 9,
+      "dropIntervalSec": 14400,
+      "maxUncollected": 2,
+      "rareFactor": {
+        "exp": 36000,
+        "coin": 36000,
+        "cone": 36000
+      }
+    },
+    {
+      "itemId": 67004,
+      "name": "闪耀兔子幼崽",
+      "desc": "闪耀兔子的幼崽。放进牧场的窝里饲养必定发生闪耀，成熟瞬间揭晓颜色。",
+      "sell": 6000,
+      "assetBase": "60004",
+      "animalId": 60004,
+      "animalName": "兔子",
+      "animalType": "窝",
+      "unlockLevel": 11,
+      "dropIntervalSec": 14400,
+      "maxUncollected": 2,
+      "rareFactor": {
+        "exp": 54000,
+        "coin": 54000,
+        "cone": 54000
+      }
+    },
+    {
+      "itemId": 67005,
+      "name": "闪耀火鸡幼崽",
+      "desc": "闪耀火鸡的幼崽。放进牧场的窝里饲养必定发生闪耀，成熟瞬间揭晓颜色。",
+      "sell": 6000,
+      "assetBase": "60005",
+      "animalId": 60005,
+      "animalName": "火鸡",
+      "animalType": "窝",
+      "unlockLevel": 14,
+      "dropIntervalSec": 14400,
+      "maxUncollected": 2,
+      "rareFactor": {
+        "exp": 60000,
+        "coin": 60000,
+        "cone": 60000
+      }
+    }
+  ],
+  "efficiency": [
+    {
+      "templateId": 1,
+      "levels": [
+        {
+          "level": 1,
+          "productExp": 240,
+          "byproductExp": 120,
+          "productCoinPrice": 1440,
+          "byproductCoinPrice": 1080,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 4800
+        },
+        {
+          "level": 2,
+          "productExp": 240,
+          "byproductExp": 120,
+          "productCoinPrice": 1440,
+          "byproductCoinPrice": 1080,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 4800
+        },
+        {
+          "level": 3,
+          "productExp": 240,
+          "byproductExp": 120,
+          "productCoinPrice": 1440,
+          "byproductCoinPrice": 1080,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 4800
+        },
+        {
+          "level": 4,
+          "productExp": 240,
+          "byproductExp": 120,
+          "productCoinPrice": 1440,
+          "byproductCoinPrice": 1080,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 4800
+        },
+        {
+          "level": 5,
+          "productExp": 240,
+          "byproductExp": 120,
+          "productCoinPrice": 1440,
+          "byproductCoinPrice": 1080,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 4800
+        },
+        {
+          "level": 6,
+          "productExp": 240,
+          "byproductExp": 120,
+          "productCoinPrice": 1440,
+          "byproductCoinPrice": 1080,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 4800
+        },
+        {
+          "level": 7,
+          "productExp": 240,
+          "byproductExp": 120,
+          "productCoinPrice": 1440,
+          "byproductCoinPrice": 1080,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 4800
+        },
+        {
+          "level": 8,
+          "productExp": 240,
+          "byproductExp": 120,
+          "productCoinPrice": 1440,
+          "byproductCoinPrice": 1080,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 4800
+        },
+        {
+          "level": 9,
+          "productExp": 280,
+          "byproductExp": 140,
+          "productCoinPrice": 1808,
+          "byproductCoinPrice": 1356,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 4800
+        },
+        {
+          "level": 10,
+          "productExp": 280,
+          "byproductExp": 140,
+          "productCoinPrice": 1808,
+          "byproductCoinPrice": 1356,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 4800
+        },
+        {
+          "level": 11,
+          "productExp": 280,
+          "byproductExp": 140,
+          "productCoinPrice": 1808,
+          "byproductCoinPrice": 1356,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 4800
+        },
+        {
+          "level": 12,
+          "productExp": 280,
+          "byproductExp": 140,
+          "productCoinPrice": 1808,
+          "byproductCoinPrice": 1356,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 4800
+        },
+        {
+          "level": 13,
+          "productExp": 280,
+          "byproductExp": 140,
+          "productCoinPrice": 1808,
+          "byproductCoinPrice": 1356,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 4800
+        },
+        {
+          "level": 14,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 15,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 16,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 17,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 18,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 19,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 20,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 21,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 22,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 23,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 24,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 25,
+          "productExp": 400,
+          "byproductExp": 200,
+          "productCoinPrice": 2816,
+          "byproductCoinPrice": 2112,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2880
+        },
+        {
+          "level": 26,
+          "productExp": 400,
+          "byproductExp": 200,
+          "productCoinPrice": 2816,
+          "byproductCoinPrice": 2112,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2880
+        },
+        {
+          "level": 27,
+          "productExp": 400,
+          "byproductExp": 200,
+          "productCoinPrice": 2816,
+          "byproductCoinPrice": 2112,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2880
+        },
+        {
+          "level": 28,
+          "productExp": 400,
+          "byproductExp": 200,
+          "productCoinPrice": 2816,
+          "byproductCoinPrice": 2112,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2880
+        },
+        {
+          "level": 29,
+          "productExp": 400,
+          "byproductExp": 200,
+          "productCoinPrice": 2816,
+          "byproductCoinPrice": 2112,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2880
+        },
+        {
+          "level": 30,
+          "productExp": 400,
+          "byproductExp": 200,
+          "productCoinPrice": 2816,
+          "byproductCoinPrice": 2112,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2880
+        },
+        {
+          "level": 31,
+          "productExp": 400,
+          "byproductExp": 200,
+          "productCoinPrice": 2816,
+          "byproductCoinPrice": 2112,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2880
+        },
+        {
+          "level": 32,
+          "productExp": 400,
+          "byproductExp": 200,
+          "productCoinPrice": 2816,
+          "byproductCoinPrice": 2112,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2880
+        },
+        {
+          "level": 33,
+          "productExp": 480,
+          "byproductExp": 240,
+          "productCoinPrice": 3520,
+          "byproductCoinPrice": 2640,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2057
+        },
+        {
+          "level": 34,
+          "productExp": 480,
+          "byproductExp": 240,
+          "productCoinPrice": 3520,
+          "byproductCoinPrice": 2640,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2057
+        },
+        {
+          "level": 35,
+          "productExp": 480,
+          "byproductExp": 240,
+          "productCoinPrice": 3520,
+          "byproductCoinPrice": 2640,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2057
+        },
+        {
+          "level": 36,
+          "productExp": 480,
+          "byproductExp": 240,
+          "productCoinPrice": 3520,
+          "byproductCoinPrice": 2640,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2057
+        },
+        {
+          "level": 37,
+          "productExp": 480,
+          "byproductExp": 240,
+          "productCoinPrice": 3520,
+          "byproductCoinPrice": 2640,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2057
+        },
+        {
+          "level": 38,
+          "productExp": 480,
+          "byproductExp": 240,
+          "productCoinPrice": 3520,
+          "byproductCoinPrice": 2640,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2057
+        },
+        {
+          "level": 39,
+          "productExp": 480,
+          "byproductExp": 240,
+          "productCoinPrice": 3520,
+          "byproductCoinPrice": 2640,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2057
+        },
+        {
+          "level": 40,
+          "productExp": 480,
+          "byproductExp": 240,
+          "productCoinPrice": 3520,
+          "byproductCoinPrice": 2640,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2057
+        },
+        {
+          "level": 41,
+          "productExp": 520,
+          "byproductExp": 260,
+          "productCoinPrice": 4224,
+          "byproductCoinPrice": 3168,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1800
+        },
+        {
+          "level": 42,
+          "productExp": 520,
+          "byproductExp": 260,
+          "productCoinPrice": 4224,
+          "byproductCoinPrice": 3168,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1800
+        },
+        {
+          "level": 43,
+          "productExp": 520,
+          "byproductExp": 260,
+          "productCoinPrice": 4224,
+          "byproductCoinPrice": 3168,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1800
+        },
+        {
+          "level": 44,
+          "productExp": 520,
+          "byproductExp": 260,
+          "productCoinPrice": 4224,
+          "byproductCoinPrice": 3168,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1800
+        },
+        {
+          "level": 45,
+          "productExp": 520,
+          "byproductExp": 260,
+          "productCoinPrice": 4224,
+          "byproductCoinPrice": 3168,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1800
+        },
+        {
+          "level": 46,
+          "productExp": 520,
+          "byproductExp": 260,
+          "productCoinPrice": 4224,
+          "byproductCoinPrice": 3168,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1800
+        },
+        {
+          "level": 47,
+          "productExp": 520,
+          "byproductExp": 260,
+          "productCoinPrice": 4224,
+          "byproductCoinPrice": 3168,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1800
+        },
+        {
+          "level": 48,
+          "productExp": 520,
+          "byproductExp": 260,
+          "productCoinPrice": 4224,
+          "byproductCoinPrice": 3168,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1800
+        },
+        {
+          "level": 49,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 50,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 51,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 52,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 53,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 54,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 55,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 56,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 57,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 58,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 59,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 60,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 61,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 62,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 63,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 64,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 65,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 66,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 67,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 68,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 69,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 70,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 71,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 72,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 73,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 74,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 75,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 76,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 77,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 78,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 79,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        },
+        {
+          "level": 80,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        },
+        {
+          "level": 81,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        },
+        {
+          "level": 82,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        },
+        {
+          "level": 83,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        },
+        {
+          "level": 84,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        },
+        {
+          "level": 85,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        },
+        {
+          "level": 86,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        },
+        {
+          "level": 87,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        },
+        {
+          "level": 88,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        },
+        {
+          "level": 89,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        },
+        {
+          "level": 90,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        }
+      ]
+    },
+    {
+      "templateId": 2,
+      "levels": [
+        {
+          "level": 1,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 2,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 3,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 4,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 5,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 6,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 7,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 8,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 9,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 10,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 11,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 12,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 13,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 14,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 15,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 16,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 17,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 18,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 19,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 20,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 21,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 22,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 23,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 24,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 25,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 26,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 27,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 28,
+          "productExp": 340,
+          "byproductExp": 170,
+          "productCoinPrice": 2256,
+          "byproductCoinPrice": 1692,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 3600
+        },
+        {
+          "level": 29,
+          "productExp": 400,
+          "byproductExp": 200,
+          "productCoinPrice": 2816,
+          "byproductCoinPrice": 2112,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2880
+        },
+        {
+          "level": 30,
+          "productExp": 400,
+          "byproductExp": 200,
+          "productCoinPrice": 2816,
+          "byproductCoinPrice": 2112,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2880
+        },
+        {
+          "level": 31,
+          "productExp": 400,
+          "byproductExp": 200,
+          "productCoinPrice": 2816,
+          "byproductCoinPrice": 2112,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2880
+        },
+        {
+          "level": 32,
+          "productExp": 400,
+          "byproductExp": 200,
+          "productCoinPrice": 2816,
+          "byproductCoinPrice": 2112,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2880
+        },
+        {
+          "level": 33,
+          "productExp": 400,
+          "byproductExp": 200,
+          "productCoinPrice": 2816,
+          "byproductCoinPrice": 2112,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2880
+        },
+        {
+          "level": 34,
+          "productExp": 400,
+          "byproductExp": 200,
+          "productCoinPrice": 2816,
+          "byproductCoinPrice": 2112,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2880
+        },
+        {
+          "level": 35,
+          "productExp": 400,
+          "byproductExp": 200,
+          "productCoinPrice": 2816,
+          "byproductCoinPrice": 2112,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2880
+        },
+        {
+          "level": 36,
+          "productExp": 400,
+          "byproductExp": 200,
+          "productCoinPrice": 2816,
+          "byproductCoinPrice": 2112,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2880
+        },
+        {
+          "level": 37,
+          "productExp": 480,
+          "byproductExp": 240,
+          "productCoinPrice": 3520,
+          "byproductCoinPrice": 2640,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2057
+        },
+        {
+          "level": 38,
+          "productExp": 480,
+          "byproductExp": 240,
+          "productCoinPrice": 3520,
+          "byproductCoinPrice": 2640,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2057
+        },
+        {
+          "level": 39,
+          "productExp": 480,
+          "byproductExp": 240,
+          "productCoinPrice": 3520,
+          "byproductCoinPrice": 2640,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2057
+        },
+        {
+          "level": 40,
+          "productExp": 480,
+          "byproductExp": 240,
+          "productCoinPrice": 3520,
+          "byproductCoinPrice": 2640,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2057
+        },
+        {
+          "level": 41,
+          "productExp": 480,
+          "byproductExp": 240,
+          "productCoinPrice": 3520,
+          "byproductCoinPrice": 2640,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2057
+        },
+        {
+          "level": 42,
+          "productExp": 480,
+          "byproductExp": 240,
+          "productCoinPrice": 3520,
+          "byproductCoinPrice": 2640,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2057
+        },
+        {
+          "level": 43,
+          "productExp": 480,
+          "byproductExp": 240,
+          "productCoinPrice": 3520,
+          "byproductCoinPrice": 2640,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2057
+        },
+        {
+          "level": 44,
+          "productExp": 480,
+          "byproductExp": 240,
+          "productCoinPrice": 3520,
+          "byproductCoinPrice": 2640,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 2057
+        },
+        {
+          "level": 45,
+          "productExp": 520,
+          "byproductExp": 260,
+          "productCoinPrice": 4224,
+          "byproductCoinPrice": 3168,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1800
+        },
+        {
+          "level": 46,
+          "productExp": 520,
+          "byproductExp": 260,
+          "productCoinPrice": 4224,
+          "byproductCoinPrice": 3168,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1800
+        },
+        {
+          "level": 47,
+          "productExp": 520,
+          "byproductExp": 260,
+          "productCoinPrice": 4224,
+          "byproductCoinPrice": 3168,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1800
+        },
+        {
+          "level": 48,
+          "productExp": 520,
+          "byproductExp": 260,
+          "productCoinPrice": 4224,
+          "byproductCoinPrice": 3168,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1800
+        },
+        {
+          "level": 49,
+          "productExp": 520,
+          "byproductExp": 260,
+          "productCoinPrice": 4224,
+          "byproductCoinPrice": 3168,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1800
+        },
+        {
+          "level": 50,
+          "productExp": 520,
+          "byproductExp": 260,
+          "productCoinPrice": 4224,
+          "byproductCoinPrice": 3168,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1800
+        },
+        {
+          "level": 51,
+          "productExp": 520,
+          "byproductExp": 260,
+          "productCoinPrice": 4224,
+          "byproductCoinPrice": 3168,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1800
+        },
+        {
+          "level": 52,
+          "productExp": 520,
+          "byproductExp": 260,
+          "productCoinPrice": 4224,
+          "byproductCoinPrice": 3168,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1800
+        },
+        {
+          "level": 53,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 54,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 55,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 56,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 57,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 58,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 59,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 60,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 61,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 62,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 63,
+          "productExp": 580,
+          "byproductExp": 290,
+          "productCoinPrice": 5072,
+          "byproductCoinPrice": 3804,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1440
+        },
+        {
+          "level": 64,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 65,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 66,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 67,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 68,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 69,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 70,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 71,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 72,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 73,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 74,
+          "productExp": 640,
+          "byproductExp": 320,
+          "productCoinPrice": 6080,
+          "byproductCoinPrice": 4560,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1200
+        },
+        {
+          "level": 75,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 76,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 77,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 78,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 79,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 80,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 81,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 82,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 83,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 84,
+          "productExp": 760,
+          "byproductExp": 380,
+          "productCoinPrice": 6688,
+          "byproductCoinPrice": 5016,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 1107
+        },
+        {
+          "level": 85,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        },
+        {
+          "level": 86,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        },
+        {
+          "level": 87,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        },
+        {
+          "level": 88,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        },
+        {
+          "level": 89,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        },
+        {
+          "level": 90,
+          "productExp": 920,
+          "byproductExp": 460,
+          "productCoinPrice": 7360,
+          "byproductCoinPrice": 5520,
+          "productConePrice": 20,
+          "byproductConePrice": 15,
+          "grassSecPerItem": 960
+        }
+      ]
+    }
+  ],
+  "rules": [
+    "牧场动物有两种变异：一种是巨大化，动物越长越大，长成远超同类的庞然大物，产出专属产物；另一种是闪耀，动物换上一身稀有配色，收获后成为闪耀动物，可以摆进牧场展示。两种变异的概率都能在【变异宝典-概率展示】中查看。",
+    "动物在饲养过程中，就有可能发生巨大化变异。变异的动物会越长越大，长大后产出和普通动物完全不同的专属产物。",
+    "好友来你的牧场做客时，可以照料你的动物。照料有几率让它直接变异成巨大化，照料的好友也会获得一只这种动物的巨大化幼崽作为谢礼。不过每个好友对同一只动物只能照料一次，每只动物一生能被照料的次数也有限，不论是否触发变异都会消耗次数，请把照料的机会留给最有缘的动物吧。",
+    "巨大化幼崽带进牧场后必定养出巨大化动物，不用担心落空。这种幼崽只能通过照料好友获得，快去好友家串门吧！",
+    "巨大化动物最终的体重是随机的，从轻到重分为匀称、超重、极重、巨无霸四档。养出巨大动物会收录进【巨大图鉴】，积累图鉴评分还能领取丰厚奖励。",
+    "闪耀变异来自动物培育所。培育结算出现时，会带回一只闪耀幼崽；它带着闪耀资格入栏，到成熟的那一刻才知道真正的颜色。",
+    "闪耀成什么样，由色系与成色两层结果叠加而成。色系分为黄金、紫晶、蓝晶、白晶、黑晶五种；成色决定同一色系里的浓淡明暗，由浅到深分为微光、流光、耀光、璀璨、极曜五档。",
+    "成熟收获进仓库后，可以在牧场底部的【装扮】面板里把它放置到场景。",
+    "放置中的闪耀动物会在牧场里散步，每隔一段时间在身旁掉落资源供你拾取，同时按色系为全牧场提供一条光环：黄金加金券收益、紫晶加经验收益、蓝晶缩短全阶段时间、白晶增加副产品数量、黑晶提升变异触发概率。同一色系在场的只数越多，光环档位越高；牧场能同时放置的数量有限。",
+    "闪耀动物可以随时收回仓库，也可以直接出售。它的色系与成色会被【闪耀图鉴】永久记录，按每个色系达到过的最高档位计分，与巨大图鉴共用同一份变异总评分与奖励。",
+    "两种变异相互独立，同一只动物可以同时具备巨大化与闪耀，养成一只又大又闪的动物，是牧场里最招眼的存在。"
+  ]
+}

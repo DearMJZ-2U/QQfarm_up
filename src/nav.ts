@@ -42,9 +42,8 @@ export const ATLAS_TABS: NavItem[] = [
   { id: 'mutation', label: '变异', icon: Dna },
 ];
 
-/** 工具的 3 个子页。label 要短（手机上一行放得下），全称放 longLabel */
+/** 工具的 2 个子页。label 要短（手机上一行放得下），全称放 longLabel */
 export const TOOLS_TABS: NavItem[] = [
-  { id: 'ranch', label: '牧场', longLabel: '牧场全览', icon: PawPrint },
   { id: 'level', label: '等级', longLabel: '等级查询', icon: ChartColumn },
   { id: 'land', label: '土地', longLabel: '土地升级所需', icon: Layers },
 ];
@@ -55,7 +54,7 @@ export const DEFAULT_SUB: Record<TabId, string> = {
   calc: '',
   atlas: 'crops',
   items: '05',
-  tools: 'ranch',
+  tools: 'level',
 };
 
 export const TAB_TITLE: Record<TabId, string> = {

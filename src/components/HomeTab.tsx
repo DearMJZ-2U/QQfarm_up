@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   Zap, ArrowRight, Trophy, Clock, TrendingUp, Star, ShoppingBag,
-  Wheat, PawPrint, Sparkles,
+  Wheat, PawPrint,
 } from 'lucide-react';
 
 import seedsData from '../data/seeds.json';
@@ -10,7 +10,6 @@ import itemsData from '../data/items.json';
 import mutationData from '../data/mutation_atlas.json';
 import landsData from '../data/lands_atlas.json';
 import costumeData from '../data/costume_atlas.json';
-import ranchData from '../data/ranch_atlas.json';
 import ranchCalcData from '../data/ranch_calc.json';
 import collectionData from '../data/collection_atlas.json';
 
@@ -20,17 +19,11 @@ import {
   RemoteImage, goldenAtlasImageUrls, publicUrl, expPerHarvest,
 } from './shared';
 import {
-  Card, Chip, FitImage, Icon, RowCard, SectionHeader, SegmentedTabs, Tile, AnimatedNumber,
+  Card, Chip, Icon, RowCard, SectionHeader, SegmentedTabs, Tile, AnimatedNumber,
 } from './ui';
 import { ATLAS_TABS } from '../nav';
 import { DATA_VERSION } from '../dataVersion';
-import { ATLAS_TILE_IMAGES, FEATURE_IMAGES } from '../homeImages';
-
-// 牧场「可养动物」= 牧场配置里的窝/棚主体（60001-60016、70001-70012）；
-// 65001+/75001+ 是「巨大化幼崽」道具条目，只进图鉴不算可养种类。
-const husbandryAnimals = ((((ranchData as any)?.animals) || []) as Array<{ id: number }>)
-  .filter((a) => a.id < 65000 || (a.id >= 70001 && a.id < 75000));
-const husbandryCount = husbandryAnimals.length || 28;
+import { ATLAS_TILE_IMAGES } from '../homeImages';
 
 // 占位/无意义条目：与 ItemsTab 保持一致，否则首页总数会和道具页对不上
 const HIDDEN_ITEM_IDS = new Set([2101, 2102, 2103]);
@@ -232,29 +225,6 @@ export default function HomeTab({ onNavigate }: Props) {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* 本期内容 */}
-      <section>
-        <SectionHeader title="本期内容" icon={Sparkles} />
-        <div className="grid gap-2">
-          <RowCard onClick={() => onNavigate('more_ranch')} chevron tone="success">
-            <div className="flex items-center gap-3">
-              <span className="w-12 h-12 shrink-0 rounded-[10px] grid place-items-center bg-[var(--surface)] border border-[var(--border)] overflow-hidden">
-                <FitImage src={publicUrl(FEATURE_IMAGES.ranch.src)} alt="牧场全览" fill={0.92} />
-              </span>
-              <div className="min-w-0">
-                <div className="flex items-center gap-1.5">
-                  <span className="text-[13px] font-semibold truncate">牧场全览图</span>
-                  <Chip tone="neutral" size="xs">{husbandryCount} 种</Chip>
-                </div>
-                <div className="text-[11px] text-[var(--text-tertiary)] truncate">
-                  幼崽到整只 · 收益排行 · 建筑成本
-                </div>
-              </div>
-            </div>
-          </RowCard>
         </div>
       </section>
 

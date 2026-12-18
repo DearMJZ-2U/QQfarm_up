@@ -4,10 +4,9 @@ import costumeAtlas from './data/costume_atlas.json';
 import collectionAtlas from './data/collection_atlas.json';
 import landsAtlas from './data/lands_atlas.json';
 import mutationAtlas from './data/mutation_atlas.json';
-import ranchAtlas from './data/ranch_atlas.json';
 
 /**
- * 首页配图（本期内容 + 图鉴磁贴）。
+ * 首页配图（图鉴磁贴）。
  *
  * 原则：**能从数据推出来就推，推不出来才用兜底图**。
  * 这样同步新数据后，首页会自动跟着变成最新内容，不需要手改代码；
@@ -105,18 +104,6 @@ function resolveMutation(): HomeImage | undefined {
   return undefined;
 }
 
-/* ── 7. 本期内容：牧场（解锁等级最高的可养动物，取成熟形态图） ── */
-function resolveRanch(): HomeImage | undefined {
-  const animals = ((ranchAtlas as any).animals || []).filter(
-    (a: any) => a.id < 65000 || (a.id >= 70001 && a.id < 75000),
-  );
-  if (!animals.length) return undefined;
-  const top = [...animals].sort((a: any, b: any) => (b.unlockLevel || 0) - (a.unlockLevel || 0))[0];
-  const stages: string[] = top.stages || [];
-  if (!stages.length) return undefined;
-  return { src: stages[stages.length - 1] };
-}
-
 /* ══════════════ 导出 ══════════════ */
 
 /** 图鉴磁贴配图（key 与 ATLAS_TABS 的 id 对应） */
@@ -128,9 +115,4 @@ export const ATLAS_TILE_IMAGES: Record<string, HomeImage> = {
   pedestal: pick('pedestal', resolvePedestal(), { src: 'item_images/34_610100_默认.png' }),
   lands: pick('lands', resolveLand(), { src: 'land_images/land_valid5.png' }),
   mutation: pick('mutation', resolveMutation(), { src: 'item_images/mutant_butterfly.png' }),
-};
-
-/** 本期内容卡片 */
-export const FEATURE_IMAGES = {
-  ranch: pick('ranch', resolveRanch(), { src: 'ranch_images/60012_4.png' }),
 };

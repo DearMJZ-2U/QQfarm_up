@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-11-23T03:57:42.534Z",
+ "generatedAt": "2026-12-18T06:53:26.677Z",
  "source": "数据快照",
  "levels": [
   [
@@ -261,6 +261,106 @@
   [
    65,
    5222000
+  ],
+  [
+   66,
+   5514700
+  ],
+  [
+   67,
+   5815400
+  ],
+  [
+   68,
+   6117100
+  ],
+  [
+   69,
+   6419800
+  ],
+  [
+   70,
+   6723500
+  ],
+  [
+   71,
+   7028200
+  ],
+  [
+   72,
+   7334000
+  ],
+  [
+   73,
+   7640800
+  ],
+  [
+   74,
+   7948600
+  ],
+  [
+   75,
+   8257500
+  ],
+  [
+   76,
+   8567500
+  ],
+  [
+   77,
+   8878500
+  ],
+  [
+   78,
+   9190600
+  ],
+  [
+   79,
+   9503800
+  ],
+  [
+   80,
+   9818100
+  ],
+  [
+   81,
+   10133500
+  ],
+  [
+   82,
+   10450000
+  ],
+  [
+   83,
+   10767600
+  ],
+  [
+   84,
+   11086400
+  ],
+  [
+   85,
+   11406300
+  ],
+  [
+   86,
+   11727300
+  ],
+  [
+   87,
+   12049500
+  ],
+  [
+   88,
+   12372900
+  ],
+  [
+   89,
+   12697400
+  ],
+  [
+   90,
+   13023100
   ]
  ],
  "animals": [
@@ -745,6 +845,326 @@
    ]
   },
   {
+   "id": 60013,
+   "name": "豪猪",
+   "type": "窝",
+   "unlockLevel": 49,
+   "infantSec": 14400,
+   "growSec": 14400,
+   "matureSec": 28800,
+   "roundSec": 28800,
+   "dropSec": 1,
+   "maxCount": 2,
+   "grassSec": 1440,
+   "produceExp": 1740,
+   "harvestExp": 3480,
+   "main": {
+    "id": 2060013,
+    "name": "豪猪",
+    "price": 30432,
+    "count": 1
+   },
+   "by": {
+    "id": 1060013,
+    "name": "豪猪崽",
+    "price": 760,
+    "count": 30
+   },
+   "cub": {
+    "id": 60013,
+    "name": "豪猪",
+    "price": 15216,
+    "currency": 1007
+   },
+   "image": "ranch_images/60013_4.png",
+   "images": [
+    "ranch_images/60013_1.png",
+    "ranch_images/60013_2.png",
+    "ranch_images/60013_3.png",
+    "ranch_images/60013_4.png"
+   ]
+  },
+  {
+   "id": 60014,
+   "name": "龙猫",
+   "type": "窝",
+   "unlockLevel": 51,
+   "infantSec": 21600,
+   "growSec": 21600,
+   "matureSec": 43200,
+   "roundSec": 43200,
+   "dropSec": 1,
+   "maxCount": 2,
+   "grassSec": 1440,
+   "produceExp": 2610,
+   "harvestExp": 5220,
+   "main": {
+    "id": 2060014,
+    "name": "龙猫",
+    "price": 45648,
+    "count": 1
+   },
+   "by": {
+    "id": 1060014,
+    "name": "龙猫崽",
+    "price": 1141,
+    "count": 30
+   },
+   "cub": {
+    "id": 60014,
+    "name": "龙猫",
+    "price": 22824,
+    "currency": 1007
+   },
+   "image": "ranch_images/60014_4.png",
+   "images": [
+    "ranch_images/60014_1.png",
+    "ranch_images/60014_2.png",
+    "ranch_images/60014_3.png",
+    "ranch_images/60014_4.png"
+   ]
+  },
+  {
+   "id": 60015,
+   "name": "孔雀",
+   "type": "窝",
+   "unlockLevel": 58,
+   "infantSec": 14400,
+   "growSec": 14400,
+   "matureSec": 28800,
+   "roundSec": 28800,
+   "dropSec": 1,
+   "maxCount": 2,
+   "grassSec": 1200,
+   "produceExp": 1920,
+   "harvestExp": 3840,
+   "main": {
+    "id": 2060015,
+    "name": "孔雀",
+    "price": 36480,
+    "count": 1
+   },
+   "by": {
+    "id": 1060015,
+    "name": "孔雀毛",
+    "price": 912,
+    "count": 30
+   },
+   "cub": {
+    "id": 60015,
+    "name": "孔雀",
+    "price": 18240,
+    "currency": 1007
+   },
+   "image": "ranch_images/60015_4.png",
+   "images": [
+    "ranch_images/60015_1.png",
+    "ranch_images/60015_2.png",
+    "ranch_images/60015_3.png",
+    "ranch_images/60015_4.png"
+   ]
+  },
+  {
+   "id": 60016,
+   "name": "貂",
+   "type": "窝",
+   "unlockLevel": 61,
+   "infantSec": 21600,
+   "growSec": 21600,
+   "matureSec": 43200,
+   "roundSec": 43200,
+   "dropSec": 1,
+   "maxCount": 2,
+   "grassSec": 1200,
+   "produceExp": 2880,
+   "harvestExp": 5760,
+   "main": {
+    "id": 2060016,
+    "name": "貂",
+    "price": 54720,
+    "count": 1
+   },
+   "by": {
+    "id": 1060016,
+    "name": "貂崽",
+    "price": 1368,
+    "count": 30
+   },
+   "cub": {
+    "id": 60016,
+    "name": "貂",
+    "price": 27360,
+    "currency": 1007
+   },
+   "image": "ranch_images/60016_4.png",
+   "images": [
+    "ranch_images/60016_1.png",
+    "ranch_images/60016_2.png",
+    "ranch_images/60016_3.png",
+    "ranch_images/60016_4.png"
+   ]
+  },
+  {
+   "id": 60017,
+   "name": "小熊猫",
+   "type": "窝",
+   "unlockLevel": 69,
+   "infantSec": 14400,
+   "growSec": 14400,
+   "matureSec": 28800,
+   "roundSec": 28800,
+   "dropSec": 1,
+   "maxCount": 2,
+   "grassSec": 1107,
+   "produceExp": 2280,
+   "harvestExp": 4560,
+   "main": {
+    "id": 2060017,
+    "name": "小熊猫",
+    "price": 40128,
+    "count": 1
+   },
+   "by": {
+    "id": 1060017,
+    "name": "小熊猫崽",
+    "price": 1003,
+    "count": 30
+   },
+   "cub": {
+    "id": 60017,
+    "name": "小熊猫",
+    "price": 20064,
+    "currency": 1007
+   },
+   "image": "ranch_images/60017_4.png",
+   "images": [
+    "ranch_images/60017_1.png",
+    "ranch_images/60017_2.png",
+    "ranch_images/60017_3.png",
+    "ranch_images/60017_4.png"
+   ]
+  },
+  {
+   "id": 60018,
+   "name": "穿山甲",
+   "type": "窝",
+   "unlockLevel": 72,
+   "infantSec": 21600,
+   "growSec": 21600,
+   "matureSec": 43200,
+   "roundSec": 43200,
+   "dropSec": 1,
+   "maxCount": 2,
+   "grassSec": 1107,
+   "produceExp": 3420,
+   "harvestExp": 6840,
+   "main": {
+    "id": 2060018,
+    "name": "穿山甲",
+    "price": 60192,
+    "count": 1
+   },
+   "by": {
+    "id": 1060018,
+    "name": "穿山甲崽",
+    "price": 1504,
+    "count": 30
+   },
+   "cub": {
+    "id": 60018,
+    "name": "穿山甲",
+    "price": 30096,
+    "currency": 1007
+   },
+   "image": "ranch_images/60018_4.png",
+   "images": [
+    "ranch_images/60018_1.png",
+    "ranch_images/60018_2.png",
+    "ranch_images/60018_3.png",
+    "ranch_images/60018_4.png"
+   ]
+  },
+  {
+   "id": 60019,
+   "name": "雉鸡",
+   "type": "窝",
+   "unlockLevel": 79,
+   "infantSec": 14400,
+   "growSec": 14400,
+   "matureSec": 28800,
+   "roundSec": 28800,
+   "dropSec": 1,
+   "maxCount": 2,
+   "grassSec": 960,
+   "produceExp": 2760,
+   "harvestExp": 5520,
+   "main": {
+    "id": 2060019,
+    "name": "雉鸡",
+    "price": 44160,
+    "count": 1
+   },
+   "by": {
+    "id": 1060019,
+    "name": "雉鸡蛋",
+    "price": 1104,
+    "count": 30
+   },
+   "cub": {
+    "id": 60019,
+    "name": "雉鸡",
+    "price": 22080,
+    "currency": 1007
+   },
+   "image": "ranch_images/60019_4.png",
+   "images": [
+    "ranch_images/60019_1.png",
+    "ranch_images/60019_2.png",
+    "ranch_images/60019_3.png",
+    "ranch_images/60019_4.png"
+   ]
+  },
+  {
+   "id": 60020,
+   "name": "安哥拉兔",
+   "type": "窝",
+   "unlockLevel": 82,
+   "infantSec": 21600,
+   "growSec": 21600,
+   "matureSec": 43200,
+   "roundSec": 43200,
+   "dropSec": 1,
+   "maxCount": 2,
+   "grassSec": 960,
+   "produceExp": 4140,
+   "harvestExp": 8280,
+   "main": {
+    "id": 2060020,
+    "name": "安哥拉兔",
+    "price": 66240,
+    "count": 1
+   },
+   "by": {
+    "id": 1060020,
+    "name": "兔毛",
+    "price": 1656,
+    "count": 30
+   },
+   "cub": {
+    "id": 60020,
+    "name": "安哥拉兔",
+    "price": 33120,
+    "currency": 1007
+   },
+   "image": "ranch_images/60020_4.png",
+   "images": [
+    "ranch_images/60020_1.png",
+    "ranch_images/60020_2.png",
+    "ranch_images/60020_3.png",
+    "ranch_images/60020_4.png"
+   ]
+  },
+  {
    "id": 70001,
    "name": "羊",
    "type": "棚",
@@ -1225,163 +1645,163 @@
    ]
   },
   {
-   "id": 60013,
-   "name": "豪猪",
-   "type": "窝",
-   "unlockLevel": 49,
+   "id": 70013,
+   "name": "袋鼠",
+   "type": "棚",
+   "unlockLevel": 75,
    "infantSec": 14400,
    "growSec": 14400,
    "matureSec": 28800,
    "roundSec": 28800,
    "dropSec": 1,
    "maxCount": 2,
-   "grassSec": 1440,
-   "produceExp": 1740,
-   "harvestExp": 3480,
+   "grassSec": 1107,
+   "produceExp": 2280,
+   "harvestExp": 4560,
    "main": {
-    "id": 2060013,
-    "name": "豪猪",
-    "price": 30432,
+    "id": 2070013,
+    "name": "袋鼠",
+    "price": 40128,
     "count": 1
    },
    "by": {
-    "id": 1060013,
-    "name": "豪猪崽",
-    "price": 760,
+    "id": 1070013,
+    "name": "小袋鼠",
+    "price": 1003,
     "count": 30
    },
    "cub": {
-    "id": 60013,
-    "name": "豪猪",
-    "price": 15216,
+    "id": 70013,
+    "name": "袋鼠",
+    "price": 20064,
     "currency": 1007
    },
-   "image": "ranch_images/60013_4.png",
+   "image": "ranch_images/70013_4.png",
    "images": [
-    "ranch_images/60013_1.png",
-    "ranch_images/60013_2.png",
-    "ranch_images/60013_3.png",
-    "ranch_images/60013_4.png"
+    "ranch_images/70013_1.png",
+    "ranch_images/70013_2.png",
+    "ranch_images/70013_3.png",
+    "ranch_images/70013_4.png"
    ]
   },
   {
-   "id": 60014,
-   "name": "龙猫",
-   "type": "窝",
-   "unlockLevel": 51,
+   "id": 70014,
+   "name": "猴子",
+   "type": "棚",
+   "unlockLevel": 77,
    "infantSec": 21600,
    "growSec": 21600,
    "matureSec": 43200,
    "roundSec": 43200,
    "dropSec": 1,
    "maxCount": 2,
-   "grassSec": 1440,
-   "produceExp": 2610,
-   "harvestExp": 5220,
+   "grassSec": 1107,
+   "produceExp": 3420,
+   "harvestExp": 6840,
    "main": {
-    "id": 2060014,
-    "name": "龙猫",
-    "price": 45648,
+    "id": 2070014,
+    "name": "猴子",
+    "price": 60192,
     "count": 1
    },
    "by": {
-    "id": 1060014,
-    "name": "龙猫崽",
-    "price": 1141,
+    "id": 1070014,
+    "name": "小猴崽",
+    "price": 1504,
     "count": 30
    },
    "cub": {
-    "id": 60014,
-    "name": "龙猫",
-    "price": 22824,
+    "id": 70014,
+    "name": "猴子",
+    "price": 30096,
     "currency": 1007
    },
-   "image": "ranch_images/60014_4.png",
+   "image": "ranch_images/70014_4.png",
    "images": [
-    "ranch_images/60014_1.png",
-    "ranch_images/60014_2.png",
-    "ranch_images/60014_3.png",
-    "ranch_images/60014_4.png"
+    "ranch_images/70014_1.png",
+    "ranch_images/70014_2.png",
+    "ranch_images/70014_3.png",
+    "ranch_images/70014_4.png"
    ]
   },
   {
-   "id": 60015,
-   "name": "孔雀",
-   "type": "窝",
-   "unlockLevel": 58,
+   "id": 70015,
+   "name": "长颈鹿",
+   "type": "棚",
+   "unlockLevel": 85,
    "infantSec": 14400,
    "growSec": 14400,
    "matureSec": 28800,
    "roundSec": 28800,
    "dropSec": 1,
    "maxCount": 2,
-   "grassSec": 1200,
-   "produceExp": 1920,
-   "harvestExp": 3840,
+   "grassSec": 960,
+   "produceExp": 2760,
+   "harvestExp": 5520,
    "main": {
-    "id": 2060015,
-    "name": "孔雀",
-    "price": 36480,
+    "id": 2070015,
+    "name": "长颈鹿",
+    "price": 44160,
     "count": 1
    },
    "by": {
-    "id": 1060015,
-    "name": "孔雀毛",
-    "price": 912,
+    "id": 1070015,
+    "name": "长颈鹿崽",
+    "price": 1104,
     "count": 30
    },
    "cub": {
-    "id": 60015,
-    "name": "孔雀",
-    "price": 18240,
+    "id": 70015,
+    "name": "长颈鹿",
+    "price": 22080,
     "currency": 1007
    },
-   "image": "ranch_images/60015_4.png",
+   "image": "ranch_images/70015_4.png",
    "images": [
-    "ranch_images/60015_1.png",
-    "ranch_images/60015_2.png",
-    "ranch_images/60015_3.png",
-    "ranch_images/60015_4.png"
+    "ranch_images/70015_1.png",
+    "ranch_images/70015_2.png",
+    "ranch_images/70015_3.png",
+    "ranch_images/70015_4.png"
    ]
   },
   {
-   "id": 60016,
-   "name": "貂",
-   "type": "窝",
-   "unlockLevel": 61,
+   "id": 70016,
+   "name": "羚羊",
+   "type": "棚",
+   "unlockLevel": 87,
    "infantSec": 21600,
    "growSec": 21600,
    "matureSec": 43200,
    "roundSec": 43200,
    "dropSec": 1,
    "maxCount": 2,
-   "grassSec": 1200,
-   "produceExp": 2880,
-   "harvestExp": 5760,
+   "grassSec": 960,
+   "produceExp": 4140,
+   "harvestExp": 8280,
    "main": {
-    "id": 2060016,
-    "name": "貂",
-    "price": 54720,
+    "id": 2070016,
+    "name": "羚羊",
+    "price": 66240,
     "count": 1
    },
    "by": {
-    "id": 1060016,
-    "name": "貂崽",
-    "price": 1368,
+    "id": 1070016,
+    "name": "羚羊崽",
+    "price": 1656,
     "count": 30
    },
    "cub": {
-    "id": 60016,
-    "name": "貂",
-    "price": 27360,
+    "id": 70016,
+    "name": "羚羊",
+    "price": 33120,
     "currency": 1007
    },
-   "image": "ranch_images/60016_4.png",
+   "image": "ranch_images/70016_4.png",
    "images": [
-    "ranch_images/60016_1.png",
-    "ranch_images/60016_2.png",
-    "ranch_images/60016_3.png",
-    "ranch_images/60016_4.png"
+    "ranch_images/70016_1.png",
+    "ranch_images/70016_2.png",
+    "ranch_images/70016_3.png",
+    "ranch_images/70016_4.png"
    ]
   }
  ],
@@ -1481,6 +1901,30 @@
     },
     "secs": 43200,
     "reqLevel": 57,
+    "next": 6001009
+   },
+   {
+    "id": 6001009,
+    "level": 9,
+    "capacity": 7,
+    "cost": {
+     "currency": 1007,
+     "count": 14400000
+    },
+    "secs": 64800,
+    "reqLevel": 67,
+    "next": 6001010
+   },
+   {
+    "id": 6001010,
+    "level": 10,
+    "capacity": 8,
+    "cost": {
+     "currency": 1007,
+     "count": 11700000
+    },
+    "secs": 86400,
+    "reqLevel": 77,
     "next": null
    }
   ],
@@ -1579,6 +2023,30 @@
     },
     "secs": 43200,
     "reqLevel": 63,
+    "next": 6002009
+   },
+   {
+    "id": 6002009,
+    "level": 9,
+    "capacity": 7,
+    "cost": {
+     "currency": 1007,
+     "count": 14400000
+    },
+    "secs": 64800,
+    "reqLevel": 73,
+    "next": 6002010
+   },
+   {
+    "id": 6002010,
+    "level": 10,
+    "capacity": 8,
+    "cost": {
+     "currency": 1007,
+     "count": 11700000
+    },
+    "secs": 86400,
+    "reqLevel": 83,
     "next": null
    }
   ],
@@ -1677,6 +2145,30 @@
     },
     "secs": 18000,
     "reqLevel": 60,
+    "next": 7001009
+   },
+   {
+    "id": 7001009,
+    "level": 9,
+    "capacity": 9000,
+    "cost": {
+     "currency": 1007,
+     "count": 5766000
+    },
+    "secs": 27000,
+    "reqLevel": 70,
+    "next": 7001010
+   },
+   {
+    "id": 7001010,
+    "level": 10,
+    "capacity": 10000,
+    "cost": {
+     "currency": 1007,
+     "count": 4686000
+    },
+    "secs": 36000,
+    "reqLevel": 80,
     "next": null
    }
   ],
@@ -1968,6 +2460,16 @@
     "level": 8,
     "priceBp": 4000,
     "byPriceBp": 4000
+   },
+   {
+    "level": 9,
+    "priceBp": 4000,
+    "byPriceBp": 4000
+   },
+   {
+    "level": 10,
+    "priceBp": 4000,
+    "byPriceBp": 4000
    }
   ],
   "shed": [
@@ -2008,6 +2510,16 @@
    },
    {
     "level": 8,
+    "expBp": 4000,
+    "byExpBp": 4000
+   },
+   {
+    "level": 9,
+    "expBp": 4000,
+    "byExpBp": 4000
+   },
+   {
+    "level": 10,
     "expBp": 4000,
     "byExpBp": 4000
    }
@@ -2128,5 +2640,239 @@
    },
    "level": null
   }
+ },
+ "shine": {
+  "slotCount": 3,
+  "dropIntervalSec": 14400,
+  "maxUncollected": 2,
+  "proNormal": 10,
+  "proShinyCub": 100,
+  "series": [
+   {
+    "id": 1,
+    "name": "黄金",
+    "colors": [
+     "#FFF2B2",
+     "#FFE066",
+     "#FFC929",
+     "#F5A600",
+     "#CC7A00"
+    ],
+    "suffix": "yellow"
+   },
+   {
+    "id": 2,
+    "name": "紫晶",
+    "colors": [
+     "#EBD6FF",
+     "#D2A3FF",
+     "#B46BFF",
+     "#8F33FF",
+     "#6600CC"
+    ],
+    "suffix": "purple"
+   },
+   {
+    "id": 3,
+    "name": "蓝晶",
+    "colors": [
+     "#CCEFFF",
+     "#8CD9FF",
+     "#47C2FF",
+     "#0099F5",
+     "#0066CC"
+    ],
+    "suffix": "blue"
+   },
+   {
+    "id": 4,
+    "name": "白晶",
+    "colors": [
+     "#FFFFFF",
+     "#EEF1F7",
+     "#DCE2EC",
+     "#C0C9D8",
+     "#9AA6BA"
+    ],
+    "suffix": "white"
+   },
+   {
+    "id": 5,
+    "name": "黑晶",
+    "colors": [
+     "#E6E6E6",
+     "#BFBFBF",
+     "#8C8C8C",
+     "#4D4D4D",
+     "#1A1A1A"
+    ],
+    "suffix": "black"
+   }
+  ],
+  "auras": [
+   {
+    "seriesId": 1,
+    "name": "黄金",
+    "attrId": 2001,
+    "attr": "金券收益",
+    "kind": "gain",
+    "values": [
+     100,
+     200,
+     300
+    ]
+   },
+   {
+    "seriesId": 2,
+    "name": "紫晶",
+    "attrId": 2002,
+    "attr": "经验收益",
+    "kind": "gain",
+    "values": [
+     100,
+     200,
+     300
+    ]
+   },
+   {
+    "seriesId": 3,
+    "name": "蓝晶",
+    "attrId": 2003,
+    "attr": "全阶段时间",
+    "kind": "reduce",
+    "values": [
+     80,
+     160,
+     240
+    ]
+   },
+   {
+    "seriesId": 4,
+    "name": "白晶",
+    "attrId": 2004,
+    "attr": "副产品数量",
+    "kind": "gain",
+    "values": [
+     180,
+     360,
+     540
+    ]
+   },
+   {
+    "seriesId": 5,
+    "name": "黑晶",
+    "attrId": 2005,
+    "attr": "变异触发概率",
+    "kind": "gain",
+    "values": [
+     200,
+     400,
+     600
+    ]
+   }
+  ],
+  "lab": {
+   "facilityId": 8001001,
+   "name": "动物研究所",
+   "unlockLevel": 26,
+   "unlockDesc": "牧场等级到达26级解锁",
+   "size": "2×2",
+   "levels": [
+    {
+     "level": 1,
+     "slots": 1,
+     "reduceBp": 0
+    },
+    {
+     "level": 2,
+     "slots": 1,
+     "reduceBp": 1000
+    },
+    {
+     "level": 3,
+     "slots": 2,
+     "reduceBp": 2000
+    }
+   ],
+   "params": {
+    "freeCount": 3,
+    "buyLimit": 3,
+    "buyPrice": 30,
+    "refreshWeekdays": [
+     1,
+     5
+    ]
+   }
+  },
+  "research": [
+   {
+    "animalId": 60002,
+    "name": "鸭",
+    "type": "窝",
+    "assetBase": "60002",
+    "homeLevel": 3,
+    "pine": 1000,
+    "coupon": 1080,
+    "shineCubItem": 67002,
+    "shineCubName": "闪耀鸭幼崽",
+    "shineCubSell": 2000,
+    "rareFactor": {
+     "exp": 18000,
+     "coin": 18000,
+     "cone": 18000
+    }
+   },
+   {
+    "animalId": 60003,
+    "name": "鹅",
+    "type": "窝",
+    "assetBase": "60003",
+    "homeLevel": 9,
+    "pine": 1000,
+    "coupon": 2712,
+    "shineCubItem": 67003,
+    "shineCubName": "闪耀鹅幼崽",
+    "shineCubSell": 4000,
+    "rareFactor": {
+     "exp": 36000,
+     "coin": 36000,
+     "cone": 36000
+    }
+   },
+   {
+    "animalId": 60004,
+    "name": "兔子",
+    "type": "窝",
+    "assetBase": "60004",
+    "homeLevel": 11,
+    "pine": 1000,
+    "coupon": 4068,
+    "shineCubItem": 67004,
+    "shineCubName": "闪耀兔子幼崽",
+    "shineCubSell": 6000,
+    "rareFactor": {
+     "exp": 54000,
+     "coin": 54000,
+     "cone": 54000
+    }
+   },
+   {
+    "animalId": 60005,
+    "name": "火鸡",
+    "type": "窝",
+    "assetBase": "60005",
+    "homeLevel": 14,
+    "pine": 1000,
+    "coupon": 5640,
+    "shineCubItem": 67005,
+    "shineCubName": "闪耀火鸡幼崽",
+    "shineCubSell": 6000,
+    "rareFactor": {
+     "exp": 60000,
+     "coin": 60000,
+     "cone": 60000
+    }
+   }
+  ]
  }
 }

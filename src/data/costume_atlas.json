@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-04T17:40:11.737Z",
+  "exportedAt": "2026-12-18T05:50:10.113Z",
   "categories": [
     {
       "name": "小屋",
@@ -1023,9 +1023,9 @@
           "rarity": 1
         },
         {
-          "name": "四川远山",
+          "name": "川蜀远山",
           "tag": "活动",
-          "desc": "四川远山",
+          "desc": "川蜀远山",
           "img": "extraRes/gui/texture/skinDetail/img_skin_mountian_1.png",
           "itemId": 209002,
           "rarity": 4,

@@ -168,8 +168,22 @@
         "黄金·蒙顶山茶",
         "黄金·川芎"
       ]
+    },
+    {
+      "date": "2026-12-18",
+      "label": "12-18 牧场闪耀·黑布林",
+      "count": 1,
+      "seedIds": [
+        20017
+      ],
+      "names": [
+        "黑布林"
+      ],
+      "goldFruitCount": 0,
+      "goldFruitIds": [],
+      "goldFruitNames": []
     }
   ],
-  "latest": "2026-12-04",
-  "generatedAt": "2026-12-04T17:40:11.490Z"
+  "latest": "2026-12-18",
+  "generatedAt": "2026-12-18T05:50:08.358Z"
 }
