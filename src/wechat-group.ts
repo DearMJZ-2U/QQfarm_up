@@ -5,7 +5,7 @@
 //   ① 弹窗显示「有效期至 X 月 X 日」
 //   ② 作为二维码版本指纹 —— 日期一变就认为换了新码，老访客下次打开必弹
 //   ③ 拼进图片 URL 的 ?v= 参数，避免浏览器 / GitHub Pages 缓存住上一张旧码
-const EXPIRES_ON = '2026-12-17';
+const EXPIRES_ON = '2026-12-30';
 
 const BASE = (import.meta as any).env?.BASE_URL || '/';
 const baseUrl = BASE.endsWith('/') ? BASE : `${BASE}/`;
