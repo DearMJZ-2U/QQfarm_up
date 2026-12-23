@@ -1,6 +1,14 @@
 {
-  "exportedAt": "2026-12-18T05:50:00.484Z",
+  "exportedAt": "2026-12-23T14:39:46.461Z",
   "mutationTypes": [
+    {
+      "name": "雪乡",
+      "icon": "extraRes/gui/texture/mutant/icon/snowSkin.png",
+      "effectType": "产量",
+      "effectValue": "产量 ×4",
+      "desc": "「雪乡围炉」活动期间概率触发（4%），仅对 4 品及以上作物生效。作物变为冰雕小仓鼠造型（3 种随机），收获数量 ×4，收获时额外获得祈愿券 ×1。",
+      "releaseOrder": 19
+    },
     {
       "name": "藏品",
       "icon": "extraRes/gui/texture/mutant/icon/naicha.png",
@@ -9135,7 +9143,7 @@
       "quality": "天工",
       "rate": "9.26%",
       "qualityId": 4,
-      "order": 1000,
+      "order": 1003,
       "releaseOrder": 5,
       "raw": 926
     },
@@ -9162,7 +9170,7 @@
       "quality": "珍品",
       "rate": "8.51%",
       "qualityId": 3,
-      "order": 1000,
+      "order": 1003,
       "releaseOrder": 5,
       "raw": 851
     },
@@ -9198,9 +9206,18 @@
       "quality": "稀有",
       "rate": "7.60%",
       "qualityId": 2,
-      "order": 1000,
+      "order": 1003,
       "releaseOrder": 5,
       "raw": 760
+    },
+    {
+      "name": "雪乡",
+      "quality": "无",
+      "rate": "4%",
+      "qualityId": 0,
+      "order": 1000,
+      "releaseOrder": 19,
+      "raw": 400
     },
     {
       "name": "比熊",
@@ -9225,7 +9242,7 @@
       "quality": "无",
       "rate": "4.80%",
       "qualityId": 0,
-      "order": 1006,
+      "order": 1007,
       "releaseOrder": 4,
       "raw": 480
     },
@@ -9234,7 +9251,7 @@
       "quality": "无",
       "rate": "4.80%",
       "qualityId": 0,
-      "order": 1005,
+      "order": 1006,
       "releaseOrder": 3,
       "raw": 480
     },
@@ -9243,7 +9260,7 @@
       "quality": "无",
       "rate": "3.20%",
       "qualityId": 0,
-      "order": 1004,
+      "order": 1005,
       "releaseOrder": 2,
       "raw": 320
     },
@@ -9252,7 +9269,7 @@
       "quality": "无",
       "rate": "3.20%",
       "qualityId": 0,
-      "order": 1003,
+      "order": 1004,
       "releaseOrder": 1,
       "raw": 320
     }

@@ -670,13 +670,16 @@ export function PillTabGroup({
   );
 }
 
-// ── 品级（天工 / 珍品 / 稀有 / 普通）─────────────────────────
+// ── 品级（源初 / 天工 / 珍品 / 稀有 / 普通）─────────────────────────
 // 道具图鉴里 05 种子 + 17 超变果实 的名字会按 rarity 上色 + hover 显示品级。
 // 颜色优先用 items.json 里的 rarityColor，缺失时按 rarity 走默认映射。
+// v98 新增 rarity 5：游戏 ItemTab 的 tabLabels = ["普通","稀有","珍品","天工","源初"]
+// （QualityName Q5=源初），目前只有活动大奖（雪乡围炉套装/小屋/远山、祈愿券）用到。
 
-export type GradeName = '天工' | '珍品' | '稀有' | '普通';
+export type GradeName = '源初' | '天工' | '珍品' | '稀有' | '普通';
 
 const GRADE_COLOR_BY_RARITY: Record<number, string> = {
+  5: 'cf5d5e',
   4: 'D1A21E',
   3: 'B09DED',
   2: 'A8C1F4',
@@ -684,6 +687,7 @@ const GRADE_COLOR_BY_RARITY: Record<number, string> = {
 };
 
 const GRADE_NAME_BY_RARITY: Record<number, GradeName> = {
+  5: '源初',
   4: '天工',
   3: '珍品',
   2: '稀有',

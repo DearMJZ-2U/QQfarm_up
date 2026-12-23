@@ -4,10 +4,12 @@ import collectionData from '../data/collection_atlas.json';
 import { RemoteImage, EmptyState, StatTile, publicUrl } from './shared';
 import { DetailSheet } from './ui';
 
-// 藏品展台 —— CollectionPedestal 现役 3 个（v90 起）
-// + ItemInfo 里 2 个「有道具无配置」（610205/610206）
+// 藏品展台 —— CollectionPedestal 现役 4 个（v98 雪乡围炉新增 610314 雪落琉璃）：
+//   默认 610100 / 甜心彩碟 610211 / 熊有成竹 610312 / 雪落琉璃 610314
 // + 7 个 v90 被配置表移除、但已获得的玩家仍可用的「已下架」展台
-// 展台通过「展台惊喜礼包」抽奖获得（101614，抽出后不放回）
+// （v98 配置同时清掉了旧展台道具 610201~610206 / 610301~610303 与展台惊喜礼包 101614，
+//   「有道具无配置」孤儿区已清零，保留渲染分支兼容旧数据）
+// 展台通过祈愿/活动获取（610314 为「雪乡围炉」祈愿奖品，需 30 级解锁珍藏室后使用）
 
 interface Pedestal {
   pedestalId: number;
@@ -113,7 +115,7 @@ export default function PedestalAtlasTab() {
             {RETIRED.map(p => <Card key={p.pedestalId} p={p} onOpen={setDetail} />)}
           </div>
           <p className="text-[11px] text-[var(--ink-mute)] mt-2 px-1 leading-relaxed">
-            v90（川蜀纪行）起《CollectionPedestal》配置表只保留 3 个展台，这 {RETIRED.length} 个不再新发；
+            v90（川蜀纪行）起这 {RETIRED.length} 个展台不再新发（v98「雪乡围炉」新上架「雪落琉璃」，现役回到 {PEDESTALS.length} 个）；
             但展台一旦获得即永久可用，<b className="text-[var(--ink-soft)]">仓库里已有的照常显示、评分照常计入</b>。
           </p>
         </section>

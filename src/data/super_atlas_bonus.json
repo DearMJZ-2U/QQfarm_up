@@ -1,7 +1,7 @@
 {
   "exportedAt": "2026-06-18T00:00:00.000Z",
-  "updatedAt": "2026-12-18T06:24:48.856Z",
-  "source": "delayRes 683ca BuffCfg(超变升级)",
+  "updatedAt": "2026-12-23T14:40:04.869Z",
+  "source": "delayRes delayRes_2bfee BuffCfg(超变升级)",
   "title": "超变图鉴属性加成",
   "desc": "超变图鉴等级达成对应图鉴进度值（叶子）后，会永久激活对应属性加成。",
   "levels": [

@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-18T05:50:10.113Z",
+  "exportedAt": "2026-12-23T14:40:04.722Z",
   "categories": [
     {
       "name": "小屋",
@@ -126,6 +126,16 @@
           "itemId": 201013,
           "rarity": 4,
           "event": "川蜀纪行"
+        },
+        {
+          "name": "雪乡围炉小屋",
+          "tag": "活动",
+          "desc": "雪乡围炉小屋",
+          "img": "extraRes/gui/texture/skinDetail/img_skin_house_14.png",
+          "itemId": 201014,
+          "rarity": 5,
+          "event": "雪乡围炉",
+          "groupAs": "event"
         }
       ]
     },
@@ -240,6 +250,16 @@
           "itemId": 202012,
           "rarity": 4,
           "event": "川蜀纪行"
+        },
+        {
+          "name": "雪乡围炉木牌",
+          "tag": "活动",
+          "desc": "雪乡围炉木牌",
+          "img": "extraRes/gui/texture/skinDetail/img_skin_board_14.png",
+          "itemId": 202014,
+          "rarity": 4,
+          "event": "雪乡围炉",
+          "groupAs": "event"
         }
       ]
     },
@@ -363,6 +383,16 @@
           "itemId": 203013,
           "rarity": 4,
           "event": "川蜀纪行"
+        },
+        {
+          "name": "雪乡围炉栅栏",
+          "tag": "活动",
+          "desc": "雪乡围炉栅栏",
+          "img": "extraRes/gui/texture/skinDetail/img_skin_barrier_14.png",
+          "itemId": 203014,
+          "rarity": 4,
+          "event": "雪乡围炉",
+          "groupAs": "event"
         }
       ]
     },
@@ -527,6 +557,16 @@
             "limit": 1
           },
           "groupAs": "event"
+        },
+        {
+          "name": "雪乡盆栽",
+          "tag": "活动",
+          "desc": "雪乡盆栽",
+          "img": "extraRes/gui/texture/skinDetail/img_skin_tower_14.png",
+          "itemId": 204014,
+          "rarity": 4,
+          "event": "雪乡围炉",
+          "groupAs": "event"
         }
       ]
     },
@@ -641,6 +681,16 @@
           "itemId": 205012,
           "rarity": 4,
           "event": "川蜀纪行"
+        },
+        {
+          "name": "雪乡围炉狗屋",
+          "tag": "活动",
+          "desc": "雪乡围炉狗屋",
+          "img": "extraRes/gui/texture/skinDetail/img_skin_doghouse_14.png",
+          "itemId": 205014,
+          "rarity": 4,
+          "event": "雪乡围炉",
+          "groupAs": "event"
         }
       ]
     },
@@ -760,6 +810,16 @@
           "itemId": 206012,
           "rarity": 4,
           "event": "川蜀纪行"
+        },
+        {
+          "name": "雪乡围炉仓库",
+          "tag": "活动",
+          "desc": "雪乡围炉仓库",
+          "img": "extraRes/gui/texture/skinDetail/img_skin_warehouse_14.png",
+          "itemId": 206014,
+          "rarity": 4,
+          "event": "雪乡围炉",
+          "groupAs": "event"
         }
       ]
     },
@@ -883,6 +943,16 @@
           "itemId": 207013,
           "rarity": 4,
           "event": "川蜀纪行"
+        },
+        {
+          "name": "雪乡围炉街道",
+          "tag": "活动",
+          "desc": "雪乡围炉街道",
+          "img": "extraRes/gui/texture/skinDetail/img_skin_road_14.png",
+          "itemId": 207014,
+          "rarity": 4,
+          "event": "雪乡围炉",
+          "groupAs": "event"
         }
       ]
     },
@@ -1006,6 +1076,16 @@
           "itemId": 208013,
           "rarity": 4,
           "event": "川蜀纪行"
+        },
+        {
+          "name": "雪乡围炉围栏",
+          "tag": "活动",
+          "desc": "雪乡围炉围栏",
+          "img": "extraRes/gui/texture/skinDetail/img_skin_fence_14.png",
+          "itemId": 208014,
+          "rarity": 4,
+          "event": "雪乡围炉",
+          "groupAs": "event"
         }
       ]
     },
@@ -1030,6 +1110,16 @@
           "itemId": 209002,
           "rarity": 4,
           "event": "川蜀纪行"
+        },
+        {
+          "name": "梦幻雪乡",
+          "tag": "活动",
+          "desc": "梦幻雪乡",
+          "img": "extraRes/gui/texture/skinDetail/img_skin_suit_snow.png",
+          "itemId": 209003,
+          "rarity": 5,
+          "event": "雪乡围炉",
+          "groupAs": "event"
         }
       ]
     }

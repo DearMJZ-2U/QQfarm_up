@@ -1,0 +1,40 @@
+{
+  "exportedAt": "2026-12-23T14:40:00.000Z",
+  "mutation": "雪乡",
+  "activityId": 2026122201,
+  "activity": "雪乡围炉",
+  "trigger": "「雪乡围炉」活动期间概率触发（活动时间 12-24 10:00 ～ 1-10 23:59），仅对 4 品及以上作物生效",
+  "effect": "收获数量 ×4，收获时额外获得祈愿券 ×1",
+  "probability": "4%",
+  "groupsNote": "21 个变异分组里有 18 个加入「雪乡变异」（1001 / 6001 两组没有，另有 1 个事件分组）",
+  "formCount": 3,
+  "formNote": "触发雪乡变异后，作物外观会随机变成 3 种冰雕小仓鼠造型之一（美术来自 plant 资源包 model/mutant/snowCrop/snowCrop_1~3）。",
+  "forms": [
+    {
+      "index": 1,
+      "name": "造型 1",
+      "file": "mutation_forms/snow_form_1.png"
+    },
+    {
+      "index": 2,
+      "name": "抱雪花",
+      "file": "mutation_forms/snow_form_2_抱雪花.png"
+    },
+    {
+      "index": 3,
+      "name": "抱雪球",
+      "file": "mutation_forms/snow_form_3_抱雪球.png"
+    }
+  ],
+  "source": {
+    "mutantEffectId": 19,
+    "icon": "gui/texture/mutant/icon/snowSkin",
+    "actions": "2:4",
+    "tag": "活动",
+    "plantAssets": [
+      "model/mutant/snowCrop/snowCrop_1",
+      "model/mutant/snowCrop/snowCrop_2",
+      "model/mutant/snowCrop/snowCrop_3"
+    ]
+  }
+}

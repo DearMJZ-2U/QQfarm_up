@@ -1,5 +1,5 @@
 {
-  "exportedAt": "2026-12-18T05:50:00.484Z",
+  "exportedAt": "2026-12-23T14:39:46.461Z",
   "series": [
     {
       "seriesId": 1001,
@@ -1845,6 +1845,18 @@
       "localFile": "34_610312_熊有成竹.png",
       "spineRes": "spine/v2/collection_stand/zhenpin/610312/610312",
       "score": 1800
+    },
+    {
+      "pedestalId": 610314,
+      "name": "雪落琉璃",
+      "desc": "藏品展于琉璃之中，与雪伴舞。",
+      "rarity": 3,
+      "rarityName": "珍品",
+      "isDefault": false,
+      "iconFile": "gui/texture/collectDisplayIcon/icon_collect_display_610314.png",
+      "localFile": "34_610314_雪落琉璃.png",
+      "spineRes": "spine/v2/collection_stand/zhenpin/610314/610314",
+      "score": 1800
     }
   ],
   "retiredPedestals": [
@@ -2258,7 +2270,7 @@
   "summary": {
     "seriesCount": 6,
     "itemCount": 36,
-    "pedestalCount": 3,
+    "pedestalCount": 4,
     "scoreLevels": 23,
     "scoreMax": 448900,
     "rarityNames": [

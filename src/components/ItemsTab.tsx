@@ -200,7 +200,7 @@ export default function ItemsTab({ initialCategoryId, categoryId, onCategoryChan
   }, [onCategoryChange]);
   const [goldDetail, setGoldDetail] = React.useState<GoldDetail | null>(null);
   const [query, setQuery] = React.useState('');
-  // 搜索词延后一拍参与过滤（跨 23 个分类全量扫描），输入框保持跟手
+  // 搜索词延后一拍参与过滤（跨 24 个分类全量扫描），输入框保持跟手
   const deferredQuery = React.useDeferredValue(query);
 
   // 活动玩法(32) 多级导航：玩法 → 子分类 → 内容

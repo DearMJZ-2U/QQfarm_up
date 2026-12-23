@@ -1,7 +1,7 @@
 import {
   Sprout, Sparkles, Amphora, Presentation, Palette, Ticket, Gift, CupSoda,
   Coins, Wrench, FlaskConical, PawPrint, Bone, CloudSun, TreeDeciduous,
-  CloudLightning, Target, Star, Gem, Gamepad2, Box,
+  CloudLightning, Target, Star, Gem, Gamepad2, Box, Layers,
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
@@ -16,6 +16,7 @@ export const ITEM_CATEGORY_ICONS: Record<string, LucideIcon> = {
   '35': Amphora,         // 藏品
   '34': Presentation,    // 藏品展台
   '10': Palette,         // 头像框与装饰
+  '40': Layers,          // 套装（v98 雪乡围炉新增）
   '25': Ticket,          // 兑换券
   '38': Gift,            // 礼包
   '33': CupSoda,         // 奶茶店装修

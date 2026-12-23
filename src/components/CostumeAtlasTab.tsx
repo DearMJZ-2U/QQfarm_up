@@ -12,8 +12,8 @@ const tagChip: Record<string, string> = {
   '黄金': 'chip-sun',
 };
 
-// 品质（ItemInfo.rarity）：与作物图鉴同一套口径
-const RARITY_NAME: Record<number, string> = { 1: '普通', 2: '稀有', 3: '珍品', 4: '天工' };
+// 品质（ItemInfo.rarity）：与作物图鉴同一套口径 + v98 新增 5 星「源初」
+const RARITY_NAME: Record<number, string> = { 1: '普通', 2: '稀有', 3: '珍品', 4: '天工', 5: '源初' };
 
 /** 1000000 → 100万；1200 → 1200 */
 function fmtNum(n: number): string {

@@ -4,6 +4,7 @@ import { Dna, Sparkles, X, BookOpen, TrendingUp } from 'lucide-react';
 import mutationData from '../data/mutation_atlas.json';
 import bonusData from '../data/super_atlas_bonus.json';
 import bichonForms from '../data/bichon_forms.json';
+import snowForms from '../data/snow_forms.json';
 import { CropImage, GrowthPhases, RemoteImage, mutationIconUrls, goldenAtlasImageUrls, goldSeedIds, StatTile, EmptyState, publicUrl } from './shared';
 import { MUTATION_RULES, MUTATION_PROBABILITIES, COLLECTION_PROBABILITIES, getProbabilitiesFor } from '../data/mutation-rules';
 import { SegmentedTabs, Collapsible, DetailSheet } from './ui';
@@ -199,11 +200,70 @@ function BichonDetail({ open, onClose }: { open: boolean; onClose: () => void })
   );
 }
 
+// ── 雪乡变异详情 ────────────────────────────────────────────────────
+// 雪乡变异（mutant_effect#19，activity_id=2026122201 雪乡围炉）：
+//   4% 概率、仅 4 品及以上作物、收获数量 ×4、收获额外 +1 祈愿券；
+//   外观随机变为 3 种冰雕小仓鼠造型（plant 资源包 model/mutant/snowCrop/snowCrop_1~3）。
+function SnowDetail({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const probs = getProbabilitiesFor('雪乡');
+  const forms = (snowForms as any).forms as Array<{ index: number; name: string; file: string }>;
+
+  return (
+    <DetailSheet
+      open={open}
+      onClose={onClose}
+      size="xl"
+      title="雪乡变异"
+      media={<RemoteImage urls={mutationIconUrls('extraRes/gui/texture/mutant/icon/snowSkin.png', '雪乡')} name="雪乡" className="w-12 h-12 sm:w-16 sm:h-16" rounded />}
+      mediaBg="var(--sky-bg)"
+      chips={
+        <>
+          <span className="chip chip-berry">产量 ×4</span>
+          <span className="chip chip-orange">活动限定</span>
+          <span className="chip chip-sun">{forms.length} 款冰雕</span>
+          {probs.map((p, k) => (
+            <span key={k} className="chip chip-ink font-mono tnum">{p.rate}</span>
+          ))}
+        </>
+      }
+    >
+      <div className="space-y-4 sm:space-y-5">
+        <div className="rounded-2xl p-3 sm:p-4 text-[11px] sm:text-xs text-[var(--ink-soft)] leading-relaxed space-y-1.5"
+          style={{ background: 'var(--bg-2)', border: '1.5px solid var(--line)' }}>
+          <div><span className="font-bold text-[var(--berry-deep)]">触发条件：</span>{(snowForms as any).trigger}</div>
+          <div><span className="font-bold text-[var(--berry-deep)]">效果：</span>{(snowForms as any).effect}（作物外观随机变为冰雕小仓鼠造型）</div>
+          <div><span className="font-bold text-[var(--berry-deep)]">变异池：</span>{(snowForms as any).groupsNote}</div>
+        </div>
+
+        <div>
+          <div className="section-eyebrow mb-2">变异形态 · 共 {forms.length} 款（随机出现）</div>
+          <div className="grid grid-cols-3 gap-2 sm:gap-3">
+            {forms.map((f) => (
+              <div key={f.index} className="sticker-soft p-2 flex flex-col items-center gap-1.5">
+                <img src={publicUrl(f.file)} alt={`雪乡变异形态·${f.name}`}
+                  className="w-full aspect-square rounded-2xl object-contain"
+                  style={{ background: 'var(--surface)' }} loading="lazy" />
+                <span className="text-[11px] sm:text-[11px] font-bold text-[var(--ink)]">{f.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="px-4 sm:px-5 py-2.5 text-[11px] sm:text-[11px] text-[var(--ink-mute)] leading-relaxed rounded-2xl"
+          style={{ background: 'var(--bg-2)', border: '1.5px solid var(--line)' }}>
+          {(snowForms as any).formNote}
+        </div>
+      </div>
+    </DetailSheet>
+  );
+}
+
 export default function MutationAtlasTab() {
   const [tab, setTab] = React.useState<'types' | 'golden' | 'bonus'>('types');
   const [goldenTab, setGoldenTab] = React.useState<'goldenFruit' | 'costumeFruit' | 'eventFruit'>('goldenFruit');
   const [detail, setDetail] = React.useState<GoldenEntry | null>(null);
   const [bichonOpen, setBichonOpen] = React.useState(false);
+  const [snowOpen, setSnowOpen] = React.useState(false);
 
   const { mutationTypes, goldenAtlas } = mutationData;
 
@@ -266,17 +326,19 @@ export default function MutationAtlasTab() {
                 直接按数组序渲染即可，新的（比熊/乐园/晶辉…）排在前面 */}
             {mutationTypes.map((mt, i) => {
               const probs = getProbabilitiesFor(mt.name);
-              const hasForms = mt.name === '比熊';
-              const formCount = (bichonForms as any).formCount as number;
+              const hasForms = mt.name === '比熊' || mt.name === '雪乡';
+              const isBichon = mt.name === '比熊';
+              const formCount = (isBichon ? (bichonForms as any).formCount : (snowForms as any).formCount) as number;
+              const openForms = () => (isBichon ? setBichonOpen(true) : setSnowOpen(true));
               return (
                 <motion.div key={mt.name}
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25, delay: i * 0.03 }}
-                  onClick={hasForms ? () => setBichonOpen(true) : undefined}
+                  onClick={hasForms ? openForms : undefined}
                   role={hasForms ? 'button' : undefined}
                   tabIndex={hasForms ? 0 : undefined}
-                  onKeyDown={hasForms ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setBichonOpen(true); } } : undefined}
+                  onKeyDown={hasForms ? (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openForms(); } } : undefined}
                   className={`sticker p-3 sm:p-4 flex items-start gap-3 sm:gap-4 ${hasForms ? 'sticker-press cursor-pointer' : ''}`}>
                   <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-xl sm:rounded-2xl flex items-center justify-center flex-shrink-0"
                     style={{ background: 'var(--berry-bg)' }}>
@@ -288,8 +350,8 @@ export default function MutationAtlasTab() {
                       <span className="chip chip-berry" style={{ fontSize: '0.65rem' }}>{mt.effectType}</span>
                       {hasForms && (
                         <span className="chip chip-sun" style={{ fontSize: '0.65rem' }}
-                          title="触发后作物外观随机变为比熊表情包形态">
-                          ✨ {formCount} 款形态
+                          title={isBichon ? '触发后作物外观随机变为比熊表情包形态' : '触发后作物外观随机变为冰雕小仓鼠造型'}>
+                          {isBichon ? '✨' : '❄️'} {formCount} 款{isBichon ? '形态' : '冰雕'}
                         </span>
                       )}
                       {probs.map((p, k) => {
@@ -577,6 +639,7 @@ export default function MutationAtlasTab() {
 
       <GoldenDetail item={detail} onClose={() => setDetail(null)} />
       <BichonDetail open={bichonOpen} onClose={() => setBichonOpen(false)} />
+      <SnowDetail open={snowOpen} onClose={() => setSnowOpen(false)} />
     </div>
   );
 }
